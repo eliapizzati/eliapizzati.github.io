@@ -1,20 +1,53 @@
 <!-- Nav (shared) — highlight the current page via front-matter `active:` -->
-<nav class="site">
+<nav class="site" aria-label="Main">
 	<a href="index.html" class="brand">Elia Pizzati</a>
-	<ul>
+	<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+		<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+	</button>
+	<ul id="site-menu">
 		<li><a class="link{% if page.active == "home" %} active{% endif %}" href="index.html">Home</a></li>
 		<li><a class="link{% if page.active == "about" %} active{% endif %}" href="about_me.html">About</a></li>
 		<li><a class="link{% if page.active == "cv" %} active{% endif %}" href="cv.html">CV</a></li>
 		<li><a class="link{% if page.active == "research" %} active{% endif %}" href="research.html">Research</a></li>
 		<li><a class="link{% if page.active == "publications" %} active{% endif %}" href="publications.html">Publications</a></li>
 		<li class="menu">
-			<button type="button" class="link menu-trigger{% if page.active == "baqaro" %} active{% endif %}" aria-haspopup="true">
+			<button type="button" class="link menu-trigger{% if page.active == "baqaro" %} active{% endif %}" aria-haspopup="true" aria-expanded="false" aria-controls="resources-menu">
 				Resources <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
 			</button>
-			<ul class="menu-panel">
+			<ul class="menu-panel" id="resources-menu">
 				<li><a class="link{% if page.active == "baqaro" %} active{% endif %}" href="baqaro.html">BAQARO</a></li>
 				<li><a class="link" href="thesis_webpage/">Ph.D. Thesis</a></li>
 			</ul>
 		</li>
 	</ul>
 </nav>
+<script>
+	/* Small screens: the links fold behind the menu button (only when scripts run, so the
+	   plain wrapped list stays as the fallback). Escape closes the menu and the dropdown. */
+	(function () {
+		var nav = document.querySelector("nav.site");
+		if (!nav) return;
+		var toggle = nav.querySelector(".nav-toggle");
+		var menu = nav.querySelector("li.menu");
+		var trigger = nav.querySelector(".menu-trigger");
+		nav.classList.add("js");
+		toggle.addEventListener("click", function () {
+			toggle.setAttribute("aria-expanded", nav.classList.toggle("open") ? "true" : "false");
+		});
+		function sync() {
+			trigger.setAttribute("aria-expanded", menu.matches(":hover, :focus-within") ? "true" : "false");
+		}
+		["mouseenter", "mouseleave", "focusin", "focusout"].forEach(function (ev) {
+			menu.addEventListener(ev, function () { setTimeout(sync, 0); });
+		});
+		document.addEventListener("keydown", function (e) {
+			if (e.key !== "Escape") return;
+			if (nav.classList.contains("open")) {
+				nav.classList.remove("open");
+				toggle.setAttribute("aria-expanded", "false");
+				toggle.focus();
+			}
+			if (menu.contains(document.activeElement)) document.activeElement.blur();
+		});
+	})();
+</script>

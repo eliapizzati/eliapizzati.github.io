@@ -1,0 +1,37 @@
+# Talks shown on cv.html, newest first. Copied from the PDF CV (version of July 2026):
+# keep the two in sync. One line per talk: date, event (HTML allowed), place.
+# Single-quote every value.
+
+conferences:
+  - { date: 'Jul 2026', event: 'Settling the Dust: Obscured AGN in Galaxy Evolution', place: 'Lorentz Center, Leiden, The Netherlands' }
+  - { date: 'Jun 2026', event: 'Supermassive Black Holes and Blue Notes', place: 'Universit&eacute; de Montr&eacute;al, Montreal, Canada' }
+  - { date: 'May 2026', event: 'PASTA Symposium', place: 'Center for Astrophysics | Harvard &amp; Smithsonian, Cambridge MA, USA' }
+  - { date: 'Apr 2026', event: 'Charting Cosmic Dawn', place: 'DAWN, Copenhagen, Denmark' }
+  - { date: 'Mar 2026', event: 'Climbing Cosmic Peaks', place: 'Sexten Center for Astrophysics, Sexten, Italy' }
+  - { date: 'Nov 2024', event: 'Probing the Genesis of Supermassive Black Holes', place: 'Kavli IPMU, Tokyo, Japan' }
+  - { date: 'Aug 2024', event: 'Cosmic Dawn Revealed by JWST', place: 'KITP, Santa Barbara CA, USA' }
+  - { date: 'Jul 2024', event: 'The Origin and Evolution of Supermassive Black Holes', place: 'Sexten, Italy' }
+  - { date: 'Jun 2024', event: 'Unveiling Black Hole Growth across Cosmic Time', place: 'EAS, Padova, Italy' }
+  - { date: 'Jun 2024', event: 'From Galaxies to Quasars and back', place: 'EAS, Padova, Italy' }
+  - { date: 'May 2024', event: 'First Stars VII', place: 'Simons Foundation, New York, USA' }
+  - { date: 'Apr 2024', event: 'Massive Black Holes in the First Billion Years', place: 'Kinsale, Ireland' }
+  - { date: 'Nov 2023', event: 'NOVA Fall School', place: 'ASTRON, Dwingeloo, The Netherlands' }
+  - { date: 'Jul 2023', event: 'Reionization in the summer', place: 'MPIA, Heidelberg, Germany' }
+  - { date: 'Jun 2023', event: 'First Light Conference', place: 'MIT, Cambridge MA, USA' }
+  - { date: 'Nov 2022', event: 'Life-cycle of AGN', place: 'ESA, Madrid, Spain' }
+
+seminars:
+  - { date: 'Jun 2026', event: 'Gemini North Talk', place: 'NOIRLab, Hilo HI, USA' }
+  - { date: 'May 2026', event: 'HEAD seminar', place: 'Center for Astrophysics | Harvard &amp; Smithsonian, Cambridge MA, USA' }
+  - { date: 'Apr 2026', event: 'ITC Luncheon', place: 'Center for Astrophysics | Harvard &amp; Smithsonian, Cambridge MA, USA' }
+  - { date: 'Mar 2026', event: 'Galaxies Seminar', place: 'University of Michigan, Ann Arbor MI, USA' }
+  - { date: 'Oct 2025', event: 'Ph.D. Colloquium', place: 'Leiden University, Leiden, The Netherlands' }
+  - { date: 'Sep 2024', event: 'Cosmology Seminar', place: 'UC Berkeley, Berkeley CA, USA' }
+  - { date: 'May 2024', event: 'Galaxy Formation Meeting', place: 'Center for Computational Astrophysics, New York, USA' }
+  - { date: 'May 2024', event: 'Cosmology Talk', place: 'Princeton University, Princeton NJ, USA' }
+  - { date: 'May 2024', event: 'Monday Afternoon Talks', place: 'MIT, Cambridge MA, USA' }
+  - { date: 'Dec 2023', event: 'Cosmo-Talk', place: 'Scuola Normale Superiore, Pisa, Italy' }
+
+public:
+  - { date: 'Dec 2023', event: 'Cerimonia dei Diplomi', place: 'Scuola Normale Superiore, Pisa, Italy' }
+  - { date: 'Nov 2022', event: 'Una stella del cielo', place: 'Osservatorio Astronomico di Capodimonte, Napoli, Italy' }

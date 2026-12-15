@@ -1,9 +1,10 @@
 ---
 layout: default
+title: Research
 active: research
 mathjax: true
 heading: Research
-description: Research by Elia Pizzati on supermassive black holes and quasars, including semi-empirical growth models, quasar clustering, proximity zones, pulsar timing arrays, galactic outflows, protoplanetary discs, and gravitational waves.
+description: Research by Elia Pizzati on supermassive black holes and quasars, including semi-empirical growth models, quasar clustering, proximity zones, gravitational waves from black hole mergers, machine learning methods for inference, galactic outflows, and protoplanetary discs.
 ---
 
 <div class="prose">
@@ -35,7 +36,9 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 			<a href="#prox_zones">quasar proximity zones</a> as a clock for black hole growth, explored what
 			<a href="#mergers">gravitational waves</a> tell us about black hole mergers, studied
 			<a href="#simulations">massive black holes in hydrodynamical simulations</a>, and looked into
-			the puzzling JWST population of <a href="#lrd">&ldquo;little red dots&rdquo;</a>.
+			the puzzling JWST population of <a href="#lrd">&ldquo;little red dots&rdquo;</a>. Much of
+			this work relies on <a href="#machine_learning">machine learning methods</a>, which make
+			it possible to fit expensive simulations to data.
 		</p>
 
 		<p>
@@ -52,30 +55,33 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 				<h2>Semi-empirical models for black hole growth</h2>
 			</header>
 
-			<div class="research-figure"><img src="images/baqaro/mbh_mhalo_trajectories.webp" alt="Growth histories of individual black holes in the black hole mass versus halo mass plane, coloured by redshift" /></div>
+			<div class="research-figure"><img src="images/baqaro/mbh_mhalo_trajectories.webp" width="900" height="740" loading="lazy" alt="Growth histories of individual black holes in the black hole mass versus halo mass plane, coloured by redshift" /></div>
 
 			<div class="research-text">
-				How do supermassive black holes assemble their mass, and what does that history look like for an
-				individual object rather than for the population as a whole? <b>Semi-empirical models</b> offer
-				a way into this question: they place a black hole in every dark matter halo of a cosmological
-				simulation, grow it through a few physically motivated rules, and let the data decide what those
-				rules should be. Because the halos come from a simulation, the models inherit a realistic cosmic
-				environment, and because the rules are few, they can be fitted to observations rather than tuned
-				by hand.
-
-				I am particularly interested in the <b>stochastic nature of accretion</b>, where a single
-				timescale sets both how fast a black hole grows and how long it shines as a quasar, tying the
-				growth of the population to the lightcurves of individual objects. This is the idea behind <b><a
-				href="baqaro.html">BAQARO</a></b>, a framework for black hole growth and quasar activity across
-				cosmic time. Alongside it, I am interested in <b>analytical descriptions</b> of black hole
-				growth, such as the continuity equation for the black hole mass function, and in how they relate
-				to the stochastic growth histories seen in the simulations.
+				<p>
+					How do supermassive black holes assemble their mass, and what does that history look like for an
+					individual object rather than for the population as a whole? <b>Semi-empirical models</b> offer
+					a way into this question: they place a black hole in every dark matter halo of a cosmological
+					simulation, grow it through a few physically motivated rules, and let the data decide what those
+					rules should be. Because the halos come from a simulation, the models inherit a realistic cosmic
+					environment, and because the rules are few, they can be fitted to observations rather than tuned
+					by hand.
+				</p>
+				<p>
+					I am particularly interested in the <b>stochastic nature of accretion</b>, where a single
+					timescale sets both how fast a black hole grows and how long it shines as a quasar, tying the
+					growth of the population to the lightcurves of individual objects. This is the idea behind <b><a
+					href="baqaro.html">BAQARO</a></b>, a framework for black hole growth and quasar activity across
+					cosmic time. Alongside it, I am interested in <b>analytical descriptions</b> of black hole
+					growth, such as the continuity equation for the black hole mass function, and in how they relate
+					to the stochastic growth histories seen in the simulations.
+				</p>
 			</div>
 
 			<div class="relevant-pubs">
 				<h4>Relevant publications</h4>
 				<ul>
-					<li>{% if site.data.baqaro.paper_url and site.data.baqaro.paper_url != "" %}<a href="{{ site.data.baqaro.paper_url }}">Pizzati et al. 2026</a>{% else %}Pizzati et al. 2026{% endif %} (submitted),
+					<li>{% if site.data.baqaro.paper_url and site.data.baqaro.paper_url != "" %}<a href="{{ site.data.baqaro.paper_url }}">Pizzati et al. 2026</a>{% else %}Pizzati et al. 2026{% endif %} (MNRAS, in press),
 						<i>{{ site.data.baqaro.paper_title }}</i></li>
 				</ul>
 			</div>
@@ -86,21 +92,24 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 				<h2>Quasar clustering and population models</h2>
 			</header>
 
-			<div class="research-figure"><img src="images/slide_intro_model.jpg" alt="Schematic of the quasar population model" /></div>
+			<div class="research-figure"><img src="images/slide_intro_model.jpg" width="650" height="333" loading="lazy" alt="Schematic of the quasar population model" /></div>
 
 			<div class="research-text">
-				Quasar clustering measures how strongly quasars trace the underlying matter, and thus how
-				massive the <b>dark matter halos</b> that host them are. Together with the luminosity function,
-				it tells us what fraction of halos host an active quasar at any given time, and hence how long
-				quasars shine. Wide-field surveys have shown that quasars are remarkably strongly clustered at
-				high redshift, so much so that reproducing the measurements at \(z\approx4\) has challenged
-				models for over a decade.
-
-				I am interested in <b>population models</b> that connect quasars to dark matter halos in large
-				cosmological simulations, and reproduce their clustering and demographics at the same time. The
-				key ingredient is the stochastic relation between quasar luminosity and halo mass: once it is
-				constrained, the models predict where quasars live, how long they are active, and how their
-				environments evolve across cosmic time.
+				<p>
+					Quasar clustering measures how strongly quasars trace the underlying matter, and thus how
+					massive the <b>dark matter halos</b> that host them are. Together with the luminosity function,
+					it tells us what fraction of halos host an active quasar at any given time, and hence how long
+					quasars shine. Wide-field surveys have shown that quasars are remarkably strongly clustered at
+					high redshift, so much so that reproducing the measurements at \(z\approx4\) has challenged
+					models for over a decade.
+				</p>
+				<p>
+					I am interested in <b>population models</b> that connect quasars to dark matter halos in large
+					cosmological simulations, and reproduce their clustering and demographics at the same time. The
+					key ingredient is the stochastic relation between quasar luminosity and halo mass: once it is
+					constrained, the models predict where quasars live, how long they are active, and how their
+					environments evolve across cosmic time.
+				</p>
 			</div>
 
 			<div class="relevant-pubs">
@@ -119,27 +128,30 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 				<h2>JWST measurements of quasar environments</h2>
 			</header>
 
-			<div class="research-figure"><img src="images/qhmf_z6.png" alt="Quasar host halo mass function at z~6" /></div>
+			<div class="research-figure"><img src="images/qhmf_z6.webp" width="650" height="525" loading="lazy" alt="Quasar host halo mass function at z~6" /></div>
 
 			<div class="research-text">
-				JWST has made it possible to measure the <b>clustering of quasars and galaxies</b> deep into the
-				Epoch of Reionization. Slitless spectroscopy maps the [OIII]-emitting galaxies around bright
-				\(z\gtrsim6\) quasars, revealing a wide range of environments, from sparse fields to rich
-				overdensities, and delivering the first quasar&ndash;galaxy cross-correlation measurements at
-				these redshifts.
-
-				I work with the <b>EIGER</b> and <b>ASPIRE</b> teams on interpreting these measurements: turning
-				galaxy maps into host halo masses and duty cycles, understanding the role of <b>cosmic
-				variance</b> and satellite galaxies in the small volumes that JWST probes, and connecting the
-				environments of the first quasars to how their black holes grew. The same techniques are now
-				being pushed to \(z>7\).
+				<p>
+					JWST has made it possible to measure the <b>clustering of quasars and galaxies</b> deep into the
+					Epoch of Reionization. Slitless spectroscopy maps the [OIII]-emitting galaxies around bright
+					\(z\gtrsim6\) quasars, revealing a wide range of environments, from sparse fields to rich
+					overdensities, and delivering the first quasar&ndash;galaxy cross-correlation measurements at
+					these redshifts.
+				</p>
+				<p>
+					I work with the <b>EIGER</b> and <b>ASPIRE</b> teams on interpreting these measurements: turning
+					galaxy maps into host halo masses and duty cycles, understanding the role of <b>cosmic
+					variance</b> and satellite galaxies in the small volumes that JWST probes, and connecting the
+					environments of the first quasars to how their black holes grew. The same techniques are now
+					being pushed to \(z>7\).
+				</p>
 			</div>
 
 			<div class="relevant-pubs">
 				<h4>Relevant publications</h4>
 				<ul>
 					<li><a href="https://doi.org/10.3847/1538-4357/ad778b">Eilers, Mackenzie, Pizzati, et al. 2024</a>,
-						<i>EIGER VI. The Correlation Function, Host Halo Mass and Duty Cycle of Luminous Quasars at \(z\approx6\)</i></li>
+						<i>EIGER VI. The Correlation Function, Host Halo Mass and Duty Cycle of Luminous Quasars at \(z\gtrsim6\)</i></li>
 					<li><a href="https://arxiv.org/abs/2602.04974">Huang, Hennawi, Pizzati, et al. 2026a</a>,
 						<i>Clustering of \(z\sim6.6\) Quasars and [O III] Emitters Constrains Host Halo Masses and Duty Cycles in 25 ASPIRE Fields</i></li>
 					<li><a href="https://arxiv.org/abs/2605.11077">Huang, Pizzati, et al. 2026b</a>,
@@ -153,20 +165,23 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 				<h2>Quasar proximity zones and lifetimes</h2>
 			</header>
 
-			<div class="research-figure"><img src="images/prox_zone_transmission.webp" alt="Lyman-alpha transmission around a quasar for a range of quasar lifetimes, showing how the proximity zone grows with lifetime" /></div>
+			<div class="research-figure"><img src="images/prox_zone_transmission.webp" width="900" height="753" loading="lazy" alt="Lyman-alpha transmission around a quasar for a range of quasar lifetimes, showing how the proximity zone grows with lifetime" /></div>
 
 			<div class="research-text">
-				A luminous quasar ionizes the intergalactic medium around it, and the region of enhanced transmission in its spectrum, the <b>proximity zone</b>, records how long and how
-				steadily the quasar has been shining. Proximity zones are one of the few <b>clocks
-				for quasar activity</b> and black hole growth, and at \(z>7\) they also carry information on the
-				neutral fraction of the surrounding gas.
-
-				I am interested in what these zones tell us once we move beyond the picture of a quasar that
-				turns on at constant luminosity. My work combines <b>stochastic quasar lightcurves</b> from
-				semi-empirical growth models with radiative transfer through the intergalactic medium, to ask
-				what proximity zones look like when quasars flicker, what they can and cannot constrain about
-				the growth history of the black hole, and how this affects what we infer about the state of the
-				early Universe.
+				<p>
+					A luminous quasar ionizes the intergalactic medium around it, and the region of enhanced transmission in its spectrum, the <b>proximity zone</b>, records how long and how
+					steadily the quasar has been shining. Proximity zones are one of the few <b>clocks
+					for quasar activity</b> and black hole growth, and at \(z>7\) they also carry information on the
+					neutral fraction of the surrounding gas.
+				</p>
+				<p>
+					I am interested in what these zones tell us once we move beyond the picture of a quasar that
+					turns on at constant luminosity. My work combines <b>stochastic quasar lightcurves</b> from
+					semi-empirical growth models with radiative transfer through the intergalactic medium, to ask
+					what proximity zones look like when quasars flicker, what they can and cannot constrain about
+					the growth history of the black hole, and how this affects what we infer about the state of the
+					early Universe.
+				</p>
 			</div>
 
 			<div class="relevant-pubs">
@@ -183,23 +198,26 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 				<h2>Black hole mergers and gravitational waves</h2>
 			</header>
 
-			<div class="research-figure"><img src="images/baqaro/merger_accretion_fraction.webp" alt="Fraction of black hole mass growth due to mergers, as a function of redshift and black hole mass" /></div>
+			<div class="research-figure"><img src="images/baqaro/merger_accretion_fraction.webp" width="900" height="753" loading="lazy" alt="Fraction of black hole mass growth due to mergers, as a function of redshift and black hole mass" /></div>
 
 			<div class="research-text">
-				Supermassive black holes grow in two ways: by accreting gas, and by merging with one another
-				when their host galaxies and halos merge. Accretion is what makes quasars shine and is well
-				charted by their demographics; the <b>merger channel</b> is much harder to observe, and its
-				contribution to black hole growth is still uncertain. <b>Gravitational waves</b> offer the
-				cleanest way to see it: pulsar timing arrays have found evidence for a nanohertz background from
-				the population of supermassive black hole binaries, and LISA will detect individual mergers out
-				to the highest redshifts.
-
-				I am interested in whether these signals can constrain the merger channel of black hole growth,
-				and in whether they are consistent with what quasars tell us. Quasar observables and binary
-				observables such as the pulsar-timing background probe the same black hole population through
-				different channels, and a model that follows black holes through both <b>accretion and
-				mergers</b> in a cosmological context can be confronted with both at once, testing whether one
-				picture of black hole growth can account for everything we see.
+				<p>
+					Supermassive black holes grow in two ways: by accreting gas, and by merging with one another
+					when their host galaxies and halos merge. Accretion is what makes quasars shine and is well
+					charted by their demographics; the <b>merger channel</b> is much harder to observe, and its
+					contribution to black hole growth is still uncertain. <b>Gravitational waves</b> offer the
+					cleanest way to see it: pulsar timing arrays have found evidence for a nanohertz background from
+					the population of supermassive black hole binaries, and LISA will detect individual mergers out
+					to the highest redshifts.
+				</p>
+				<p>
+					I am interested in whether these signals can constrain the merger channel of black hole growth,
+					and in whether they are consistent with what quasars tell us. Quasar observables and binary
+					observables such as the pulsar-timing background probe the same black hole population through
+					different channels, and a model that follows black holes through both <b>accretion and
+					mergers</b> in a cosmological context can be confronted with both at once, testing whether one
+					picture of black hole growth can account for everything we see.
+				</p>
 			</div>
 		</section>
 
@@ -209,21 +227,24 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 			</header>
 
 			<div class="research-figure">
-				<img src="images/flamingo_resized.png" alt="Large-volume cosmological hydrodynamical simulation" />
+				<img src="images/flamingo_resized.webp" width="650" height="754" loading="lazy" alt="Large-volume cosmological hydrodynamical simulation" />
 				<span class="fig-credit">Image: Schaye et al. 2023</span>
 			</div>
 
 			<div class="research-text">
-				<b>Cosmological hydrodynamical simulations</b> follow the growth of cosmic structure while
-				modeling the physics of gas, stars, and black holes, and now reproduce many properties of
-				galaxies. The population of supermassive black holes they produce, and especially the rare,
-				luminous quasars that can only be captured in very large volumes, is much less tested.
-
-				I use large-volume simulations such as <b>FLAMINGO</b> to compare their quasar populations with
-				observations, from the luminosity function to the clustering of bright quasars and the halos
-				that host them. This is a direct test of the <b>black hole growth and feedback</b> prescriptions
-				these simulations rely on, and a complementary view to the empirical models above, where the
-				physics is inferred from the data rather than imposed.
+				<p>
+					<b>Cosmological hydrodynamical simulations</b> follow the growth of cosmic structure while
+					modeling the physics of gas, stars, and black holes, and now reproduce many properties of
+					galaxies. The population of supermassive black holes they produce, and especially the rare,
+					luminous quasars that can only be captured in very large volumes, is much less tested.
+				</p>
+				<p>
+					I use large-volume simulations such as <b>FLAMINGO</b> to compare their quasar populations with
+					observations, from the luminosity function to the clustering of bright quasars and the halos
+					that host them. This is a direct test of the <b>black hole growth and feedback</b> prescriptions
+					these simulations rely on, and a complementary view to the empirical models above, where the
+					physics is inferred from the data rather than imposed.
+				</p>
 			</div>
 
 			<div class="relevant-pubs">
@@ -240,19 +261,22 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 				<h2>The JWST little red dots</h2>
 			</header>
 
-			<div class="research-figure"><img src="images/mock_lrds_cropped.png" alt="Mock little red dots analysis" /></div>
+			<div class="research-figure"><img src="images/mock_lrds_cropped.webp" width="650" height="641" loading="lazy" alt="Mock little red dots analysis" /></div>
 
 			<div class="research-text">
-				JWST has revealed an abundant population of compact, red, broad-line sources, the
-				<b>&ldquo;little red dots&rdquo;</b>, whose nature is still debated. If they are accreting black
-				holes, they far outnumber the unobscured quasars of similar luminosity found in wide-field
-				surveys, which would call for a revision of how supermassive black holes grow in the early
-				Universe.
-
-				I am interested in how these objects fit into the picture of early black hole growth, and in
-				particular in what their <b>demographics and clustering</b> tell us about the halos they live in
-				and their relation to unobscured quasars: whether the two populations can share the same halos,
-				or whether little red dots represent a different phase in the life of early black holes.
+				<p>
+					JWST has revealed an abundant population of compact, red, broad-line sources, the
+					<b>&ldquo;little red dots&rdquo;</b>, whose nature is still debated. If they are accreting black
+					holes, they far outnumber the unobscured quasars of similar luminosity found in wide-field
+					surveys, which would call for a revision of how supermassive black holes grow in the early
+					Universe.
+				</p>
+				<p>
+					I am interested in how these objects fit into the picture of early black hole growth, and in
+					particular in what their <b>demographics and clustering</b> tell us about the halos they live in
+					and their relation to unobscured quasars: whether the two populations can share the same halos,
+					or whether little red dots represent a different phase in the life of early black holes.
+				</p>
 			</div>
 
 			<div class="relevant-pubs">
@@ -260,6 +284,49 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 				<ul>
 					<li><a href="https://doi.org/10.1093/mnras/staf660">Pizzati et al. 2025</a>,
 						<i>&ldquo;Little Red Dots&rdquo; cannot reside in the same dark matter halos as comparably luminous unobscured quasars</i></li>
+				</ul>
+			</div>
+		</section>
+
+		<section id="machine_learning">
+			<header>
+				<h2>Machine learning methods for inference</h2>
+			</header>
+
+			<div class="research-figure">
+				<img src="images/emulator_qlf_coherence.webp" width="960" height="743" loading="lazy" alt="Emulator predictions for the quasar luminosity function at redshift 2, for different values of the coherence timescale of accretion" />
+				<span class="fig-credit">Emulated quasar luminosity function at \(z=2\) for different coherence timescales of accretion (dashed: best fit).</span>
+			</div>
+
+			<div class="research-text">
+				<p>
+					The models I work with are expensive. Growing a black hole in every halo of a large
+					cosmological simulation takes hours for a single choice of parameters, and following the
+					radiation of a quasar through the intergalactic medium has to be repeated for thousands of
+					sightlines. A statistical comparison with observations, on the other hand, needs millions of
+					model evaluations. <b>Machine learning</b> bridges this gap: a fast surrogate is trained on a
+					limited number of simulations, and then takes their place in the inference.
+				</p>
+				<p>
+					For <b><a href="baqaro.html">BAQARO</a></b>, I trained <b>Gaussian-process emulators</b> on
+					several thousand runs of the model, spread over its six-dimensional parameter space. They
+					predict the quasar luminosity function, the black hole mass function, the distribution of
+					Eddington ratios, and the masses of the host halos in milliseconds, which makes a full
+					Bayesian analysis possible. The emulators are public, and they are light enough to run
+					<a href="baqaro.html#explorer">live in the browser</a>. I am also using <b>normalizing
+					flows</b> to learn directly from simulations distributions that have no simple analytical
+					form, such as the sizes of quasar proximity zones at a given luminosity. The flow then acts
+					as the likelihood of the observed data, an example of <b>simulation-based inference</b>
+					that does not require choosing a functional form in advance.
+				</p>
+			</div>
+
+			<div class="relevant-pubs">
+				<h4>Relevant publications</h4>
+				<ul>
+					<li><a href="{{ site.data.baqaro.paper_url }}">Pizzati et al. 2026</a> (MNRAS, in press),
+						<i>{{ site.data.baqaro.paper_title }}</i>;
+						the emulators are part of the <a href="{{ site.data.baqaro.data_url }}">data release</a></li>
 				</ul>
 			</div>
 		</section>
@@ -272,18 +339,20 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 			</header>
 
 			<div class="research-figure">
-				<img src="images/m82.jpg" alt="Galactic outflow (M82)" />
+				<img src="images/m82.jpg" width="650" height="507" loading="lazy" alt="Galactic outflow (M82)" />
 				<span class="fig-credit">Image: NASA</span>
 			</div>
 
 			<div class="research-text">
-				ALMA has revealed that many galaxies at \(z>4\) are surrounded by <b>extended halos of [CII]
-				emission</b>, reaching 10&ndash;15 kpc, which even detailed zoom-in simulations struggle to
-				reproduce. During my Master's work I studied whether these halos are the signature of
-				<b>galactic outflows</b>: gas expelled by star formation that cools rapidly in the inner halo
-				and lights up in [CII]. A semi-analytical outflow model reproduces the observed emission
-				profiles, including those of the ALMA ALPINE survey, suggesting that star-formation-driven
-				feedback was already shaping galaxies well into the Epoch of Reionization.
+				<p>
+					ALMA has revealed that many galaxies at \(z>4\) are surrounded by <b>extended halos of [CII]
+					emission</b>, reaching 10&ndash;15 kpc, which even detailed zoom-in simulations struggle to
+					reproduce. During my Master's work I studied whether these halos are the signature of
+					<b>galactic outflows</b>: gas expelled by star formation that cools rapidly in the inner halo
+					and lights up in [CII]. A semi-analytical outflow model reproduces the observed emission
+					profiles, including those of the ALMA ALPINE survey, suggesting that star-formation-driven
+					feedback was already shaping galaxies well into the Epoch of Reionization.
+				</p>
 			</div>
 
 			<div class="relevant-pubs">
@@ -291,7 +360,7 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 				<ul>
 					<li><a href="https://doi.org/10.1093/mnras/staa1163">Pizzati et al. 2020</a>,
 						<i>Outflows and extended [CII] haloes in high-redshift galaxies</i></li>
-					<li><a href="https://doi.org/10.1093/mnras/stac3816">Pizzati et al. 2023</a>,
+					<li><a href="https://doi.org/10.1093/mnras/stac3816">Pizzati et al. 2023a</a>,
 						<i>[CII] Haloes in ALPINE galaxies: smoking-gun of galactic outflows?</i></li>
 				</ul>
 			</div>
@@ -302,23 +371,25 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 				<h2>Turbulence and morphology of protoplanetary discs</h2>
 			</header>
 
-			<div class="research-figure"><img src="images/disk_paper.jpg" alt="Protoplanetary disc model" /></div>
+			<div class="research-figure"><img src="images/disk_paper.jpg" width="650" height="739" loading="lazy" alt="Protoplanetary disc model" /></div>
 
 			<div class="research-text">
-				The strength of <b>turbulence</b> in protoplanetary discs controls how gas accretes and how
-				planets form, but it is notoriously hard to measure. One handle is the <b>vertical thickness</b>
-				of the dust layer, which turbulence stirs up. With ALMA resolving rings and gaps in disc images,
-				the thickness can be read off from projection effects: a gap looks shallower along the disc's
-				minor axis than along its major axis, by an amount that depends on the disc's vertical
-				structure. Applying this method to high-resolution <b>DSHARP</b> observations with radiative
-				transfer models, we found that the dust layers are thin, implying <b>low levels of
-				turbulence</b>.
+				<p>
+					The strength of <b>turbulence</b> in protoplanetary discs controls how gas accretes and how
+					planets form, but it is notoriously hard to measure. One handle is the <b>vertical thickness</b>
+					of the dust layer, which turbulence stirs up. With ALMA resolving rings and gaps in disc images,
+					the thickness can be read off from projection effects: a gap looks shallower along the disc's
+					minor axis than along its major axis, by an amount that depends on the disc's vertical
+					structure. Applying this method to high-resolution <b>DSHARP</b> observations with radiative
+					transfer models, we found that the dust layers are thin, implying <b>low levels of
+					turbulence</b>.
+				</p>
 			</div>
 
 			<div class="relevant-pubs">
 				<h4>Relevant publications</h4>
 				<ul>
-					<li><a href="https://doi.org/10.1093/mnras/stad2057">Pizzati et al. 2023</a>,
+					<li><a href="https://doi.org/10.1093/mnras/stad2057">Pizzati et al. 2023b</a>,
 						<i>Constraining turbulence in protoplanetary discs using the gap contrast: an application to the DSHARP sample</i></li>
 				</ul>
 			</div>
@@ -329,16 +400,18 @@ description: Research by Elia Pizzati on supermassive black holes and quasars, i
 				<h2>Overlapping gravitational-wave signals in next-generation detectors</h2>
 			</header>
 
-			<div class="research-figure"><img src="images/overlap_gw.jpg" alt="Overlapping gravitational-wave signals" /></div>
+			<div class="research-figure"><img src="images/overlap_gw.jpg" width="650" height="487" loading="lazy" alt="Overlapping gravitational-wave signals" /></div>
 
 			<div class="research-text">
-				Next-generation gravitational-wave detectors such as <b>Cosmic Explorer</b> and the <b>Einstein
-				Telescope</b> will observe hundreds of thousands of compact binary mergers per year. Signals
-				will be so frequent that they <b>overlap in time</b>, a regime in which standard
-				parameter-estimation pipelines are not guaranteed to work. We quantified the biases that arise
-				when existing pipelines are applied to overlapping signals, and showed that they can be handled
-				with current infrastructure as long as the mergers are more than a second or two apart, while
-				closer pairs require new analysis strategies.
+				<p>
+					Next-generation gravitational-wave detectors such as <b>Cosmic Explorer</b> and the <b>Einstein
+					Telescope</b> will observe hundreds of thousands of compact binary mergers per year. Signals
+					will be so frequent that they <b>overlap in time</b>, a regime in which standard
+					parameter-estimation pipelines are not guaranteed to work. We quantified the biases that arise
+					when existing pipelines are applied to overlapping signals, and showed that they can be handled
+					with current infrastructure as long as the mergers are more than a second or two apart, while
+					closer pairs require new analysis strategies.
+				</p>
 			</div>
 
 			<div class="relevant-pubs">

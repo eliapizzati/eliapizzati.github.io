@@ -16,11 +16,11 @@
 import { loadShared, loadQuantity, predict, outOfBounds } from "./baqaro-emulator.js";
 import { drawPanel, trustedSpan, TOL, zColour, FLOOR_MARGIN } from "./baqaro-plot.js";
 import { erdfRelation, lightcurve, runningMean, lambdaEdd, growthTrack,
-	drwTrack, growthRatePerMyr } from "./baqaro-physics.js";
+	drwTrack, meanGrowthRatePerMyr, ADAF_ETA_CRIT } from "./baqaro-physics.js";
 import { loadClustering, clusteringCurve } from "./baqaro-clustering.js";
 
 const BASE = "assets/emulator";
-export const FIDUCIAL = [-1.235476, 0.832736, 0.507524, 5.894683, -6.469369, 0.505643];
+export const FIDUCIAL = [-1.230071, 0.839931, 0.496464, 5.824241, -6.376841, 0.496323];
 
 // Paper notation, not the code's internal names. Readers arrive from the
 // paper, and a slider called "std_0" is not findable in Table 1.
@@ -62,8 +62,8 @@ export function sliderRange(name, [lo, hi]) {
  *
  *     log10 M_seed = log10 f_seed + 10.5
  *
- * Verified against the paper's Table 1 at both ends: the fiducial -6.4694 maps
- * to 4.03, and the prior [-7.5, -3.5] maps to [3.0, 7.0].
+ * Verified against the paper's Table 1 at both ends: the fiducial -6.3768 maps
+ * to 4.12, and the prior [-7.5, -3.5] maps to [3.0, 7.0].
  */
 const SEED_PIVOT_DEX = 10.5;
 const DISPLAY = {
@@ -389,9 +389,9 @@ export function accretionSpec(theta, population) {
  * starts at 10^8 Msun, a black hole in the quasar epoch rather than a seed, so
  * the luminosities that come out of it are the ones a survey would see.
  */
-const M_START_DEX = 8.0;
+export const M_START_DEX = 8.0;
 // L_bol = lambda_Edd * L_Edd(M) ; log10 L_Edd/erg/s = log10 M + 38.1
-const LOGL_EDD = 38.1;
+export const LOGL_EDD = 38.1;
 
 const spanPadded = (arr, padLo, padHi) => {
 	let lo = Infinity, hi = -Infinity;
@@ -400,15 +400,16 @@ const spanPadded = (arr, padLo, padHi) => {
 };
 
 export function growthSpec(theta) {
-	const W = 100, SEED = 21;   // the same realisation as the panel above
-	const lucky = growthTrack(theta, { windowMyr: W, seed: SEED });
-	const meanEta = Math.pow(10, lucky.lc.mu + 0.5 * Math.LN10 * theta[2] * theta[2]);
-	const steady = growthTrack(theta, { windowMyr: W, seed: SEED, steadyEta: meanEta });
+	const W = 100;              // the same realisation as the panel above
+	const lucky = growthTrack(theta, { windowMyr: W, seed: LC_SEED });
+	// the dashed track is the average black hole: the expected growth rate, not
+	// the rate at the mean eta (1.6% lower, since (1 - eps) varies with eta)
+	const rate = meanGrowthRatePerMyr(lucky.lc.mu, theta[2]);
 
 	const mass = Float64Array.from(lucky.y, (g) => M_START_DEX + g);
-	const massSteady = Float64Array.from(steady.y, (g) => M_START_DEX + g);
+	const massSteady = Float64Array.from(lucky.t, (tj) => M_START_DEX + (rate * tj) / Math.LN10);
 	const lbol = Float64Array.from(lucky.lc.y, (ly, j) =>
-		mass[j] + LOGL_EDD + Math.log10(Math.max(lambdaEdd(Math.pow(10, ly)), 1e-12)));
+		mass[j] + LOGL_EDD + Math.log10(Math.max(lambdaEdd(Math.pow(10, ly), ADAF_ETA_CRIT), 1e-12)));
 
 	const [mLo, mHi] = spanPadded([...mass, ...massSteady], 0.03, 0.06);
 	const [lLo, lHi] = spanPadded(lbol, 0.3, 0.5);
@@ -420,7 +421,7 @@ export function growthSpec(theta) {
 		curves: [
 			{ x: lucky.t, y: lbol, colour: COL_LBOL, axis: "right", label: "L_bol" },
 			{ x: lucky.t, y: mass, colour: COL_MASS, label: "M_BH" },
-			{ x: steady.t, y: massSteady, colour: COL_MASS, dashed: true, width: 2.2,
+			{ x: lucky.t, y: massSteady, colour: COL_MASS, dashed: true, width: 2.2,
 			  alpha: 0.9, label: "M_BH at the average rate" },
 		],
 		legendLeft: true, legendCols: 3,
@@ -501,6 +502,18 @@ export function seedingSpec(theta, bhmf) {
 	};
 }
 
+// ONE seed for the step panels and the damped-random-walk panels: both read
+// the same random history (baqaro-physics.js, NOISE_CLOCK = "tau": draw number
+// b for step b, and the same draws split finer for the walk), so the two pairs
+// show the same bursts and the tau slider stretches both alike.
+// The seed is picked (search over 8 million, 2026-12-14) for a history that
+// reads well: the first two draws are high (+1.6 and +1.3 sigma), no draw of
+// the first 150 is below -2.4 or above +2.7 sigma (the first version, seed 21,
+// had a dip to log eta = -4 that stretched the luminosity axis), none of the
+// first 1000 beyond 3.3, and the black hole ends ahead of the average in both
+// models at every tau of the slider.
+const LC_SEED = 3884516;
+
 // Colours from plotting_lightcurves_highz.py, so the panel and the paper's
 // lightcurve figure read the same way: eta_acc grey behind, lambda_Edd purple.
 const COL_MDOT = "#a6a6a6", COL_ETA = "#5e4fa2", COL_MASS = "#a00c1d", COL_LBOL = "#06437F";
@@ -508,16 +521,30 @@ const COL_MDOT = "#a6a6a6", COL_ETA = "#5e4fa2", COL_MASS = "#a00c1d", COL_LBOL 
 // average rate). TOL[3] mustard was too light to see against the noise.
 const COL_AVG = "#b8860b";
 
+/**
+ * The y range of the two accretion-rate panels (step model and walk).
+ * -2 to 2 at the best fit. The curves mostly stay between -2 and +0.9 there;
+ * the deepest dips run off the bottom of the frame, and the legend needs the
+ * top. The range follows the mean and the scatter only (in steps of 0.5), so
+ * it holds still while tau slides and makes room when the mean or the scatter
+ * slider pushes the curves out.
+ */
+function rateAxis(mu, sigma) {
+	return {
+		yMin: Math.min(-2, Math.floor((mu - 2 * sigma) * 2) / 2),
+		yMax: Math.max(2, Math.ceil((mu + 3 * sigma + 1.3) * 2) / 2),
+	};
+}
+
 export function variabilitySpec(theta) {
 	const W = 100;
-	// seed 21: opens with two strongly high draws (z = 2.1, 1.5), so the average
-	// starts ABOVE the long-run value, and it is still ahead at 100 Myr (1.16x the
-	// mass the average rate would build). Both halves matter: a seed that starts
-	// high and ends behind would contradict the growth panel below it.
-	const SEED = 21;
-	const cur = lightcurve(theta, { windowMyr: W, seed: SEED });
-	const mean = runningMean(theta, { windowMyr: W, seed: SEED });
-	const lam = Float64Array.from(cur.y, (ly) => Math.log10(Math.max(lambdaEdd(Math.pow(10, ly)), 1e-10)));
+	// LC_SEED: the history opens with two high draws, so the average starts
+	// ABOVE the long-run value and the black hole is still ahead at 100 Myr
+	// (step +0.04 dex, walk +0.08 dex at the best fit). The text of step 3 says
+	// "opens with two strong bursts and stays ahead": change both together.
+	const cur = lightcurve(theta, { windowMyr: W, seed: LC_SEED });
+	const mean = runningMean(theta, { windowMyr: W, seed: LC_SEED });
+	const lam = Float64Array.from(cur.y, (ly) => Math.log10(Math.max(lambdaEdd(Math.pow(10, ly), ADAF_ETA_CRIT), 1e-10)));
 
 	// What the average converges to given unlimited time: the ARITHMETIC mean of
 	// the lognormal, mu + ln(10) sigma^2 / 2 in log10.
@@ -525,7 +552,7 @@ export function variabilitySpec(theta) {
 
 	return {
 		xs: cur.t, xLabel: "", yLabel: "log₁₀ η_acc ,  log₁₀ λ_Edd",
-		xMin: 0, xMax: W, yMin: -2.5, yMax: 2,
+		xMin: 0, xMax: W, ...rateAxis(cur.mu, theta[2]),
 		curves: [
 			{ x: cur.t, y: cur.y, colour: COL_MDOT, label: "η_acc" },
 			{ x: cur.t, y: lam, colour: COL_ETA, label: "λ_Edd" },
@@ -544,11 +571,14 @@ export function variabilitySpec(theta) {
 // ---------------------------------------------------------------------------
 // The DRW twin of the two panels above: identical layout, labels and colours,
 // with the block process replaced by the damped random walk (baqaro-physics.js
-// section 4). Same window, same seed constant, so the two pairs read as the
-// same experiment with one ingredient swapped.
+// section 4). Same window, so the two pairs read as the same experiment with
+// one ingredient swapped.
 // ---------------------------------------------------------------------------
 
-const DRW_SEED = 21;
+// DRW_SEED is LC_SEED (defined with the step panels): the walk reads the same
+// random history as the step model, so this pair shows the same bursts as the
+// pair above with only the shape of the memory swapped.
+const DRW_SEED = LC_SEED;
 
 /** ~2 significant figures, for the damping time in the panel title. */
 const fmtMyr = (v) => Number(v.toPrecision(2)).toString();
@@ -556,12 +586,12 @@ const fmtMyr = (v) => Number(v.toPrecision(2)).toString();
 export function drwVariabilitySpec(theta) {
 	const W = 100;
 	const d = drwTrack(theta, { windowMyr: W, seed: DRW_SEED });
-	const lam = Float64Array.from(d.y, (ly) => Math.log10(Math.max(lambdaEdd(Math.pow(10, ly)), 1e-10)));
+	const lam = Float64Array.from(d.y, (ly) => Math.log10(Math.max(lambdaEdd(Math.pow(10, ly), ADAF_ETA_CRIT), 1e-10)));
 	const logMeanEta = d.mu + 0.5 * Math.LN10 * theta[2] * theta[2];
 
 	return {
 		xs: d.t, xLabel: "", yLabel: "log₁₀ η_acc ,  log₁₀ λ_Edd",
-		xMin: 0, xMax: W, yMin: -2.5, yMax: 2,
+		xMin: 0, xMax: W, ...rateAxis(d.mu, theta[2]),
 		curves: [
 			{ x: d.t, y: d.y, colour: COL_MDOT, label: "η_acc" },
 			{ x: d.t, y: lam, colour: COL_ETA, label: "λ_Edd" },
@@ -580,13 +610,12 @@ export function drwVariabilitySpec(theta) {
 export function drwGrowthSpec(theta) {
 	const W = 100;
 	const d = drwTrack(theta, { windowMyr: W, seed: DRW_SEED });
-	const meanEta = Math.pow(10, d.mu + 0.5 * Math.LN10 * theta[2] * theta[2]);
-	const steadyRate = growthRatePerMyr(meanEta);
+	const steadyRate = meanGrowthRatePerMyr(d.mu, theta[2]);   // the average black hole
 
 	const mass = Float64Array.from(d.growth, (g) => M_START_DEX + g);
 	const massSteady = Float64Array.from(d.t, (tj) => M_START_DEX + (steadyRate * tj) / Math.LN10);
 	const lbol = Float64Array.from(d.y, (ly, j) =>
-		mass[j] + LOGL_EDD + Math.log10(Math.max(lambdaEdd(Math.pow(10, ly)), 1e-12)));
+		mass[j] + LOGL_EDD + Math.log10(Math.max(lambdaEdd(Math.pow(10, ly), ADAF_ETA_CRIT), 1e-12)));
 
 	const [mLo, mHi] = spanPadded([...mass, ...massSteady], 0.03, 0.06);
 	const [lLo, lHi] = spanPadded(lbol, 0.3, 0.5);

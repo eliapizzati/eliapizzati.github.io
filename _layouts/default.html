@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>{{ page.title | default: site.title }} | Personal website</title>
+		<title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} | Personal website{% endif %}</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="{{ page.description | default: site.description | strip_newlines }}" />
@@ -9,21 +9,50 @@
 
 		<!-- Open Graph / social sharing -->
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content="{{ page.title | default: site.title }}" />
+		<meta property="og:title" content="{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}" />
+		<meta property="og:site_name" content="{{ site.title }}" />
 		<meta property="og:description" content="{{ page.description | default: site.description | strip_newlines }}" />
 		<meta property="og:url" content="{{ site.url }}{{ page.url }}" />
 		<meta property="og:image" content="{{ site.url }}/{{ page.og_image | default: 'images/foto_Pizzati_small.jpg' }}" />
 		<meta name="twitter:card" content="{% if page.og_image %}summary_large_image{% else %}summary{% endif %}" />
 
+		<link rel="canonical" href="{{ site.url }}{{ page.url }}" />
 		<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+		{% if page.active == "home" %}
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "Person",
+			"name": "Elia Pizzati",
+			"url": "{{ site.url }}/",
+			"image": "{{ site.url }}/images/foto_Pizzati_small.jpg",
+			"jobTitle": "NHFP Einstein Fellow",
+			"affiliation": { "@type": "Organization", "name": "Center for Astrophysics | Harvard & Smithsonian" },
+			"alumniOf": [
+				{ "@type": "CollegeOrUniversity", "name": "Leiden University" },
+				{ "@type": "CollegeOrUniversity", "name": "Scuola Normale Superiore" },
+				{ "@type": "CollegeOrUniversity", "name": "University of Pisa" }
+			],
+			"knowsAbout": ["supermassive black holes", "quasars", "cosmological simulations", "galaxy formation", "Bayesian inference", "machine learning"],
+			"sameAs": [
+				"https://orcid.org/0000-0002-9712-0038",
+				"https://scholar.google.com/citations?user=Pl10rQoAAAAJ",
+				"https://github.com/eliapizzati",
+				"https://www.linkedin.com/in/elia-pizzati-9a3731271"
+			]
+		}
+		</script>
+		{% endif %}
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-		<link rel="stylesheet" href="assets/css/site.css" />
+		<link rel="stylesheet" href="assets/css/site.css?v={{ site.time | date: '%s' }}" />
 		{% if page.mathjax %}
 		<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 		{% endif %}
 	</head>
 	<body>
+
+		<a class="skip-link" href="#main">Skip to content</a>
 
 		{% include icons.html %}
 
@@ -33,8 +62,12 @@
 		<header class="hero">
 			<h1>{{ page.heading | default: site.title }}</h1>
 			{% if page.role %}<p class="role">{{ page.role }}</p>{% endif %}
-			<a class="scroll" href="#main"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+			{% if page.tagline %}<p class="tagline">{{ page.tagline }}</p>{% endif %}
+			<a class="scroll" href="#main" aria-label="Scroll to content"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
 		</header>
+		{% else %}
+		{% if page.hero == "baqaro" %}
+		{% include baqaro_hero.html %}
 		{% else %}
 		<header class="page-header">
 			{% if page.logo %}
@@ -45,6 +78,7 @@
 			{% endif %}
 			{% if page.subheading %}<p>{{ page.subheading }}</p>{% endif %}
 		</header>
+		{% endif %}
 		{% endif %}
 
 		<main id="main">

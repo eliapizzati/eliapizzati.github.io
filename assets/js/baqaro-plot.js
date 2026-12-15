@@ -246,6 +246,9 @@ export function drawPanel(canvas, spec) {
 		const [a, b] = c.span || [0, xs.length - 1];
 		g.strokeStyle = c.colour || TOL[i % TOL.length];
 		g.lineWidth = c.width ?? (c.dashed ? 1.4 : 2.2);
+		// round, not the default miter: on a noisy lightcurve every sharp turn
+		// otherwise throws a spike well past the data
+		g.lineJoin = "round";
 		g.setLineDash(c.dotted ? [1.5, 3] : c.dashed ? [5, 4] : []);
 		g.globalAlpha = c.alpha ?? (c.dashed || c.dotted ? 0.55 : 1);
 		g.beginPath();

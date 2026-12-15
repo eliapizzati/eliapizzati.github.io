@@ -4,6 +4,8 @@ active: home
 hero: large
 heading: Elia Pizzati
 role: NHFP Einstein Fellow · Center for Astrophysics | Harvard & Smithsonian
+tagline: I study how supermassive black holes form and grow across cosmic time, and the quasars they power.
+mathjax: true
 description: >-
   Personal website of Elia Pizzati, NHFP Einstein Fellow at the Center for
   Astrophysics | Harvard & Smithsonian, working on high-redshift quasars and
@@ -11,39 +13,101 @@ description: >-
 ---
 
 <section class="intro">
-	<img src="images/foto_Pizzati_small.jpg" alt="Elia Pizzati" />
+	<img src="images/foto_Pizzati_small.jpg" width="700" height="700" alt="Elia Pizzati" />
 	<div>
 		<h2>Ciao! Welcome to my website</h2>
 		<p>
-			I am a NHFP Einstein Fellow at the <a href="https://www.cfa.harvard.edu/">Center for Astrophysics | Harvard &amp; Smithsonian</a>.
+			I am an NHFP Einstein Fellow at the <a href="https://www.cfa.harvard.edu/">Center for Astrophysics | Harvard &amp; Smithsonian</a>.
 			I recently obtained my Ph.D. at Leiden University (see my <a href="thesis_webpage/">thesis</a>) working in the
 			<a href="https://enigma-igm.github.io/">ENIGMA group</a> of Prof. <a href="https://web.physics.ucsb.edu/~joe/">Joe Hennawi</a>
 			and in the galaxy-formation group of Prof. <a href="https://home.strw.leidenuniv.nl/~schaye/">Joop Schaye</a>.
 			My research focuses on high-redshift quasars and the formation and evolution of supermassive black holes.
 			I am also interested in cosmology and galaxy formation, and have worked on galactic outflows,
 			gravitational waves, and protoplanetary disc morphology. Find out more <a href="about_me.html">about me</a>
-			and my <a href="research.html">research</a>.
+			and my <a href="research.html">research</a>, or have a look at my <a href="cv.html">CV</a>.
 		</p>
 	</div>
 </section>
 
-<section class="cards">
-	<article class="card">
-		<div class="icon"><svg class="icon" aria-hidden="true"><use href="#i-id-card"/></svg></div>
-		<h3>Curriculum Vitae</h3>
-		<p>Ph.D. from Leiden University (2025); education at Scuola Normale Superiore and the University of Pisa. </p>
-		<a class="cta" href="cv.html">View CV &rarr;</a>
-	</article>
-	<article class="card">
-		<div class="icon"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></div>
-		<h3>Publications</h3>
-		<p>21 publications, of which 7 as a first author, and more than 800 citations. Full list <a href="publications.html">here</a>, or browse on ADS.</p>
-		<a class="cta" href="publications.html">See publications &rarr;</a>
-	</article>
-	<article class="card">
-		<div class="icon"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg></div>
-		<h3>Research</h3>
-		<p>High-redshift quasars, supermassive black holes, JWST little red dots, galactic outflows, gravitational waves, and more.</p>
-		<a class="cta" href="research.html">Explore research &rarr;</a>
-	</article>
+<section class="feature">
+	<a class="feature-media" href="baqaro.html"><img src="images/baqaro/model_overview.webp" width="1600" height="617" alt="Overview of the BAQARO model: dark matter halos, black hole growth histories and quasar lightcurves" /></a>
+	<div class="feature-body">
+		<p class="eyebrow">New paper, code and data</p>
+		<h2>BAQARO: black hole growth and quasar activity across cosmic time</h2>
+		<p>
+			A model that places a black hole in every dark matter halo of a large cosmological simulation and
+			lets the data decide how it grows. The paper is accepted in MNRAS, and the code, the emulators and
+			the catalogues are public. The project page lets you change the parameters and see the predictions
+			update in the browser.
+		</p>
+		<p class="feature-links">
+			<a class="btn" href="baqaro.html">Explore BAQARO</a>
+			<a class="btn ghost" href="{{ site.data.baqaro.paper_url }}">Paper</a>
+			<a class="btn ghost" href="{{ site.data.baqaro.code_url }}">Code</a>
+			<a class="btn ghost" href="{{ site.data.baqaro.data_url }}">Data</a>
+		</p>
+	</div>
+</section>
+
+<section class="home-block">
+	<header class="block-head">
+		<h2>Research</h2>
+		<a href="research.html">All research &rarr;</a>
+	</header>
+	<div class="topic-grid">
+		<a class="topic" href="research.html#baqaro">
+			<img src="images/baqaro/mbh_mhalo_trajectories.webp" width="900" height="740" loading="lazy" alt="" />
+			<h3>Black hole growth models</h3>
+			<p>How do supermassive black holes assemble their mass, one object at a time?</p>
+		</a>
+		<a class="topic" href="research.html#clustering">
+			<img src="images/qhmf_z6.webp" width="650" height="525" loading="lazy" alt="" />
+			<h3>Quasar clustering and environments</h3>
+			<p>Which halos host quasars, from wide-field surveys to JWST?</p>
+		</a>
+		<a class="topic" href="research.html#prox_zones">
+			<img src="images/prox_zone_transmission.webp" width="900" height="753" loading="lazy" alt="" />
+			<h3>Proximity zones and lifetimes</h3>
+			<p>How long does a quasar shine, and how steadily?</p>
+		</a>
+		<a class="topic" href="research.html#machine_learning">
+			<img src="images/emulator_qlf_coherence.webp" width="960" height="743" loading="lazy" alt="" />
+			<h3>Machine learning methods</h3>
+			<p>How can expensive simulations be fitted to data?</p>
+		</a>
+	</div>
+</section>
+
+<section class="home-block">
+	<header class="block-head">
+		<h2>Selected publications</h2>
+		<a href="publications.html">All publications &rarr;</a>
+	</header>
+	<ul class="selected-pubs">
+		{% for p in site.data.publications.first_author %}{% if p.selected %}
+		<li>
+			<span class="pub-title">{{ p.title }}</span> <span class="pub-year">({{ p.year }})</span>
+			<span class="pub-summary">{{ p.summary }}</span>
+			<span class="pub-links">
+				{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">Journal</a>{% endif %}
+				<a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv</a>
+				<a href="https://ui.adsabs.harvard.edu/abs/arXiv:{{ p.arxiv }}/abstract">ADS</a>
+				{% if p.code %}<a href="{{ p.code }}">Code</a>{% endif %}
+				{% if p.data %}<a href="{{ p.data }}">Data</a>{% endif %}
+			</span>
+		</li>
+		{% endif %}{% endfor %}
+	</ul>
+</section>
+
+<section class="home-block">
+	<header class="block-head">
+		<h2>News</h2>
+		<a href="cv.html#talks">Talks &rarr;</a>
+	</header>
+	<ul class="news-list">
+		{% for n in site.data.news.latest %}
+		<li><span class="news-date">{{ n.date }}</span> <span>{{ n.text }}</span></li>
+		{% endfor %}
+	</ul>
 </section>

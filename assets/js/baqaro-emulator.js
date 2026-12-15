@@ -15,7 +15,7 @@
  *
  *   const shared = await loadShared("assets/emulator");
  *   const qlf    = await loadQuantity("assets/emulator", "qlf", shared);
- *   const y      = predict(qlf, [-1.2355, 0.8327, 0.5075, 5.8947, -6.4694, 0.5056]);
+ *   const y      = predict(qlf, [-1.2301, 0.8399, 0.4965, 5.8242, -6.3768, 0.4963]);
  *   //  y is flat; reshape with qlf.outputShape
  */
 

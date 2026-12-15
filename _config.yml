@@ -2,12 +2,17 @@ title: Elia Pizzati
 description: >-
   Elia Pizzati — NHFP Einstein Fellow at the Center for Astrophysics |
   Harvard & Smithsonian. Research on high-redshift quasars, supermassive
-  black holes, galaxy formation, and cosmology.
+  black holes, galaxy formation, cosmology, and machine learning methods
+  for inference.
 url: https://eliapizzati.github.io
 author: Elia Pizzati
 email: elia.pizzati@cfa.harvard.edu
 
-# No remote theme — the site uses its own layouts/includes + the HTML5 UP "Arcana" CSS.
+# No remote theme: the site uses its own layouts/includes and assets/css/site.css.
+
+# Supported by GitHub Pages; writes /sitemap.xml at build time.
+plugins:
+  - jekyll-sitemap
 
 # Files that should NOT be copied into the built site.
 exclude:

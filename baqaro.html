@@ -1,5 +1,6 @@
 ---
 layout: default
+hero: baqaro
 active: baqaro
 og_image: images/baqaro/social_card_overview.jpg
 heading: BAQARO
@@ -11,12 +12,13 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 
 <div class="prose">
 
-	<p class="lead">
-		<b>B</b>lack hole <b>A</b>ccretion and <b>Q</b>uasar <b>A</b>ctivity in a
-		<b>R</b>ealistic <b>O</b>bservational framework: a semi-empirical model
-		for how supermassive black holes grow and light up as quasars, from cosmic dawn
-		to the present day.
-	</p>
+	<nav class="chapter-nav" aria-label="On this page">
+		<a href="#how">The model</a>
+		<a href="#explorer">Predictions</a>
+		<a href="#fit">The fit</a>
+		<a href="#results">Results</a>
+		<a href="#release">Paper, code, data</a>
+	</nav>
 
 	<p>
 		BAQARO is built on the subhalo merger trees of the
@@ -60,6 +62,7 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 				{{ site.data.baqaro.paper_authors }}. {{ site.data.baqaro.paper_journal }}.
 			</p>
 			{% if site.data.baqaro.paper_url and site.data.baqaro.paper_url != "" %}
+			<a class="cta" href="{{ site.data.baqaro.paper_doi_url }}">Read in MNRAS &rarr;</a>
 			<a class="cta" href="{{ site.data.baqaro.paper_url }}">View on arXiv &rarr;</a>
 			{% else %}
 			<a class="cta" href="publications.html">Submitted to MNRAS &rarr;</a>
@@ -76,65 +79,91 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 			<a class="cta" href="{{ site.data.baqaro.code_url }}">Browse on GitHub &rarr;</a>
 		</article>
 
+
+
+		{% if site.data.baqaro.data_url and site.data.baqaro.data_url != "" %}
+		<article class="card">
+			<div class="icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></div>
+			<h3>The data</h3>
+			<p>
+				Summary statistics, emulators, posterior chains, a catalogue of
+				quasars and massive black holes, and the growth histories of selected
+				black holes.
+			</p>
+			<a class="cta" href="{{ site.data.baqaro.data_url }}">Download from Zenodo &rarr;</a>
+		</article>
+		{% endif %}
+
+
 	</div>
 
-	<h2 class="research-group">How the model works</h2>
+	<h2 class="research-group" id="how">How the model works</h2>
 
-	<section id="model">
-		<header><h2>Halos in, quasars out</h2></header>
+	<p>
+		BAQARO takes the subhalo merger trees of the FLAMINGO-10k simulation as its
+		only input. It puts a black hole in every subhalo and follows its mass,
+		accretion rate and luminosity through time. The model has three ingredients
+		and six free parameters, which are fitted to the data.
+	</p>
 
-		<figure class="wide-fig">
-			<img src="images/baqaro/model_overview.webp" width="1600" height="617" loading="lazy" decoding="async" alt="Overview of the BAQARO model: FLAMINGO merger trees and stochastic accretion on the left, emulators and likelihoods top right, model outputs bottom right" />
-		</figure>
+	<ol class="flow" aria-label="The model, from merger trees to quasars">
+		<li class="flow-io">
+			<b>Subhalo merger trees</b>
+			<span>FLAMINGO-10k, 2.8&nbsp;Gpc box</span>
+		</li>
+		<li>
+			<a href="#step-seeding">
+				<b><span class="step">1</span> Seeding</b>
+				<span>the mass a black hole is born with</span>
+				<em><i>M</i><sub>seed</sub>, <i>&sigma;</i><sub>seed</sub></em>
+			</a>
+		</li>
+		<li>
+			<a href="#step-accretion">
+				<b><span class="step">2</span> Accretion</b>
+				<span>how fast it grows, given its host's cold gas</span>
+				<em><i>&eta;</i><sub>av,0</sub>, <i>&eta;</i><sub>av,slope</sub>, <i>&sigma;</i><sub>acc</sub></em>
+			</a>
+		</li>
+		<li>
+			<a href="#step-coherence">
+				<b><span class="step">3</span> Coherence time</b>
+				<span>how long each accretion episode lasts</span>
+				<em><i>&tau;</i><sub>coherence</sub></em>
+			</a>
+		</li>
+		<li class="flow-io">
+			<b>A black hole in every subhalo</b>
+			<span>mass, luminosity and lightcurve, from seeding to <i>z</i>&nbsp;=&nbsp;0</span>
+		</li>
+	</ol>
 
-		<div class="research-text">
-			What goes in is a subhalo merger tree, and nothing else: no galaxies, no gas
-			physics, no tuning against redshift. What comes out is a black hole in every
-			subhalo, carried forward on timesteps set by the coherence time rather than by
-			the simulation's snapshots, with a mass, an accretion rate and a luminosity
-			at each one, and a lightcurve joining them up. The figure above is the whole thing at a
-			glance: on the <i>left</i>, the FLAMINGO-10k merger trees, the seeding, and
-			the stochastic accretion that sets both the mass growth and the lightcurve;
-			<i>top right</i>, the six parameters, emulated and compared against the
-			luminosity function, quasar clustering and the conditional ERDF;
-			<i>bottom right</i>, what the fitted model then predicts.
-
-			Between subhalo and quasar sit three ingredients, and six numbers.
-			<b>Seeding</b> sets the mass a black hole is born with, through a seed mass
-			<i>M</i><sub>seed</sub> and its scatter <i>&sigma;</i><sub>seed</sub>.
-			<b>Accretion</b> fixes how fast it then grows. The accretion rate
-			<i>&eta;</i><sub>acc</sub> is drawn from a lognormal whose mean is a power law
-			in the host's specific cold accretion rate sṀ<sub>cold</sub>:
-			<i>&eta;</i><sub>av,0</sub> is that mean at a reference supply of
-			1&nbsp;Gyr<sup>&minus;1</sup>, <i>&eta;</i><sub>av,slope</sub> is the
-			power-law index, and <i>&sigma;</i><sub>acc</sub> is the scatter about it.
-			The <b>coherence time</b> <i>&tau;</i><sub>coherence</sub> fixes how long a single accretion episode
-			lasts before the rate is redrawn. Those six are the entire model, and they
-			are what the fit determines.
-
-			The sliders below are there to help visualise how each parameter is defined
-			and what it changes.
-		</div>
-	</section>
+	<p>
+		The three panels below take the ingredients one at a time. The sliders show
+		how each parameter is defined and what it changes.
+	</p>
 
 	<div class="tut-row">
 	<section class="tut">
-		<h3><span class="step">1</span> Seeding: the mass a black hole is born with</h3>
+		<h3 id="step-seeding"><span class="step">1</span> Seeding: the mass a black hole is born with</h3>
 		<div class="research-text">
+			<p>
 			Every subhalo gets a black hole when it first appears in the tree, with a
 			mass a fixed fraction of the subhalo's own and lognormal scatter about it.
-			Subhalos are identified close to the resolution threshold, so the width of
-			the curve is essentially that scatter: <b>log <i>M</i><sub>seed</sub></b>
-			slides it left and right, quoted at a pivot subhalo mass of
-			10<sup>10.5</sup>&nbsp;<i>M</i><sub>&#9737;</sub>, and
-			<b><i>&sigma;</i><sub>seed</sub></b> sets its width.
-
+			The solid curve in the panel below is the mass function of these seeds.
+			<b>log <i>M</i><sub>seed</sub></b> slides it left and right (it is
+			quoted at a pivot subhalo mass of
+			10<sup>10.5</sup>&nbsp;<i>M</i><sub>&#9737;</sub>) and
+			<b><i>&sigma;</i><sub>seed</sub></b> sets its width. The dashed curve
+			is the mass function of the same black holes at
+			<i>z</i>&nbsp;=&nbsp;0, scaled to the same total number density.
+			</p>
+			<p>
 			This is an <b>empirical</b> prescription. The simulation does not resolve
-			the scales on which seeds actually form, so <i>M</i><sub>seed</sub> is not a
-			physical seed mass but an anchor marking where a growth track starts. The
-			second curve is the mass function at <i>z</i>&nbsp;=&nbsp;0, scaled to the
-			same total number density: the same black holes, 13&nbsp;Gyr later.
-</div>
+			the scales on which seeds form, so <i>M</i><sub>seed</sub> is an anchor
+			marking where a growth track starts, not a physical seed mass.
+			</p>
+		</div>
 		<div class="tut-panel" data-tutorial-panel data-panel="seeding">
 			<canvas height="300"></canvas>
 			<div class="sliders" data-role="sliders"></div>
@@ -143,28 +172,27 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 	</section>
 
 	<section class="tut">
-		<h3><span class="step">2</span> Accretion: how fast it grows</h3>
+		<h3 id="step-accretion"><span class="step">2</span> Accretion: how fast it grows</h3>
 		<div class="research-text">
+			<p>
 			A black hole accretes at a rate <i>&eta;</i><sub>acc</sub>&nbsp;=&nbsp;Ṁ<sub>BH,acc</sub>/Ṁ<sub>Edd</sub>,
 			drawn from a lognormal whose mean follows the specific cold accretion rate
 			sṀ<sub>cold</sub> of its host, so black holes grow fastest when their
-			hosts do. The cold fraction
+			hosts do. <b>log <i>&eta;</i><sub>av,0</sub></b> raises or lowers the
+			relation, <b><i>&eta;</i><sub>av,slope</sub></b> tilts it, and
+			<b><i>&sigma;</i><sub>acc</sub></b> is its width.
+			</p>
+			<p>
+			The relation is the same at every redshift. What evolves is the supply:
+			sṀ<sub>cold</sub> falls as the universe ages, and the points in the plot
+			trace its population median from <i>z</i>&nbsp;=&nbsp;8 down to
+			<i>z</i>&nbsp;=&nbsp;0. The cold fraction
 			<i>f</i><sub>cold</sub>(<i>M</i><sub>halo</sub>,&nbsp;<i>z</i>) is taken
 			from <a href="https://doi.org/10.1093/mnras/stx2332">Correa et al.
-			(2018)</a>: in massive haloes the inflow shock-heats to the virial
-			temperature and settles into a hot atmosphere, so less of it ever reaches
-			the centre cold.
-
-			This relation between <i>&eta;</i><sub>acc</sub> and sṀ<sub>cold</sub>
-			is the same at every redshift. What evolves is the supply:
-			sṀ<sub>cold</sub> falls as the universe ages, and the points in the
-			plot below trace its population median from <i>z</i>&nbsp;=&nbsp;8 down to
-			<i>z</i>&nbsp;=&nbsp;0.
-
-			<b>log <i>&eta;</i><sub>av,0</sub></b> raises or lowers the relation,
-			<b><i>&eta;</i><sub>av,slope</sub></b> tilts it, and
-			<b><i>&sigma;</i><sub>acc</sub></b> is its width.
-</div>
+			(2018)</a>: in massive haloes the inflow shock-heats, so less of it
+			reaches the centre cold.
+			</p>
+		</div>
 		<div class="tut-panel" data-tutorial-panel data-panel="accretion">
 			<canvas height="300"></canvas>
 			<div class="sliders" data-role="sliders"></div>
@@ -174,46 +202,37 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 	</div>
 
 	<section class="tut">
-		<h3><span class="step">3</span> Coherence time: how long each accretion episode lasts</h3>
+		<h3 id="step-coherence"><span class="step">3</span> Coherence time: how long each accretion episode lasts</h3>
 		<div class="research-text">
-			The accretion rate is redrawn on the coherence time <i>&tau;</i>, not once
-			per simulation snapshot. Snapshots are tens to hundreds of Myr apart and
-			<i>&tau;</i> is far shorter, so a black hole gets many independent draws
-			between them. The result resembles a real quasar lightcurve: a sequence of
-			coherent bursts. In reality many timescales contribute at once, and the
-			approximation here is to let a single one drive the process. Each flat segment is one
-			draw, its length set by <i>&tau;</i>, its level by
-			<i>&eta;</i><sub>av,0</sub> and <i>&eta;</i><sub>av,slope</sub>, and its
-			scatter by <i>&sigma;</i><sub>acc</sub>.
-
 			<p>
-			Accretion rate and luminosity are not the same thing.
-			<b><i>&eta;</i><sub>acc</sub></b> is the rate;
-			<b><i>&lambda;</i><sub>Edd</sub></b> is the light it produces. Radiative
-			efficiency depends on the rate, so the two separate most in the brightest
-			bursts, which is how the model grows black holes fast without
+			The accretion rate is redrawn every coherence time <i>&tau;</i>, far more
+			often than the simulation saves a snapshot, so a black hole lives through
+			a sequence of bursts, as in a real quasar lightcurve. The upper panel
+			below shows 100&nbsp;Myr of one black hole:
+			<b><i>&eta;</i><sub>acc</sub></b> is its accretion rate and
+			<b><i>&lambda;</i><sub>Edd</sub></b> is the light it produces. The
+			radiative efficiency depends on the rate, so the two differ most in the
+			brightest bursts, which is how the model grows black holes fast without
 			over-producing luminous quasars.
 			</p>
 
 			<p>
-			The third curve is <i>&eta;</i><sub>acc</sub> averaged from the start up to
-			each moment; the dashed line is what that average tends to over a long
-			enough stretch. <i>&tau;</i> controls how quickly one reaches the other.
-			Short <i>&tau;</i> packs hundreds of draws into the window, so the average
-			settles at once and every black hole grows alike. Long <i>&tau;</i> leaves
-			a handful, so it can sit well above the line for all 100 Myr. That spread
-			is what lets an individual black hole end up far above the average, and it
-			is why <i>&tau;</i> shapes the massive end of the population.
+			The gold curve in the same panel is the average of
+			<i>&eta;</i><sub>acc</sub> from the start up to each moment, and the dashed
+			gold line is the value this average reaches over a long time. With a short
+			<i>&tau;</i> the window holds hundreds of draws, the average settles at
+			once and every black hole grows alike. With a long <i>&tau;</i> it holds a
+			handful, and the average can stay above the line for all 100 Myr. This
+			spread is why <i>&tau;</i> shapes the massive end of the population.
 			</p>
 
 			<p>
-			The lower panel follows the consequences, for a black hole starting at
-			10<sup>8</sup>&nbsp;<i>M</i><sub>&#9737;</sub>. Its mass integrates the
-			accretion rate, so time above the average is banked and never lost: the
-			one that opened with two strong bursts stays ahead. Beside it is the
-			<b>lightcurve</b> the same history produces, which follows the rate
-			directly instead of integrating it, so the bursts that build the mass are
-			also when the object shines as a bright quasar.
+			The lower panel shows what follows for a black hole starting at
+			10<sup>8</sup>&nbsp;<i>M</i><sub>&#9737;</sub>. The mass integrates the
+			rate, so time spent above the average is never lost: this one opens with
+			two strong bursts and stays ahead. The <b>lightcurve</b> follows the
+			rate instead, so the bursts that build the mass are also when the object
+			shines as a bright quasar.
 			</p>
 		</div>
 		<div class="tut-panel" data-tutorial-panel data-panel="variability growth">
@@ -230,20 +249,20 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 				<h3><span class="step">+</span> The same physics with a real lightcurve: a damped random walk</h3>
 			</summary>
 			<div class="research-text">
-				The lightcurve above is a poor man's one: the model redraws the rate
-				once per coherence time and holds it flat in between, because that is
-				what it can afford across two billion subhalos. But it captures the
-				key point, which is what the flickering does to the growth. To see
-				this, the two panels are repeated here for a more realistic
-				lightcurve: a <b>damped random walk</b> with the same coherence time
-				<i>&tau;</i> and the same distribution of rates. Everything about the
-				growth carries over: the average converges on the same long-run value
-				at a pace set by <i>&tau;</i>, and a lucky stretch still puts a black
-				hole well ahead of the average. Growth does not care about the
-				small-scale variability of the lightcurve; quasar <b>proximity
-				zones</b> do, and it is for those that the model's lightcurves take
-				this more realistic form, feeding the radiative-transfer simulations
-				of Pizzati et al. (in&nbsp;prep.).
+				The lightcurve above is a simple one: the model redraws the rate once
+				per coherence time and holds it flat in between, because that is what
+				it can afford across two billion subhalos. The two panels are repeated
+				here for a more realistic lightcurve, a <b>damped random walk</b> with
+				the same distribution of rates and the same random history. Its
+				damping time is not <i>&tau;</i> itself: it is rescaled so that the
+				walk carries the same long-term variability as the steps. With this
+				rescaling the growth carries over: the average converges on the same
+				long-run value at a pace set by <i>&tau;</i>, and a lucky stretch
+				still puts a black hole well ahead of the average. What changes is
+				the short-term shape of the lightcurve, which matters for quasar
+				<b>proximity zones</b>. The rescaling and the radiative-transfer
+				simulations that use these lightcurves are described in Pizzati et
+				al. (in&nbsp;prep.).
 			</div>
 			<div class="tut-panel" data-tutorial-panel data-panel="drw drwgrowth">
 				<canvas height="175"></canvas>
@@ -257,23 +276,70 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 	<h2 class="research-group" id="explorer">Observable predictions</h2>
 
 	<p>
-		The three panels above show the ingredients of the model. The panels below
-		show what those ingredients produce when the model is run over the whole
-		halo catalogue: the summary statistics that the fit is made against. Dashed
-		lines mark the best-fit model throughout.
+		Run on the whole simulation, the model gives the full population of black
+		holes at every redshift. From it come the statistics that surveys measure.
+		Three of them calibrate the model, and the rest are predictions.
 	</p>
 
+	<ul class="obs-row" aria-label="The statistics the model predicts">
+		<li>
+			<button type="button" data-goto-panel="qlf">
+				<svg viewBox="0 0 120 72" aria-hidden="true"><path class="ax" d="M14 6V58H114"/><path class="cv" d="M16 14Q62 20 80 32T110 56"/><text x="114" y="70">luminosity</text></svg>
+				<b>Luminosity function</b>
+				<span>how many quasars there are at each luminosity</span>
+				<em class="fit">used in the fit</em>
+			</button>
+		</li>
+		<li>
+			<button type="button" data-goto-panel="cerdf">
+				<svg viewBox="0 0 120 72" aria-hidden="true"><path class="ax" d="M14 6V58H114"/><path class="cv" d="M16 56C42 56 46 14 62 14S84 56 110 56"/><text x="114" y="70">Eddington ratio</text></svg>
+				<b>Eddington ratios</b>
+				<span>how fast quasars accrete for their black hole mass</span>
+				<em class="fit">used in the fit</em>
+			</button>
+		</li>
+		<li>
+			<button type="button" data-goto-panel="clustering">
+				<svg viewBox="0 0 120 72" aria-hidden="true"><g class="pt"><circle cx="24" cy="17" r="2.3"/><circle cx="32" cy="12" r="2.3"/><circle cx="38" cy="21" r="2.3"/><circle cx="29" cy="25" r="2.3"/><circle cx="20" cy="27" r="2.3"/><circle cx="35" cy="31" r="2.3"/><circle cx="74" cy="34" r="2.3"/><circle cx="82" cy="30" r="2.3"/><circle cx="88" cy="38" r="2.3"/><circle cx="79" cy="42" r="2.3"/><circle cx="86" cy="47" r="2.3"/><circle cx="71" cy="44" r="2.3"/><circle cx="93" cy="31" r="2.3"/><circle cx="49" cy="49" r="2.3"/><circle cx="56" cy="54" r="2.3"/><circle cx="103" cy="12" r="2.3"/><circle cx="62" cy="10" r="2.3"/><circle cx="12" cy="52" r="2.3"/><circle cx="108" cy="55" r="2.3"/></g><path class="sep" d="M38 21L74 34"/><text class="r" x="57" y="23">r</text><text x="114" y="70">pairs at separation r</text></svg>
+				<b>Clustering</b>
+				<span>how strongly quasars cluster, which tells the mass of their host halos</span>
+				<em class="fit">used in the fit</em>
+			</button>
+		</li>
+		<li>
+			<button type="button" data-goto-panel="bhmf">
+				<svg viewBox="0 0 120 72" aria-hidden="true"><path class="ax" d="M14 6V58H114"/><path class="cv" d="M16 18C62 20 86 24 96 42S104 56 107 57"/><text x="114" y="70">black hole mass</text></svg>
+				<b>Black hole mass function</b>
+				<span>how many black holes there are at each mass</span>
+				<em class="pred">prediction</em>
+			</button>
+		</li>
+		<li>
+			<button type="button" data-goto-panel="qhmf">
+				<svg viewBox="0 0 120 72" aria-hidden="true"><path class="ax" d="M14 6V58H114"/><path class="bg" d="M16 8C58 9 92 16 112 34"/><path class="cv" d="M42 57C62 57 66 36 77 36S92 57 108 57"/><text x="114" y="70">halo mass</text></svg>
+				<b>Host halos</b>
+				<span>which of all halos host the quasars</span>
+				<em class="pred">prediction</em>
+			</button>
+		</li>
+		<li>
+			<a href="#r-hosts">
+				<svg viewBox="0 0 120 72" aria-hidden="true"><path class="ax" d="M14 6V58H114"/><g class="sc"><circle cx="24" cy="44" r="1.6"/><circle cx="30" cy="52" r="1.6"/><circle cx="36" cy="40" r="1.6"/><circle cx="42" cy="47" r="1.6"/><circle cx="47" cy="34" r="1.6"/><circle cx="53" cy="43" r="1.6"/><circle cx="58" cy="30" r="1.6"/><circle cx="64" cy="38" r="1.6"/><circle cx="69" cy="25" r="1.6"/><circle cx="75" cy="33" r="1.6"/><circle cx="80" cy="20" r="1.6"/><circle cx="86" cy="28" r="1.6"/><circle cx="91" cy="15" r="1.6"/><circle cx="97" cy="22" r="1.6"/><circle cx="103" cy="11" r="1.6"/></g><path class="cv" d="M20 52L108 12"/><text x="114" y="70">host mass</text></svg>
+				<b>Black hole&ndash;host relation</b>
+				<span>how black hole mass scales with the mass of the host</span>
+				<em class="pred">prediction</em>
+			</a>
+		</li>
+	</ul>
+
 	<p>
-		Running the model is expensive: the fiducial run writes <b>780 GB</b> across
-		sixteen nodes, and even a subsampled run takes hours. The summary statistics
-		are therefore emulated with Gaussian processes trained on a few thousand
-		forward runs, which reproduce the model in milliseconds. This is what makes
-		the inference below possible. It is also what powers these sliders: move any
-		of the six parameters and every panel is recomputed in your browser. Held
-		out from the training set, the emulators reproduce the forward model to
-		0.11&nbsp;dex (luminosity function), 0.22&nbsp;dex (Eddington ratios) and
-		0.20&nbsp;dex (host halos) root-mean-square &mdash; smaller than the
-		observational uncertainties they are fitted against.
+		A run of the model takes hours, and one chain of the fit evaluates the
+		model five million times. The statistics are therefore emulated: Gaussian
+		processes, trained on a few thousand runs, return them in milliseconds for
+		any value of the six parameters, to about 0.2&nbsp;dex. The emulators make
+		the fit possible, and they are what the sliders below use. Move a slider to
+		see how a parameter changes each prediction. Dashed lines mark the best-fit
+		model.
 	</p>
 
 	<div class="explorer" id="baqaro-explorer">
@@ -317,114 +383,272 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 		<p><i>The explorer needs JavaScript. The figures above show the best-fit model.</i></p>
 	</noscript>
 
-	<h2 class="research-group">Fitting the model</h2>
+	<h2 class="research-group" id="fit">Fitting the model</h2>
 
 	<p>
-		The model is fitted to three datasets at once: the quasar luminosity
-		function (QLF), the conditional Eddington-ratio distribution (cERDF) and
-		quasar clustering (Corr), the same three quantities shown in the sliders
-		above. The posterior is sampled for every combination of them, so the
-		constraining power of each combination of observables can be assessed.
+		With the emulators, a model that runs on two billion subhalos can be fitted
+		like a simple analytic one: a full Bayesian inference of its six parameters.
+		The fit uses three sets of observations at once: the quasar luminosity
+		function (QLF), the Eddington ratios of quasars (cERDF) and their
+		clustering (Corr).
 	</p>
-
-	<figure class="corner-fig">
-		<img src="images/baqaro/corner.webp" width="1100" height="1089" loading="lazy" decoding="async" alt="Corner plot of the posterior over the six model parameters, for four combinations of the datasets" />
-		<figcaption>
-			Posterior over the six parameters, for each combination of the datasets.
-			The yellow stars mark the fiducial model.
-		</figcaption>
-	</figure>
-
-	<h3>The fiducial model</h3>
 
 	<p>
-		The fiducial model is the best-fit combination from the joint fit to all
-		three (yellow stars in the corner plot). It is what the sliders return to,
-		what the panels above are drawn at, and what every result below comes from.
+		The inference is also run on each combination of the three, which shows
+		what every observable brings. The luminosity function alone leaves the
+		scatter in the accretion rate and the coherence time poorly determined.
+		The Eddington ratios fix the scatter, and clustering pins down the
+		coherence time.
 	</p>
-
-	<table class="params">
-		<thead>
-			<tr><th>Parameter</th><th>Best fit</th><th>Prior</th><th>Meaning</th></tr>
-		</thead>
-		<tbody>
-			{% for p in site.data.baqaro.params %}
-			<tr>
-				<td>{{ p.sym }}</td>
-				<td class="num">{{ p.val }}</td>
-				<td class="num">{{ p.prior }}</td>
-				<td>{{ p.desc }}</td>
-			</tr>
-			{% endfor %}
-		</tbody>
-	</table>
-
-	<h2 class="research-group">Results</h2>
 
 	<p>
-		Fitted to the luminosity function, the Eddington-ratio distribution and
-		clustering, the model reproduces all three from <i>z</i>&nbsp;&approx;&nbsp;7 to
-		<i>z</i>&nbsp;&approx;&nbsp;0. It also reproduces quantities it was never fitted
-		to: the local black hole mass function, the local scaling relations, and the cosmic
-		black hole mass and accretion densities. Three conclusions stand out.
+		The fiducial model is the best fit to all three (yellow stars). It is what
+		the sliders return to and what every result below comes from.
 	</p>
 
-	<ul>
-		<li><b>Growth follows the halos.</b> Accretion tracks the cold gas arriving in
-			halos, with no explicit dependence on cosmic time, so the redshift evolution
-			of quasars, downsizing included, emerges from the halos and the cold gas they
-			supply.</li>
-		<li><b>Massive black holes are early winners of a lottery.</b> A
-			10<sup>9</sup>&nbsp;<i>M</i><sub>&#9737;</sub> black hole at
-			<i>z</i>&nbsp;&approx;&nbsp;6 comes from a lucky sequence of short, radiatively
-			inefficient super-Eddington bursts lasting of order 1&nbsp;Myr, not from
-			sustained Eddington-limited growth. The same coherence time shapes the quasar
-			lightcurves, and leaves its imprint on proximity zones and clustering.</li>
-		<li><b>Mergers are a minor channel.</b> They contribute little to growth except
-			at <i>z</i>&nbsp;&#8818;&nbsp;1 for the most massive black holes, once cold gas
-			has run out. They do, however, contribute to shaping the high-mass tail of
-			the black hole mass function.</li>
-	</ul>
-
-	<div class="fig-grid">
-		<figure>
-			<img src="images/baqaro/lightcurves.webp" width="1400" height="682" loading="lazy" decoding="async" alt="Predicted quasar lightcurves at high redshift" />
-			<figcaption>Predicted lightcurves of high-redshift quasars. Their shape follows from the coherence time, so duty cycles and lifetimes are predictions rather than inputs.</figcaption>
+	<div class="fit-cols">
+		<figure class="corner-fig">
+			<img data-zoom src="images/baqaro/corner.webp" width="1100" height="1090" loading="lazy" decoding="async" alt="Corner plot of the posterior over the six model parameters, for four combinations of the datasets" />
+			<figcaption>
+				Posterior over the six parameters, for each combination of the
+				observations. The yellow stars mark the fiducial model.
+			</figcaption>
 		</figure>
-		<figure>
-			<img src="images/baqaro/local_relations.webp" width="1400" height="622" loading="lazy" decoding="async" alt="Local black hole mass function and the black hole mass to stellar mass relation" />
-			<figcaption>The local black hole mass function (<i>left</i>) and the relation between black hole mass and host stellar mass (<i>right</i>), against observations. Neither was fitted.</figcaption>
+
+		<table class="params">
+			<thead>
+				<tr><th>Parameter</th><th>Best fit</th><th>Prior</th></tr>
+			</thead>
+			<tbody>
+				{% for p in site.data.baqaro.params %}
+				<tr>
+					<td>{{ p.sym }}<small>{{ p.desc }}</small></td>
+					<td class="num">{{ p.val }}</td>
+					<td class="num">{{ p.prior }}</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+
+		<h2 class="research-group" id="results">Results</h2>
+
+	<p>
+		With the six parameters fixed at the fiducial values, the model is run on
+		the whole simulation. The five figures below show what comes out, from the
+		first quasars to the black holes of today. Each figure plays when it comes
+		into view, and you can drag across it to move through time.
+	</p>
+
+	<div class="result">
+		<div class="result-text">
+			<h3 id="r-first">The first billion years: how a quasar gets its mass</h3>
+			<p>
+				The figure follows model black holes that end with the mass and
+				luminosity of an observed quasar at <i>z</i>&nbsp;&gt;&nbsp;6. Each line
+				is one of them, starting from its seed. They form at different times and
+				grow in bursts well above the Eddington rate, with long pauses in
+				between (lower strip).
+			</p>
+			<p>
+				A 10<sup>9</sup>&nbsp;<i>M</i><sub>&#9737;</sub> black hole at <i>z</i>&nbsp;&approx;&nbsp;6
+				is therefore the result of a lucky sequence of short, radiatively
+				inefficient super-Eddington bursts, each about one coherence time long
+				(of order 1&nbsp;Myr). It does not have to grow at the Eddington limit
+				all the time (dashed line), and it has been shining as a quasar for only
+				about 1 per cent of the age of the Universe.
+			</p>
+		</div>
+		<figure class="stage" data-story="analogs">
+			<div class="stage-body">
+				<div class="stage-screen"><canvas role="img" aria-label="Animation: model black holes that end with the mass and luminosity of an observed quasar, growing from their seeds."></canvas></div>
+			</div>
+			<figcaption>
+				Each line is a model black hole that ends with the mass and luminosity of
+				the observed quasar (pick one below the figure). The coloured ones are
+				followed in the lower strip, which shows their accretion rate in units of
+				the Eddington rate. Purple dots: quasars observed at
+				<i>z</i>&nbsp;&gt;&nbsp;6. Grey stars: AGN found by JWST.
+			</figcaption>
 		</figure>
 	</div>
 
-	<p>
-		Not everything matches. The model over-produces the faint end of the
-		luminosity function relative to pre-JWST surveys, although JWST may be finding
-		exactly the faint AGN those surveys missed. Its Eddington ratios sit slightly
-		too high at <i>z</i>&nbsp;&approx;&nbsp;5 (where the measured values rest on
-		C&nbsp;IV virial masses) and too low at <i>z</i>&nbsp;&approx;&nbsp;1, where
-		their distribution is also broader than observed, especially for bright
-		sources. And the clustering of <i>z</i>&nbsp;&approx;&nbsp;4 quasars remains
-		somewhat stronger than the model predicts. Each of these may reflect
-		observational systematics as much as a limitation of the model, and will
-		need further work on both the observational and the modelling side.
-	</p>
+	<div class="result flip">
+		<div class="result-text">
+			<h3 id="r-population">Quasars across cosmic time</h3>
+			<p>
+				The number of quasars rises for the first three billion years, peaks
+				around <i>z</i>&nbsp;&approx;&nbsp;2 and then declines, and the brightest
+				quasars peak first. The model follows the observed numbers at every
+				luminosity (lines and dots on the bands).
+			</p>
+			<p>
+				No parameter of the model depends on time. The accretion rate follows
+				the cold gas that flows into the halos, so this evolution comes from the
+				growth of the halos and from their gas supply.
+			</p>
+		</div>
+		<figure class="stage" data-story="density">
+			<div class="stage-body">
+				<div class="stage-screen"><canvas role="img" aria-label="Animation: number density of quasars in three luminosity bins against the age of the Universe, the model on the observed bands."></canvas></div>
+			</div>
+			<figcaption>
+				Number density of quasars in three bins of luminosity, each one dex
+				wide. Lines and dots: BAQARO. Bands: the fit of Shen et al. (2020) to the
+				observed luminosity functions.
+			</figcaption>
+		</figure>
+	</div>
 
-	<h2 class="research-group" id="release">Data products <span class="soon">coming soon</span></h2>
+	<div class="result">
+		<div class="result-text">
+			<h3 id="r-assembly">From the first quasars to today: accretion and mergers</h3>
+			<p>
+				The figure follows one model quasar from <i>z</i>&nbsp;&approx;&nbsp;6 to
+				the present day. Its growth by accretion is almost over after the first
+				few billion years. After that its mass changes only when another black
+				hole merges into it (orange tracks).
+			</p>
+			<p>
+				This black hole was chosen among the most massive ones, so that both
+				channels are visible. For most black holes mergers add little mass. They
+				matter for the most massive ones at <i>z</i>&nbsp;&#8818;&nbsp;1, when the
+				cold gas has run out, and they shape the high-mass end of the black hole
+				mass function.
+			</p>
+		</div>
+		<figure class="stage" data-story="tree">
+			<div class="stage-body">
+				<div class="stage-screen"><canvas role="img" aria-label="Animation: one model quasar at redshift 6 followed to the present day, with the black holes that merge into it."></canvas></div>
+			</div>
+			<figcaption>
+				One model quasar at <i>z</i>&nbsp;=&nbsp;6.1 (blue) and the black holes
+				that merge into it (orange), followed to <i>z</i>&nbsp;=&nbsp;0. Dashed:
+				the same black hole with accretion alone. Purple dots: quasars observed at
+				<i>z</i>&nbsp;&gt;&nbsp;6.
+			</figcaption>
+		</figure>
+	</div>
+
+	<div class="result flip">
+		<div class="result-text">
+			<h3 id="r-local">The black hole census today</h3>
+			<p>
+				Carried to <i>z</i>&nbsp;=&nbsp;0, the model can be compared with the
+				local census of black holes, which was not used in the fit. The mass
+				function builds up with time (thin lines) and ends within the range of
+				the local estimates (grey).
+			</p>
+			<p>
+				The mass locked in black holes today is about
+				10<sup>5.8</sup>&nbsp;<i>M</i><sub>&#9737;</sub>&nbsp;Mpc<sup>&minus;3</sup>.
+			</p>
+		</div>
+		<figure class="stage" data-story="bhmf">
+			<div class="stage-body">
+				<div class="stage-screen"><canvas role="img" aria-label="Animation: the black hole mass function of the model building up from redshift 7 to today, ending on the local estimates."></canvas></div>
+			</div>
+			<figcaption>
+				Black hole mass function of the model from <i>z</i>&nbsp;&approx;&nbsp;7
+				to today. Grey: local estimates (Marconi et al. 2004, Shankar et al. 2009
+				and 2013, Vika et al. 2009, Liepold &amp; Ma 2024).
+			</figcaption>
+		</figure>
+	</div>
+
+	<div class="result">
+		<div class="result-text">
+			<h3 id="r-hosts">Black holes and their hosts</h3>
+			<p>
+				Black holes grow together with their halos. The figure shows the black
+				hole mass at each halo mass: the line is the median, and the band
+				contains 68 per cent of the black holes. The relation is already there
+				at <i>z</i>&nbsp;&approx;&nbsp;6. It then changes slowly, and it extends
+				to more massive halos as they form.
+			</p>
+			<p>
+				At the end the halo mass is converted into the stellar mass of the
+				galaxy. The black holes of the model then follow the observed relation
+				between black hole mass and host stellar mass, with a scatter of about
+				0.3&nbsp;dex at
+				<i>M</i><sub>&#8727;</sub>&nbsp;&approx;&nbsp;10<sup>11</sup>&nbsp;<i>M</i><sub>&#9737;</sub>.
+				This relation was not used in the fit either.
+			</p>
+		</div>
+		<figure class="stage" data-story="hosts">
+			<div class="stage-body">
+				<div class="stage-screen"><canvas role="img" aria-label="Animation: black hole mass against host halo mass from redshift 7 to today, then against host stellar mass with observed galaxies."></canvas></div>
+			</div>
+			<figcaption>
+				Black hole mass against the mass of the host, for black holes above
+				10<sup>5</sup>&nbsp;<i>M</i><sub>&#9737;</sub>. Line: median. Band: 16th to 84th percentile.
+				From <i>z</i>&nbsp;&approx;&nbsp;7 to today against halo mass, then
+				against the stellar mass given by the relation of Behroozi et al. (2019)
+				at <i>z</i>&nbsp;=&nbsp;0. Grey dots: galaxies with measured black hole
+				masses (Graham &amp; Sahu 2023).
+			</figcaption>
+		</figure>
+	</div>
+
+	<div class="afterword">
+		<div>
+			<h3>Where the model falls short</h3>
+			<p>
+				Not everything matches. The model over-produces the faint end of the
+				luminosity function relative to pre-JWST surveys, although JWST may be
+				finding exactly the faint AGN those surveys missed. Its Eddington ratios
+				sit slightly too high at <i>z</i>&nbsp;&approx;&nbsp;5 (where the
+				measured values rest on C&nbsp;IV virial masses) and too low at
+				<i>z</i>&nbsp;&approx;&nbsp;1, where their distribution is also broader
+				than observed, especially for bright sources. And the clustering of
+				<i>z</i>&nbsp;&approx;&nbsp;4 quasars remains somewhat stronger than the
+				model predicts. Each of these may reflect observational systematics as
+				much as a limitation of the model, and will need further work on both
+				the observational and the modelling side.
+			</p>
+		</div>
+		<div>
+			<h3>What comes next</h3>
+			<p>
+				The same black holes are the starting point of three studies in
+				preparation: the <b>proximity zones</b> that flickering quasars carve
+				into the intergalactic medium, the role of <b>mergers</b> in the
+				relations between black holes and their hosts, and the
+				<b>gravitational-wave background</b> that the model's merging black
+				holes produce.
+			</p>
+		</div>
+	</div>
+
+	<h2 class="research-group" id="release">Data products{% unless site.data.baqaro.data_url and site.data.baqaro.data_url != "" %} <span class="soon">coming soon</span>{% endunless %}</h2>
 
 	<p>
-		Summary statistics on the model's own grids, the portable emulators behind
-		the sliders above, the MCMC chains, and a per-object catalogue of the bright
-		quasars across 41 redshifts. Every file carries a provenance record of the
-		parameters, code revision and build time that produced it. These are released
-		once the paper is accepted, and available on request before then.
+		Summary statistics on the model's own grids with their posterior bands, the
+		portable emulators behind the sliders above, the MCMC chains, a catalogue
+		of black holes with their positions at 21 redshifts (all quasars with
+		<i>L</i><sub>bol</sub>&nbsp;&gt;&nbsp;10<sup>44</sup>&nbsp;erg&nbsp;s<sup>&minus;1</sup>
+		and all black holes above 10<sup>7</sup>&nbsp;<i>M</i><sub>&#9737;</sub>,
+		498 million entries), and the complete growth histories of selected black
+		holes on the model's own timestep.
+		{% if site.data.baqaro.data_url and site.data.baqaro.data_url != "" %}
+		They are archived on <a href="{{ site.data.baqaro.data_url }}">Zenodo</a>
+		(35&nbsp;GB, CC&nbsp;BY&nbsp;4.0); the statistics and the emulators are also in
+		the <a href="{{ site.data.baqaro.code_url }}/tree/main/data_products">code
+		repository</a>, and reading any of them needs only <code>numpy</code> and
+		<code>h5py</code>.
+		{% else %}
+		They are being archived on Zenodo; the statistics and the emulators are
+		already in the <a href="{{ site.data.baqaro.code_url }}/tree/main/data_products">code
+		repository</a>.
+		{% endif %}
+		The full output of the fiducial run (782&nbsp;GB) is available on request.
 	</p>
 
 	<h2 class="research-group">Citation</h2>
 
 	<p>
 		If you use BAQARO, please cite the model paper. If you use the data products,
-		please cite its DOI as well{% if site.data.baqaro.data_doi and site.data.baqaro.data_doi != "" %} (<code>{{ site.data.baqaro.data_doi }}</code>){% endif %}.
+		please cite their DOI as well{% if site.data.baqaro.data_doi and site.data.baqaro.data_doi != "" %} (<code>{{ site.data.baqaro.data_doi }}</code>){% endif %}.
 	</p>
 
 	<p>
@@ -433,16 +657,37 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 		<a class="btn" href="{{ site.data.baqaro.data_url }}"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>&nbsp; Data</a>
 		{% endif %}
 		{% if site.data.baqaro.paper_url and site.data.baqaro.paper_url != "" %}
-		<a class="btn" href="{{ site.data.baqaro.paper_url }}"><svg class="icon" aria-hidden="true"><use href="#i-file-lines"/></svg>&nbsp; Paper</a>
+		<a class="btn" href="{{ site.data.baqaro.paper_doi_url }}"><svg class="icon" aria-hidden="true"><use href="#i-file-lines"/></svg>&nbsp; Paper</a>
+		<a class="btn" href="{{ site.data.baqaro.paper_url }}"><svg class="icon" aria-hidden="true"><use href="#i-file-lines"/></svg>&nbsp; arXiv</a>
 		{% endif %}
 	</p>
 
 </div>
 
+<!-- Every script of this page is requested with the build time in its address, so a browser
+     can never run an old script (or read old figure data) against a new page. -->
+<script type="importmap">
+{
+	"imports": {
+		"./assets/js/baqaro-clustering.js": "./assets/js/baqaro-clustering.js?v={{ site.time | date: '%s' }}",
+		"./assets/js/baqaro-emulator.js": "./assets/js/baqaro-emulator.js?v={{ site.time | date: '%s' }}",
+		"./assets/js/baqaro-explorer.js": "./assets/js/baqaro-explorer.js?v={{ site.time | date: '%s' }}",
+		"./assets/js/baqaro-page.js": "./assets/js/baqaro-page.js?v={{ site.time | date: '%s' }}",
+		"./assets/js/baqaro-physics.js": "./assets/js/baqaro-physics.js?v={{ site.time | date: '%s' }}",
+		"./assets/js/baqaro-plot.js": "./assets/js/baqaro-plot.js?v={{ site.time | date: '%s' }}",
+		"./assets/js/baqaro-story.js": "./assets/js/baqaro-story.js?v={{ site.time | date: '%s' }}",
+		"./assets/js/baqaro-tutorial.js": "./assets/js/baqaro-tutorial.js?v={{ site.time | date: '%s' }}"
+	}
+}
+</script>
 <script type="module">
 	import { initExplorer } from "./assets/js/baqaro-explorer.js";
 	import { initTutorial } from "./assets/js/baqaro-tutorial.js";
+	import { initPage } from "./assets/js/baqaro-page.js";
+	import { initStory } from "./assets/js/baqaro-story.js";
 
+	initPage();
+	initStory();
 	initTutorial();
 
 	// The explorer pulls ~600 KB of emulator before it can draw anything, and it

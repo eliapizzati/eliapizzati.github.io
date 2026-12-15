@@ -1,39 +1,83 @@
 ---
 layout: default
+title: Publications
 active: publications
 mathjax: true
 heading: Publications
-description: Publication list of Elia Pizzati — first-author, second/third-author, and contributing-author papers. See also ADS.
+description: Publication list of Elia Pizzati — first-author, second/third-author, and contributing-author papers, with links to the journal, arXiv, ADS, code and data.
 ---
 
 <div class="prose">
 
-	<p class="lead">22 papers, of which 8 as a first author, with more than 800 citations. See also my
-		<a href="https://ui.adsabs.harvard.edu/search/p_=0&q=%20author%3A%22Pizzati%2C%20Elia%22&sort=date%20desc%2C%20bibcode%20desc">ADS bibliography</a>.</p>
+	<p class="lead">22 papers, of which 8 as a first author, with more than 800 citations. The same list, always up to date, is on
+		<a href="https://ui.adsabs.harvard.edu/search/p_=0&q=%20author%3A%22Pizzati%2C%20Elia%22&sort=date%20desc%2C%20bibcode%20desc">ADS</a>
+		and <a href="https://scholar.google.com/citations?hl=en&user=Pl10rQoAAAAJ">Google Scholar</a>.</p>
 
-	<h2>First-author Publications</h2>
+	<p class="pub-jump">
+		<a href="#first-author">First author (8)</a>
+		<a href="#second-third">Second / third author (5)</a>
+		<a href="#contributing">Contributing author (9)</a>
+	</p>
+
+	<h2 id="first-author">First-author Publications</h2>
 	<ol class="pub-list">
 		{% for p in site.data.publications.first_author %}
-		<li><span><i>{{ p.title }}</i> ({{ p.year }})</span>; {{ p.authors }},
-			{{ p.venue }} <a href="{{ p.url }}">{{ p.url_label }}</a></li>
+		<li>
+			<span class="pub-title">{{ p.title }}</span> <span class="pub-year">({{ p.year }})</span>
+			<span class="pub-authors">{{ p.authors }}</span>
+			<span class="pub-venue">{{ p.venue }}</span>
+			{% if p.summary %}<span class="pub-summary">{{ p.summary }}</span>{% endif %}
+			<span class="pub-links">
+				{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">Journal</a>{% endif %}
+				{% if p.arxiv %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv</a>
+				<a href="https://ui.adsabs.harvard.edu/abs/arXiv:{{ p.arxiv }}/abstract">ADS</a>{% endif %}
+				{% if p.code %}<a href="{{ p.code }}">Code</a>{% endif %}
+				{% if p.data %}<a href="{{ p.data }}">Data</a>{% endif %}
+				{% if p.page %}<a href="{{ p.page }}">Project page</a>{% endif %}
+			</span>
+		</li>
 		{% endfor %}
 	</ol>
 
-	<h2>Second / Third Author</h2>
+	<h2 id="second-third">Second / Third Author</h2>
 	<ol class="pub-list">
 		{% for p in site.data.publications.second_third %}
-		<li><span><i>{{ p.title }}</i> ({{ p.year }})</span>; {{ p.authors }},
-			{{ p.venue }} <a href="{{ p.url }}">{{ p.url_label }}</a></li>
+		<li>
+			<span class="pub-title">{{ p.title }}</span> <span class="pub-year">({{ p.year }})</span>
+			<span class="pub-authors">{{ p.authors }}</span>
+			<span class="pub-venue">{{ p.venue }}</span>
+			{% if p.summary %}<span class="pub-summary">{{ p.summary }}</span>{% endif %}
+			<span class="pub-links">
+				{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">Journal</a>{% endif %}
+				{% if p.arxiv %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv</a>
+				<a href="https://ui.adsabs.harvard.edu/abs/arXiv:{{ p.arxiv }}/abstract">ADS</a>{% endif %}
+				{% if p.code %}<a href="{{ p.code }}">Code</a>{% endif %}
+				{% if p.data %}<a href="{{ p.data }}">Data</a>{% endif %}
+				{% if p.page %}<a href="{{ p.page }}">Project page</a>{% endif %}
+			</span>
+		</li>
 		{% endfor %}
 	</ol>
 
 	<p style="font-size: 0.9em;"><sup>&dagger;</sup> Student-led publication (direct supervision).</p>
 
-	<h2>Contributing Author</h2>
+	<h2 id="contributing">Contributing Author</h2>
 	<ol class="pub-list">
 		{% for p in site.data.publications.contributing %}
-		<li><span><i>{{ p.title }}</i> ({{ p.year }})</span>; {{ p.authors }},
-			{{ p.venue }} <a href="{{ p.url }}">{{ p.url_label }}</a></li>
+		<li>
+			<span class="pub-title">{{ p.title }}</span> <span class="pub-year">({{ p.year }})</span>
+			<span class="pub-authors">{{ p.authors }}</span>
+			<span class="pub-venue">{{ p.venue }}</span>
+			{% if p.summary %}<span class="pub-summary">{{ p.summary }}</span>{% endif %}
+			<span class="pub-links">
+				{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">Journal</a>{% endif %}
+				{% if p.arxiv %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv</a>
+				<a href="https://ui.adsabs.harvard.edu/abs/arXiv:{{ p.arxiv }}/abstract">ADS</a>{% endif %}
+				{% if p.code %}<a href="{{ p.code }}">Code</a>{% endif %}
+				{% if p.data %}<a href="{{ p.data }}">Data</a>{% endif %}
+				{% if p.page %}<a href="{{ p.page }}">Project page</a>{% endif %}
+			</span>
+		</li>
 		{% endfor %}
 	</ol>
 

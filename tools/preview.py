@@ -230,6 +230,8 @@ def render_expr(expr: str, ctx: dict) -> str:
 
 def truthy(cond: str, ctx: dict) -> bool:
     cond = cond.strip()
+    if " and " in cond:      # Liquid has no parentheses; the site never mixes and/or
+        return all(truthy(part, ctx) for part in cond.split(" and "))
     for op in ("==", "!="):
         if op in cond:
             lhs, rhs = (resolve(x, ctx) for x in cond.split(op, 1))

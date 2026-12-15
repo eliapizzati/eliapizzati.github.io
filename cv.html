@@ -1,16 +1,17 @@
 ---
 layout: default
+title: Curriculum Vitae
 active: cv
 heading: Curriculum Vitae
-description: Curriculum Vitae of Elia Pizzati — education, research appointments, awards, teaching and service. Full PDF available for download.
+description: Curriculum Vitae of Elia Pizzati — education, research appointments, awards, talks, teaching and service. Full PDF available for download.
 ---
 
 <div class="prose">
 
 	<p class="lead">
-		I am a NHFP Einstein Fellow at the <a href="https://www.cfa.harvard.edu/">Center for Astrophysics | Harvard &amp; Smithsonian</a>,
+		I am an NHFP Einstein Fellow at the <a href="https://www.cfa.harvard.edu/">Center for Astrophysics | Harvard &amp; Smithsonian</a>,
 		interested in supermassive black holes, quasars, galaxy formation, cosmology, gravitational waves,
-		cosmological simulations, empirical models, and Bayesian methods. I have authored 21 papers (7 as a first author),
+		cosmological simulations, empirical models, Bayesian inference, and machine learning methods. I have authored 22 papers (8 as a first author),
 		with more than 800 total citations (<i>h</i>-index 13). A complete list is on my
 		<a href="publications.html">publications page</a> and on
 		<a href="https://ui.adsabs.harvard.edu/search/p_=0&q=%20author%3A%22Pizzati%2C%20Elia%22&sort=date%20desc%2C%20bibcode%20desc">ADS</a>.
@@ -52,8 +53,60 @@ description: Curriculum Vitae of Elia Pizzati — education, research appointmen
 		<li><b>2015–2016</b> — National Physics Olympiad (bronze) and National Astronomy Olympiad (gold).</li>
 	</ul>
 
+	<h3>Teaching and Mentoring</h3>
+	<ul>
+		<li><b>2023–2024</b> — Primary supervisor of Boyi Ding (Master's student, Leiden University); the project led to
+			<a href="https://doi.org/10.1093/mnras/stag308">Ding, Pizzati et al. 2026</a>.</li>
+		<li><b>2021–2025</b> — Teaching Assistant, Leiden University (about 300 hours per year):
+			<i>Galaxies and Cosmology</i>, <i>Galaxies: Structure and Dynamics</i>, and <i>Large Scale Structure</i>,
+			for Bachelor's and Master's students in Astronomy.</li>
+		<li><b>2020–2022</b> — Tutor for Physics students at Scuola Normale Superiore, and lecturer in the
+			<i>SNS Internship in Physics for High School Students</i>.</li>
+	</ul>
+
+	<h3>Service and Outreach</h3>
+	<ul>
+		<li><b>2024–present</b> — Reviewer for MNRAS and PASJ.</li>
+		<li><b>2024–present</b> — Public outreach talks at events such as Astronomy on Tap and in Italian schools.</li>
+		<li><b>2022–2023</b> — Borrel Committee at Leiden Observatory (weekly social gatherings of the institute).</li>
+	</ul>
+
+	<h3 id="talks">Talks</h3>
+	<div class="cv-talks">
+		<details open>
+			<summary>Seminars and colloquia <span class="count">10</span></summary>
+			<ul class="talk-list">
+				{% for t in site.data.talks.seminars %}
+				<li><span class="talk-date">{{ t.date }}</span> <span><b>{{ t.event }}</b>, {{ t.place }}</span></li>
+				{% endfor %}
+			</ul>
+		</details>
+		<details>
+			<summary>Conference contributions <span class="count">16</span></summary>
+			<ul class="talk-list">
+				{% for t in site.data.talks.conferences %}
+				<li><span class="talk-date">{{ t.date }}</span> <span><b>{{ t.event }}</b>, {{ t.place }}</span></li>
+				{% endfor %}
+			</ul>
+		</details>
+		<details>
+			<summary>Public talks <span class="count">2</span></summary>
+			<ul class="talk-list">
+				{% for t in site.data.talks.public %}
+				<li><span class="talk-date">{{ t.date }}</span> <span><b>{{ t.event }}</b>, {{ t.place }}</span></li>
+				{% endfor %}
+			</ul>
+		</details>
+	</div>
+
+	<h3>Press</h3>
+	<ul>
+		<li><b>Oct 2024</b> — <i>Astronomers detect ancient lonely quasars with murky origins</i>, covered by MIT News, Phys.org, ScienceDaily, and others.</li>
+		<li><b>Oct 2024</b> — <i>Astronomen vinden oude eenzame quasars met onduidelijke oorsprong</i> (in Dutch), covered by NOVA, Leiden Science, and others.</li>
+	</ul>
+
 	<p style="margin-top: 1.5rem;">
-		For the complete CV — including the full list of talks, references, and publications —
+		For the complete CV, including references and the full list of publications,
 		please <a href="documents/CV_Elia_Pizzati_website.pdf">download the PDF</a>.
 	</p>
 
