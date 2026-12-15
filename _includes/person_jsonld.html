@@ -1,0 +1,52 @@
+<!-- Who this site is about, for search engines (schema.org ProfilePage). Used by the home and About pages. -->
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "WebSite",
+			"@id": "{{ site.url }}/#website",
+			"url": "{{ site.url }}/",
+			"name": "Elia Pizzati",
+			"inLanguage": "en"
+		},
+		{
+			"@type": "ProfilePage",
+			"@id": "{{ site.url }}{{ page.url }}#profile",
+			"url": "{{ site.url }}{{ page.url }}",
+			"isPartOf": { "@id": "{{ site.url }}/#website" },
+			"dateModified": "{{ site.time | date: '%Y-%m-%d' }}",
+			"mainEntity": {
+				"@type": "Person",
+				"@id": "{{ site.url }}/#person",
+				"name": "Elia Pizzati",
+				"givenName": "Elia",
+				"familyName": "Pizzati",
+				"url": "{{ site.url }}/",
+				"image": "{{ site.url }}/images/foto_Pizzati.jpg",
+				"description": "Astrophysicist working on quasars, supermassive black holes, galaxy formation and cosmology.",
+				"jobTitle": "NHFP Einstein Fellow",
+				"worksFor": {
+					"@type": "ResearchOrganization",
+					"name": "Center for Astrophysics | Harvard & Smithsonian",
+					"url": "https://www.cfa.harvard.edu/"
+				},
+				"alumniOf": [
+					{ "@type": "CollegeOrUniversity", "name": "Leiden University" },
+					{ "@type": "CollegeOrUniversity", "name": "Scuola Normale Superiore" },
+					{ "@type": "CollegeOrUniversity", "name": "University of Pisa" }
+				],
+				"award": ["NHFP Einstein Fellowship", "IAU Ph.D. Prize (Honourable Mention)"],
+				"knowsAbout": ["astrophysics", "supermassive black holes", "quasars", "galaxy formation", "cosmology", "cosmological simulations", "Bayesian inference", "machine learning"],
+				"identifier": "https://orcid.org/0000-0002-9712-0038",
+				"sameAs": [
+					"https://orcid.org/0000-0002-9712-0038",
+					"https://scholar.google.com/citations?user=Pl10rQoAAAAJ",
+					"https://github.com/eliapizzati",
+					"https://www.linkedin.com/in/elia-pizzati-9a3731271"
+				]
+			}
+		}
+	]
+}
+</script>

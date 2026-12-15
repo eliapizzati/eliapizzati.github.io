@@ -287,11 +287,18 @@ def render(template: str, ctx: dict, includes: pathlib.Path) -> str:
             var, _, src = rest.partition(" in ")
             items = resolve(src, ctx) or []
             if emitting():
-                body_end = template.index("{% endfor %}", pos)
+                depth, body_end = 1, None                 # the matching endfor: loops can be nested
+                for q in re.finditer(r"\{%-?\s*(for|endfor)\b.*?%\}", template[pos:], re.S):
+                    depth += 1 if q.group(1) == "for" else -1
+                    if depth == 0:
+                        body_end, after = pos + q.start(), pos + q.end()
+                        break
+                if body_end is None:
+                    raise LiquidError("{% for %} without {% endfor %}")
                 body = template[pos:body_end]
                 for item in items:
                     out.append(render(body, {**ctx, var.strip(): item}, includes))
-                pos = body_end + len("{% endfor %}")
+                pos = after
         elif word == "endfor":
             pass
         elif word in ("comment", "endcomment", "raw", "endraw"):

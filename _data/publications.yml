@@ -5,8 +5,7 @@
 # (the arXiv number, ALWAYS quoted: unquoted it is read as a float and loses trailing zeros);
 # the ADS link is derived from `arxiv`. Optional: `code`, `data`, `page` (URLs).
 # For preprints set venue: '<i>submitted</i>.' and give only `arxiv`.
-# `selected: true` + `summary` (one or two plain sentences) put a first-author paper
-# in the "Selected publications" block of the home page and show the summary on publications.html.
+# Optional `summary` (one or two plain sentences) is shown under the paper on publications.html.
 
 first_author:
   - title: 'BAQARO: Tracing Stochastic Black Hole Growth Histories and Quasar Lightcurves in a Cosmological Context'
@@ -18,7 +17,6 @@ first_author:
     code: 'https://github.com/eliapizzati/baqaro'
     data: 'https://doi.org/10.5281/zenodo.25164939'
     page: 'baqaro.html'
-    selected: true
     summary: 'A black hole in every halo of a large cosmological simulation, growing through stochastic accretion and mergers; six parameters, fitted to the quasar luminosity function, quasar clustering and Eddington ratio distributions.'
   - title: '&ldquo;Little Red Dots&rdquo; cannot reside in the same dark matter halos as comparably luminous unobscured quasars'
     year: 2025
@@ -26,7 +24,6 @@ first_author:
     venue: 'Monthly Notices of the Royal Astronomical Society, vol. 539, no. 4, pp. 2910&ndash;2925, 2025.'
     doi: '10.1093/mnras/staf660'
     arxiv: '2409.18208'
-    selected: true
     summary: 'Little red dots are far too numerous to live in the rare, massive halos that host unobscured quasars of similar luminosity. The two populations must occupy different halos, a prediction that clustering measurements can test.'
   - title: 'A unified model for the clustering of quasars and galaxies at \(z\approx6\)'
     year: 2024
@@ -34,7 +31,6 @@ first_author:
     venue: 'Monthly Notices of the Royal Astronomical Society, vol. 534, no. 4, pp. 3155&ndash;3175, 2024.'
     doi: '10.1093/mnras/stae2307'
     arxiv: '2403.12140'
-    selected: true
     summary: 'One model for the quasar luminosity function, the quasar&ndash;galaxy cross-correlation and the galaxy auto-correlation measured by JWST at \(z\approx6\), giving the host halo masses and duty cycle of the first quasars.'
   - title: 'Revisiting the extreme clustering of \(z\approx4\) quasars with large volume cosmological simulations'
     year: 2024
@@ -42,7 +38,6 @@ first_author:
     venue: 'Monthly Notices of the Royal Astronomical Society, vol. 528, no. 3, pp. 4466&ndash;4489, 2024.'
     doi: '10.1093/mnras/stae329'
     arxiv: '2311.17181'
-    selected: true
     summary: 'A quasar population model built on a large-volume simulation that reproduces the luminosity function and the very strong clustering of \(z\approx4\) quasars at the same time.'
   - title: 'Constraining turbulence in protoplanetary discs using the gap contrast: an application to the DSHARP sample'
     year: 2023

@@ -68,6 +68,43 @@ function initLightbox() {
 	}
 }
 
+/**
+ * Jumps inside the page stop at the title of their section.
+ *
+ * The plots are built when they come near the screen, so the page above a title can
+ * still grow after the browser has chosen where to stop, and the title then ends up
+ * far down the screen. The jump is repeated each time the page changes height, for a
+ * few seconds, and given up as soon as the visitor scrolls, touches or types.
+ */
+let endJump = () => {};
+function jumpTo(el) {
+	endJump();
+	const page = document.querySelector(".prose");
+	const stops = ["wheel", "touchstart", "pointerdown", "keydown"];
+	const ro = new ResizeObserver(() => el.scrollIntoView({ block: "start" }));
+	const timer = setTimeout(() => endJump(), 6000);
+	endJump = () => {
+		ro.disconnect();
+		clearTimeout(timer);
+		stops.forEach((s) => window.removeEventListener(s, endJump));
+		endJump = () => {};
+	};
+	stops.forEach((s) => window.addEventListener(s, endJump, { passive: true }));
+	ro.observe(page);          // also fires once now, which starts the jump
+}
+
+function initJumps() {
+	const target = (hash) => (hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null);
+	document.querySelectorAll(".prose a[href^='#'], .stage-header a[href^='#']").forEach((a) => {
+		a.addEventListener("click", () => {
+			const el = target(a.getAttribute("href"));
+			if (el) jumpTo(el);
+		});
+	});
+	const el = target(location.hash);
+	if (el) jumpTo(el);
+}
+
 /** The observable cards above the explorer: a click selects that statistic in it. */
 function initObservableCards() {
 	document.querySelectorAll("[data-goto-panel]").forEach((card) => {
@@ -75,7 +112,7 @@ function initObservableCards() {
 			const tab = document.querySelector(`.explorer-tabs button[data-panel="${card.dataset.gotoPanel}"]`);
 			if (!tab) return;
 			tab.click();
-			tab.closest(".explorer").scrollIntoView({ behavior: "smooth", block: "nearest" });
+			jumpTo(tab.closest(".explorer"));
 		});
 	});
 }
@@ -85,4 +122,5 @@ export function initPage() {
 	initChapterNav();
 	initLightbox();
 	initObservableCards();
+	initJumps();
 }

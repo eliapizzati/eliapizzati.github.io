@@ -1,0 +1,91 @@
+---
+layout: default
+title: Talks and outreach
+active: talks
+heading: Talks and outreach
+description: Public talks, press coverage, seminars and conference presentations by Elia Pizzati.
+under_construction: true
+---
+
+{% if page.under_construction %}
+<div class="prose">
+	<p class="lead">This page is under construction.</p>
+</div>
+{% else %}
+
+<div class="prose talks">
+
+	<p class="lead">
+		This page collects the talks I have given, for the public and for colleagues, and a few
+		things about black holes that anyone can explore.
+	</p>
+
+	<h2 class="research-group" id="outreach">For everyone</h2>
+	<div class="outreach">
+		<div>
+			<p>
+				I give public talks at events such as Astronomy on Tap and in Italian schools. I have
+				also been a Scout and a children's educator for many years, and in that time I designed
+				astronomy programs for teenagers. If you would like me to speak at your school or event,
+				in English or Italian, <a href="mailto:elia.pizzati@cfa.harvard.edu">write to me</a>.
+			</p>
+			<h3>Public talks</h3>
+			<ul class="talk-list">
+				{% for t in site.data.talks.public %}
+				<li>
+					<span class="talk-date">{{ t.date }}</span>
+					<span>
+						{% if t.title %}<b>{{ t.title }}</b><br />{{ t.event }}{% else %}<b>{{ t.event }}</b>{% endif %}, {{ t.place }}
+						{% if t.slides %}<a class="talk-link" href="{{ t.slides }}">Slides</a>{% endif %}
+						{% if t.video %}<a class="talk-link" href="{{ t.video }}">Video</a>{% endif %}
+					</span>
+					{% if t.image %}<img src="{{ t.image }}" loading="lazy" alt="" />{% endif %}
+				</li>
+				{% endfor %}
+			</ul>
+			<h3>In the press</h3>
+			<ul class="talk-list">
+				<li><span class="talk-date">Oct 2024</span> <span><b>Astronomers detect ancient lonely quasars with murky origins</b><br />
+					<a href="https://news.mit.edu/2024/astronomers-detect-ancient-lonely-quasars-murky-origins-1017">MIT News</a>,
+					<a href="https://phys.org/news/2024-10-astronomers-ancient-lonely-quasars-murky.html">Phys.org</a>,
+					ScienceDaily, and others</span></li>
+				<li><span class="talk-date">Oct 2024</span> <span><b>Astronomen vinden oude eenzame quasars met onduidelijke oorsprong</b><br />
+					NOVA, Leiden Science, and others (in Dutch)</span></li>
+			</ul>
+		</div>
+		<div class="explore">
+			<a href="baqaro.html#results">
+				<img src="images/home_life.webp" width="1560" height="858" alt="The life of a black hole: its mass and its light from birth to today" />
+				<span><b>The BAQARO page</b> has animations of how black holes grow and shine, from the early Universe to today.</span>
+			</a>
+			<a href="thesis_webpage/">
+				<img src="images/cover_small.webp" width="900" height="600" loading="lazy" alt="Cover of the Ph.D. thesis: a quasar surrounded by blue and green cubes" />
+				<span><b>My Ph.D. thesis</b> opens with a general introduction to black holes and quasars. Cover by Monica Rocco.</span>
+			</a>
+		</div>
+	</div>
+
+	<h2 class="research-group" id="academic">Seminars and conferences</h2>
+	{% include talk_map.html %}
+	<p class="map-note">All my talks, public ones included. A larger dot means more than one talk in the same city.</p>
+	{% for y in site.data.talks.years %}
+	<div class="talk-year">
+		<h3>{{ y }}</h3>
+		<ul class="talk-list">
+			{% for t in site.data.talks.talks %}{% if t.year == y %}
+			<li>
+				<span class="talk-date">{{ t.date }}</span>
+				<span>
+					{% if t.title %}<b>{{ t.title }}</b><br />{{ t.event }}{% else %}<b>{{ t.event }}</b>{% endif %}, {{ t.place }}
+					{% if t.slides %}<a class="talk-link" href="{{ t.slides }}">Slides</a>{% endif %}
+					{% if t.video %}<a class="talk-link" href="{{ t.video }}">Video</a>{% endif %}
+				</span>
+				{% if t.image %}<img src="{{ t.image }}" loading="lazy" alt="" />{% endif %}
+			</li>
+			{% endif %}{% endfor %}
+		</ul>
+	</div>
+	{% endfor %}
+
+</div>
+{% endif %}

@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Serve ``_preview/`` with caching disabled.
+"""Serve ``_preview/`` compressed, and checked for changes at every request.
 
 The stock ``python -m http.server`` sends Last-Modified and no cache policy,
 and browsers then reuse cached ES modules and stylesheets across reloads --
 so you edit a file, refresh, and see the old page with no indication that
-anything is stale. That wastes more time than it saves.
+anything is stale. "no-cache" makes the browser ask every time, and an unchanged
+file costs a 304 instead of a download. Text is sent gzipped, as GitHub Pages does:
+over a forwarded port the old no-store, uncompressed server made the site feel
+much slower than it is (2026-12-15).
 
     python3 tools/serve.py [port]
 """
 
 import functools
+import gzip
 import http.server
+import io
 import os
 import pathlib
 import re
@@ -20,10 +25,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "_preview"
 
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"             # one connection for many files: fewer round trips
+
     def end_headers(self):
-        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
-        self.send_header("Pragma", "no-cache")
-        self.send_header("Expires", "0")
+        self.send_header("Cache-Control", "no-cache")
         if getattr(self, "_range", None) is None:
             self.send_header("Accept-Ranges", "bytes")
         super().end_headers()
@@ -37,7 +42,7 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         m = re.fullmatch(r"bytes=(\d*)-(\d*)", rng.strip())
         path = self.translate_path(self.path)
         if not m or not os.path.isfile(path) or (m.group(1) == "" and m.group(2) == ""):
-            return super().send_head()
+            return self.send_gzip(path) or super().send_head()
         size = os.path.getsize(path)
         if m.group(1) == "":                              # "bytes=-N": the last N bytes
             start, end = max(0, size - int(m.group(2))), size - 1
@@ -47,6 +52,7 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         if start >= size or start > end:
             self.send_response(416)
             self.send_header("Content-Range", f"bytes */{size}")
+            self.send_header("Content-Length", "0")
             self.end_headers()
             return None
         f = open(path, "rb")
@@ -59,6 +65,27 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(self._range))
         self.end_headers()
         return f
+
+    def send_gzip(self, path):
+        """The gzipped file for a browser that accepts it, or None (the stock handler then answers)."""
+        if os.path.isdir(path):
+            path = os.path.join(path, "index.html")
+        if (not path.endswith((".html", ".css", ".js", ".json", ".svg")) or not os.path.isfile(path)
+                or "gzip" not in self.headers.get("Accept-Encoding", "")):
+            return None
+        stamp = self.date_time_string(os.path.getmtime(path))
+        if self.headers.get("If-Modified-Since") == stamp:
+            return None                                   # the stock handler sends the 304
+        with open(path, "rb") as f:
+            data = gzip.compress(f.read(), 6)
+        self.send_response(200)
+        self.send_header("Content-Type", self.guess_type(path))
+        self.send_header("Content-Encoding", "gzip")
+        self.send_header("Vary", "Accept-Encoding")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Last-Modified", stamp)
+        self.end_headers()
+        return io.BytesIO(data)
 
     def copyfile(self, source, outputfile):
         left = getattr(self, "_range", None)
@@ -83,7 +110,7 @@ def main() -> int:
         return 1
     handler = functools.partial(NoCacheHandler, directory=str(ROOT))
     with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
-        print(f"serving {ROOT} at http://localhost:{port}/  (caching disabled)")
+        print(f"serving {ROOT} at http://localhost:{port}/  (gzip, revalidated)")
         httpd.serve_forever()
     return 0
 

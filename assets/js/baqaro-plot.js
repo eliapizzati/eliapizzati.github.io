@@ -6,7 +6,6 @@
  * follows light/dark automatically, and stays under 200 lines.
  */
 
-/** Paul Tol's 'bright' qualitative scheme -- the same colours as the paper. */
 /**
  * Redshift colours, matching the paper.
  *
@@ -31,7 +30,8 @@ export function zColour(z) {
 	return `rgb(${mix.join(",")})`;
 }
 
-export const TOL = ["#4477AA", "#EE6677", "#228833", "#CCBB44", "#66CCEE", "#AA3377", "#000000"];
+/** Colours of curves that are not labelled by redshift: the palette of the site. */
+export const TOL = ["#55700f", "#c8842f", "#3d6473", "#9fb32c", "#a8432f", "#8a5a1c", "#1b1b1b"];
 
 function css(name, fallback) {
 	const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -151,7 +151,30 @@ export function drawPanel(canvas, spec) {
 	// apart by the width of a label.
 	const pad = { l: 64, r: spec.padRight ?? (spec.yLabelR ? 62 : 16),
 	              t: 16, b: spec.xLabel ? 46 : 28 };
-	const W = cssW - pad.l - pad.r, H = cssH - pad.t - pad.b;
+	const W = cssW - pad.l - pad.r;
+
+	// A legend in columns needs every label to fit its column. On a phone they do
+	// not, and they ran into each other: the entries then go above the frame, in
+	// as many rows as their measured widths need. `flow` holds their positions.
+	const legendEntries = spec.legend === false ? [] : (spec.curves || []).filter((c) => c.label);
+	let flow = null;
+	if ((spec.legendCols || 1) > 1 && legendEntries.length) {
+		g.font = "12px Inter, sans-serif";
+		const wide = legendEntries.map((c) => 30 + g.measureText(c.label).width);
+		const colW = W / spec.legendCols;
+		if (wide.some((w) => w > colW - 6)) {
+			const left = 8, right = cssW - 4;
+			let x = left, row = 0;
+			flow = wide.map((w) => {
+				if (x > left && x + w > right) { x = left; row++; }
+				const at = { x, y: 10 + row * 17 };
+				x += w + 14;
+				return at;
+			});
+			pad.t = 10 + row * 17 + 16;
+		}
+	}
+	const H = cssH - pad.t - pad.b;
 	if (W <= 20 || H <= 20) return;
 
 	const { xMin, xMax, yMin, yMax, logX, logY } = spec;
@@ -362,7 +385,7 @@ export function drawPanel(canvas, spec) {
 
 	// --- legend ---
 	if (spec.legend !== false) {
-		const entries = (spec.curves || []).filter((c) => c.label);
+		const entries = legendEntries;
 		g.font = "12px Inter, sans-serif"; g.textAlign = "left"; g.textBaseline = "middle";
 		// Several short entries stacked in one column sit on top of the curves.
 		// Flowing them across `legendCols` columns keeps them in the top strip.
@@ -378,6 +401,7 @@ export function drawPanel(canvas, spec) {
 				ly = pad.t + 12 + (k % rows) * 17;
 				var xCol = pad.l + 12 + Math.floor(k / rows) * colW;
 			}
+			if (flow) { xCol = flow[k].x; ly = flow[k].y; }
 			const col = c.colour || TOL[entries.indexOf(c) % TOL.length];
 			const xs0 = cols > 1 ? xCol : x0;
 			if (c.marker) {                     // a series drawn as points, not a line

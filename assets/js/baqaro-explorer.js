@@ -340,7 +340,7 @@ export function accretionSpec(theta, population) {
 	const spec = {
 		xs,
 		xLabel: "log₁₀ sṀ_cold   (how fast the halo accretes)",
-		yLabel: "log₁₀ η_acc   (how fast the black hole accretes)",
+		yLabel: "log₁₀ η_acc   (accretion rate)",
 		xMin: -3.2, xMax: 1.6, yMin: -5, yMax: 1.5,
 		bands: [
 			{ lo: cur.lo2, hi: cur.hi2, colour: TOL[0], alpha: 0.10 },
@@ -348,12 +348,12 @@ export function accretionSpec(theta, population) {
 		],
 		curves: [
 			// accreting at the Eddington rate; labelled in place, not in the legend
-			{ x: [-3.2, 1.6], y: [0, 0], colour: "#8b1a1a", dashed: true },
+			{ x: [-3.2, 1.6], y: [0, 0], colour: "#a8432f", dashed: true },
 			{ y: fid.mu, colour: TOL[0], dashed: true },
 			{ y: cur.mu, colour: TOL[0], label: "mean" },
 		],
 		annotations: [
-			{ x: -3.05, y: -0.08, text: "η_acc = 1", colour: "#8b1a1a", baseline: "top" },
+			{ x: -3.05, y: -0.08, text: "η_acc = 1", colour: "#a8432f", baseline: "top" },
 		],
 		points: [], legendLeft: true, title: "Accretion rate vs cold gas supply",
 	};
@@ -425,7 +425,7 @@ export function growthSpec(theta) {
 			  alpha: 0.9, label: "M_BH at the average rate" },
 		],
 		legendLeft: true, legendCols: 3,
-		title: "What that history builds",
+		title: "Mass and luminosity of the same black hole",
 	};
 }
 
@@ -484,12 +484,12 @@ export function seedingSpec(theta, bhmf) {
 	const fid = asPhi(seedMassPdf(FIDUCIAL, xs));
 
 	const curves = [
-		{ y: fid, colour: TOL[2], dashed: true },
-		{ y: cur, colour: TOL[2], label: "at seeding" },
+		{ y: fid, colour: TOL[0], dashed: true },
+		{ y: cur, colour: TOL[0], label: "at seeding" },
 	];
 	if (bhmf) {
 		// fixed: the released best fit, so it does not follow the sliders
-		curves.push({ x: bhmf.log_m, y: bhmf.log_phi, colour: TOL[5], dashed: true,
+		curves.push({ x: bhmf.log_m, y: bhmf.log_phi, colour: TOL[1], dashed: true,
 			label: `at z = ${bhmf.z} (best fit)` });
 	}
 	return {
@@ -498,7 +498,7 @@ export function seedingSpec(theta, bhmf) {
 		yLabel: "log₁₀ Φ  [Mpc⁻³ dex⁻¹]",
 		xMin: 1, xMax: 11.5, yMin: -9.5, yMax: 0,
 		curves, legendLeft: true,
-		title: "Seeding: where black holes start, and where they end up",
+		title: "Black hole mass function at seeding and at z = 0",
 	};
 }
 
@@ -516,10 +516,10 @@ const LC_SEED = 3884516;
 
 // Colours from plotting_lightcurves_highz.py, so the panel and the paper's
 // lightcurve figure read the same way: eta_acc grey behind, lambda_Edd purple.
-const COL_MDOT = "#a6a6a6", COL_ETA = "#5e4fa2", COL_MASS = "#a00c1d", COL_LBOL = "#06437F";
+const COL_MDOT = "#a6a6a6", COL_ETA = "#3d6473", COL_MASS = "#a8432f", COL_LBOL = "#55700f";
 // The "average" reference lines (running mean, long-run value, mass at the
 // average rate). TOL[3] mustard was too light to see against the noise.
-const COL_AVG = "#b8860b";
+const COL_AVG = "#c8842f";
 
 /**
  * The y range of the two accretion-rate panels (step model and walk).
@@ -631,7 +631,7 @@ export function drwGrowthSpec(theta) {
 			  alpha: 0.9, label: "M_BH at the average rate" },
 		],
 		legendLeft: true, legendCols: 3,
-		title: "What the correlated history builds",
+		title: "Mass and luminosity of the same black hole",
 	};
 }
 

@@ -5,6 +5,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="{{ page.description | default: site.description | strip_newlines }}" />
+		<meta name="author" content="{{ site.author }}" />
 		<meta name="google-site-verification" content="0vdl3ahP2VBn__zGhBTgKAIPswOkY9Le5zmaNpb5wHw" />
 
 		<!-- Open Graph / social sharing -->
@@ -18,31 +19,8 @@
 
 		<link rel="canonical" href="{{ site.url }}{{ page.url }}" />
 		<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-		{% if page.active == "home" %}
-		<script type="application/ld+json">
-		{
-			"@context": "https://schema.org",
-			"@type": "Person",
-			"name": "Elia Pizzati",
-			"url": "{{ site.url }}/",
-			"image": "{{ site.url }}/images/foto_Pizzati_small.jpg",
-			"jobTitle": "NHFP Einstein Fellow",
-			"affiliation": { "@type": "Organization", "name": "Center for Astrophysics | Harvard & Smithsonian" },
-			"alumniOf": [
-				{ "@type": "CollegeOrUniversity", "name": "Leiden University" },
-				{ "@type": "CollegeOrUniversity", "name": "Scuola Normale Superiore" },
-				{ "@type": "CollegeOrUniversity", "name": "University of Pisa" }
-			],
-			"knowsAbout": ["supermassive black holes", "quasars", "cosmological simulations", "galaxy formation", "Bayesian inference", "machine learning"],
-			"sameAs": [
-				"https://orcid.org/0000-0002-9712-0038",
-				"https://scholar.google.com/citations?user=Pl10rQoAAAAJ",
-				"https://github.com/eliapizzati",
-				"https://www.linkedin.com/in/elia-pizzati-9a3731271"
-			]
-		}
-		</script>
-		{% endif %}
+		{% if page.active == "home" %}{% include person_jsonld.html %}{% endif %}
+		{% if page.active == "about" %}{% include person_jsonld.html %}{% endif %}
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 		<link rel="stylesheet" href="assets/css/site.css?v={{ site.time | date: '%s' }}" />
@@ -60,10 +38,12 @@
 
 		{% if page.hero == "large" %}
 		<header class="hero">
-			<h1>{{ page.heading | default: site.title }}</h1>
-			{% if page.role %}<p class="role">{{ page.role }}</p>{% endif %}
-			{% if page.tagline %}<p class="tagline">{{ page.tagline }}</p>{% endif %}
-			<a class="scroll" href="#main" aria-label="Scroll to content"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+			<img class="art" src="images/home_cover.webp" width="2200" height="1467" alt="" fetchpriority="high" />
+			<div class="hero-text">
+				<h1>{{ page.heading | default: site.title }}</h1>
+				{% if page.role %}<p class="role">{{ page.role }}</p>{% endif %}
+			</div>
+			<a class="hero-credit" href="thesis_webpage/">Cover of my Ph.D. thesis, by Monica Rocco</a>
 		</header>
 		{% else %}
 		{% if page.hero == "baqaro" %}
@@ -86,6 +66,5 @@
 		</main>
 
 		{% include footer.html %}
-
 	</body>
 </html>

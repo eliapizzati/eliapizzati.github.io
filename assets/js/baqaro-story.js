@@ -4,9 +4,10 @@
  * Each <figure class="stage" data-story="..."> gets a canvas that draws one
  * result of the model as a short animation, with a play button and a time
  * slider. Nothing here is a video or an image: the page draws the model's own
- * numbers (assets/story/story.json, written by tools/export_baqaro_story.py).
+ * numbers (assets/story/story.json, written by scripts/export_web_story.py of the model repository).
  * The cover is drawn dark; every figure in the body is drawn on the white plate
- * of the model and explorer panels, in their ink and colours.
+ * of the model and explorer panels, in their ink and colours. Redshift has the
+ * colours of the paper (zColour).
  *
  * A stage plays once when it scrolls into view and stops when it leaves.
  * Dragging across the figure moves through time; a click plays or pauses.
@@ -14,24 +15,25 @@
  * With "reduce motion" set every stage shows its last frame.
  */
 
+import { zColour } from "./baqaro-plot.js";
+
 // next to this script, and with this script's version (the "?v=" the page adds), so both change together
 const DATA_URL = new URL("../story/story.json" + new URL(import.meta.url).search, import.meta.url).href;
 const FONT = "Inter, system-ui, -apple-system, sans-serif";
 
-// Two looks. DARK is the cover of the page. LIGHT is every figure in the body: the white
-// plate, ink, grid and colours of the model and explorer panels (baqaro-plot.js), so the
-// animated figures and the interactive ones read as one set. `C` is the look being drawn.
+// Two looks with the palette of the site (tools/make_home_figures.py): DARK is the cover of the page, LIGHT every
+// figure in the body, on a white plate. Black holes and accretion are green, quasars and mergers gold. `C` is the
+// look being drawn.
 const DARK = {
-	ink: "#eef2e6", muted: "#9aa59a", faint: "rgba(255,255,255,0.07)", axis: "rgba(255,255,255,0.30)",
-	green: "#bfe04a", red: "#ff6f5b", blue: "#62b6ff", orange: "#ffa24d", teal: "#45dca8",
-	yellow: "#ffd34d", qso: "#ff5f7e", agn: "#c895f6", grey: "rgba(255,255,255,0.34)",
-	over: (a) => `rgba(255,255,255,${a})`, halo: "rgba(13,17,20,0.9)", ground: "rgba(15,19,22,0.9)",
+	ink: "#eef2e6", muted: "#a7b0a2", faint: "rgba(255,255,255,0.07)", axis: "rgba(255,255,255,0.30)",
+	green: "#b6c83a", red: "#e2785c", gold: "#e3b04b",
+	over: (a) => `rgba(255,255,255,${a})`, halo: "rgba(28,31,26,0.9)", ground: "rgba(28,31,26,0.9)",
 	glow: true, box: false,
 };
 const LIGHT = {
 	ink: "#1b1b1b", muted: "#5b6157", faint: "rgba(27,27,27,0.10)", axis: "rgba(27,27,27,0.42)",
-	green: "#228833", red: "#EE6677", blue: "#4477AA", orange: "#EE7733", teal: "#228833",
-	yellow: "#CCBB44", qso: "#AA3377", agn: "#8a908a", grey: "rgba(27,27,27,0.26)",
+	green: "#55700f", leaf: "#9fb32c", gold: "#c8842f", slate: "#3d6473", red: "#a8432f",
+	agn: "#8a908a", grey: "rgba(27,27,27,0.26)",
 	over: (a) => `rgba(27,27,27,${a})`, halo: "rgba(255,255,255,0.92)", ground: "#ffffff",
 	glow: false, box: true,
 };
@@ -415,8 +417,8 @@ function stageLife(fig, D) {
 		g.stroke();
 		g.restore();
 
-		dot(g, X(binT(i0)), YM(o.m[0]), 5, C.yellow);
-		rich(g, "seed", X(binT(i0)) - 2, YM(o.m[0]) - 15, { size: small ? 11 : 12.5, color: C.yellow, weight: 700, align: "center", halo: true });
+		dot(g, X(binT(i0)), YM(o.m[0]), 5, C.gold);
+		rich(g, "seed", X(binT(i0)) - 2, YM(o.m[0]) - 15, { size: small ? 11 : 12.5, color: C.gold, weight: 700, align: "center", halo: true });
 		if (p < 1) {
 			g.strokeStyle = C.over(0.22); g.lineWidth = 1;
 			g.beginPath(); g.moveTo(xNow, b.y); g.lineTo(xNow, b.y + b.h); g.stroke();
@@ -453,7 +455,7 @@ function stageAnalogs(fig, D) {
 	const T0 = 0.2, T1 = 0.945, M0 = 4, M1 = 10.4, E0 = -1.6, E1 = 1.6;
 	const st = new Stage(fig, 11, (g, W, H, p, small) => {
 		const s = A.scenes[which];
-		const HL = [C.blue, C.orange, C.teal, C.yellow];
+		const HL = [C.green, C.slate, C.red, C.leaf];
 		const padL = small ? 46 : 70, padR = small ? 12 : 26, top = small ? 46 : 52, bot = small ? 44 : 52;
 		const hAll = H - top - bot, hE = Math.round(hAll * 0.24), gap = small ? 10 : 14;
 		const b = { x: padL, y: top, w: W - padL - padR, h: hAll - hE - gap };
@@ -491,7 +493,7 @@ function stageAnalogs(fig, D) {
 		g.globalAlpha = 0.5; g.fillStyle = C.agn;
 		for (let i = 0; i < D.agn.t.length; i++) star(g, X(D.agn.t[i]), Y(D.agn.m[i]), small ? 3.5 : 4.5);
 		g.globalAlpha = 0.45;
-		for (let i = 0; i < D.quasars.t.length; i++) dot(g, X(D.quasars.t[i]), Y(D.quasars.m[i]), small ? 2.2 : 2.8, C.qso);
+		for (let i = 0; i < D.quasars.t.length; i++) dot(g, X(D.quasars.t[i]), Y(D.quasars.m[i]), small ? 2.2 : 2.8, C.gold);
 		g.restore();
 
 		// Eddington-limited growth to the observed point
@@ -535,7 +537,7 @@ function stageAnalogs(fig, D) {
 
 		// the observed quasar they all have to reach
 		const pulse = p >= 0.9 ? 1 + 0.5 * Math.sin(span(p, 0.9, 1) * Math.PI) : 1;
-		g.save(); glow(g, C.qso, 14 * pulse); dot(g, X(s.t_obs), Y(s.logM), (small ? 5 : 6.5) * pulse, C.qso, "#fff"); g.restore();
+		g.save(); glow(g, C.gold, 14 * pulse); dot(g, X(s.t_obs), Y(s.logM), (small ? 5 : 6.5) * pulse, C.gold, "#fff"); g.restore();
 		const lx = X(s.t_obs) - 12, ly = Y(s.logM) - (small ? 20 : 24);
 		rich(g, `${s.name}, z = ${s.z.toFixed(2)}`, lx, ly, { size: small ? 11.5 : 13.5, weight: 700, align: "right", color: C.ink, halo: true });
 
@@ -554,14 +556,42 @@ function stageAnalogs(fig, D) {
 	return st;
 }
 
+/** A fixed number in 0..1 for each index, to spread things without a pattern. */
+const hash = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
+
+/** A quasar: a soft disc of light with a bright centre. */
+function quasar(g, x, y, r, alpha) {
+	const gr = g.createRadialGradient(x, y, 0, x, y, r);
+	gr.addColorStop(0, C.gold); gr.addColorStop(0.25, C.gold); gr.addColorStop(1, "rgba(200,132,47,0)");
+	g.globalAlpha = 0.45 * alpha; g.fillStyle = gr;
+	g.beginPath(); g.arc(x, y, r, 0, 2 * Math.PI); g.fill();
+	g.globalAlpha = alpha; dot(g, x, y, Math.max(1.6, r * 0.22), C.gold);
+	g.globalAlpha = 1;
+}
+
+/** The black holes in the slice of the simulation, with their quasar phases (indices of S.z). */
+function readSlice(S) {
+	return S.bh.map((o, i) => {
+		const [k0, x0, y0, x1, y1, m, lit] = o;
+		return { k0, k1: k0 + m.length - 1, x0: x0 / 10, y0: y0 / 10, x1: x1 / 10, y1: y1 / 10, m, lit: lit || [], j: hash(i) - 0.5 };
+	});
+}
+const bhRadius = (m, small) => (small ? 0.72 : 1) * (0.75 + Math.pow(Math.max(0, m - 7), 1.3));
+
 // ------------------------------------------------------------------ 2. quasars across cosmic time
 function stageDensity(fig, D) {
 	const B = D.density.bins;
-	const lt0 = Math.log10(0.62), lt1 = Math.log10(13.787), N0 = -10.4, N1 = -3.5;
-	return new Stage(fig, 7, (g, W, H, p, small) => {
-		const COL = [C.blue, C.teal, C.orange];
-		const b = { x: small ? 50 : 70, y: small ? 46 : 52, w: 0, h: 0 };
-		b.w = W - b.x - (small ? 12 : 26); b.h = H - b.y - (small ? 44 : 52);
+	const lt0 = Math.log10(0.62), lt1 = Math.log10(13.787), N0 = -10.4, N1 = -3.6;
+	const S = D.slab, bh = readSlice(S), nz = S.z.length, lts = S.t.map(Math.log10), ks = lts.map((_, i) => i);
+	const nLit = ks.map((k) => bh.filter((q) => q.lit.some((l) => l[0] === k)).length);
+	// two panels that share the time: the slice of the simulation, and the number density of quasars in the whole box
+	return new Stage(fig, 14, (g, W, H, p, small) => {
+		const COL = [C.slate, C.green, C.gold];
+		const b = { x: small ? 50 : 70, y: 0, w: 0, h: 0 };
+		b.w = W - b.x - (small ? 12 : 26);
+		const map = { x: b.x, y: small ? 8 : 12, w: 0, h: 0 };
+		map.w = Math.min(b.w - (small ? 92 : 134), (H * 0.4 * S.size[0]) / S.size[1]); map.h = (map.w * S.size[1]) / S.size[0];
+		b.y = map.y + map.h + (small ? 44 : 52); b.h = H - b.y - (small ? 44 : 52);
 		const X = (t) => b.x + ((Math.log10(t) - lt0) / (lt1 - lt0)) * b.w;
 		const Y = (v) => b.y + (1 - (v - N0) / (N1 - N0)) * b.h;
 		drawFrame(g, b, {
@@ -598,286 +628,304 @@ function stageDensity(fig, D) {
 				const age = clamp((xNow - X(md.t[i])) / 26), r = (small ? 4.5 : 6) * (1 + 0.6 * (1 - age));
 				g.save(); glow(g, COL[j], 10); dot(g, X(md.t[i]), Y(md.n[i]), r, COL[j], C.ground); g.restore();
 			}
-			const ipk = bin.band.hi.indexOf(Math.max(...bin.band.hi));
-			const a = span(tNow, bin.band.t[ipk] * 0.9, bin.band.t[ipk] * 1.25);
-			if (a > 0) rich(g, `L ~ ${pow10(bin.logL.toFixed(0))} erg/s`, X(3.9), Y(bin.band.hi[ipk]) - (small ? 14 : 17),
-				{ size: small ? 11.5 : 13.5, weight: 600, align: "center", color: COL[j], alpha: a });
+			const tl = 2.8, yl = Math.min(interp(bin.band.t, bin.band.lo, tl), interp(md.t.slice().reverse(), md.n.slice().reverse(), tl));
+			rich(g, `L ~ ${pow10(bin.logL.toFixed(0))} erg/s`, X(tl), Y(yl) + (small ? 13 : 17),            // under each peak
+				{ size: small ? 11 : 13, weight: 600, align: "center", color: COL[j] });
 		});
 		if (p < 0.92) {
 			g.strokeStyle = C.over(0.22); g.lineWidth = 1;
 			g.beginPath(); g.moveTo(xNow, b.y); g.lineTo(xNow, b.y + b.h); g.stroke();
 		}
-		const rx = b.x + (small ? 10 : 18), ry = b.y + (small ? 18 : 26), big = bigOf(small);
-		rich(g, p >= 0.92 ? "today" : `z = ${fmtZ(zOfAge(tNow))}`, rx, ry, { size: big, weight: 700, color: C.ink });
-		const ky = ry + big * 0.95 + 2;
+		const fs = small ? 11 : 13, big = bigOf(small), rx = b.x + (small ? 8 : 14), ky = b.y + (small ? 13 : 17);
 		dot(g, rx + 5, ky, 4.5, C.ink);
-		rich(g, "BAQARO", rx + 16, ky, { size: small ? 11 : 13, color: C.muted });
-		g.fillStyle = C.over(0.3); g.fillRect(rx, ky + (small ? 12 : 14), 11, 9);
-		rich(g, "observed", rx + 16, ky + (small ? 17 : 19), { size: small ? 11 : 13, color: C.muted });
+		rich(g, "BAQARO", rx + 16, ky, { size: fs, color: C.muted });
+		g.fillStyle = C.over(0.3); g.fillRect(rx, ky + (small ? 10 : 13), 11, 9);
+		rich(g, "observed", rx + 16, ky + (small ? 15 : 18), { size: fs, color: C.muted });
+
+		// the slice of the simulation at the same time
+		const kf = interp(lts, ks, Math.log10(tNow)), sc = map.w / S.size[0], lit = [];
+		drawFrame(g, map, { small });
+		g.save(); clipBox(g, map); g.fillStyle = C.green;
+		for (const q of bh) {
+			const late = kf - q.k1, early = q.k0 - kf;
+			if (early >= 0.5 || late >= 0.5) continue;
+			const i = clamp(kf - q.k0, 0, q.m.length - 1), i0 = Math.floor(i), f = q.k1 > q.k0 ? i / (q.k1 - q.k0) : 0;
+			const m0 = q.m[i0] || q.m[i0 + 1] || 140, m1 = q.m[Math.min(i0 + 1, q.m.length - 1)] || m0;
+			const px = map.x + sc * lerp(q.x0, q.x1, f), py = map.y + sc * (S.size[1] - lerp(q.y0, q.y1, f));
+			g.globalAlpha = 0.75 * clamp(1 - 2 * Math.max(early, late, 0));
+			g.beginPath(); g.arc(px, py, 0.8 * bhRadius(lerp(m0, m1, i - i0) / 20, small), 0, 2 * Math.PI); g.fill();
+			for (const [k, L] of q.lit) {                          // each quasar lights up around its snapshot
+				const d = Math.abs(kf - k - (k === nz - 1 ? 0 : 0.7 * q.j));
+				if (d < 0.6) lit.push([px, py, (small ? 0.65 : 0.9) * (7 + 5 * (L - 44.5)), clamp((0.6 - d) / 0.35)]);
+			}
+		}
+		g.globalAlpha = 1;
+		for (const [x, y, r, al] of lit) quasar(g, x, y, r, al);
+		g.restore();
+		// beside the map: the time, the number of quasars in it, the key and the scale
+		const tx = map.x + map.w + (small ? 9 : 16), y0 = map.y + (small ? 12 : 16), end = p >= 0.92;
+		rich(g, end ? "today" : `z = ${fmtZ(zOfAge(tNow))}`, tx, y0, { size: big, weight: 700, color: C.ink });
+		rich(g, fmtAge(tNow), tx, y0 + big * 0.95, { size: fs, color: C.muted });
+		const yq = y0 + big * (small ? 2.3 : 2.6);
+		rich(g, String(Math.round(interp(ks, nLit, kf))), tx, yq, { size: big, weight: 700, color: C.gold });
+		rich(g, "quasars", tx, yq + big * 0.95, { size: fs, color: C.muted });
+		const yb = map.y + map.h - (small ? 8 : 10), dy = small ? 15 : 19;
+		g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(tx, yb + 5); g.lineTo(tx + 50 * sc, yb + 5); g.stroke();
+		rich(g, "50 Mpc", tx, yb - 6, { size: fs, color: C.muted });
+		quasar(g, tx + 5, yb - 6 - 1.3 * dy, small ? 7 : 9, 1); rich(g, "quasar", tx + 15, yb - 6 - 1.3 * dy, { size: fs, color: C.muted });
+		g.globalAlpha = 0.75; dot(g, tx + 5, yb - 6 - 2.3 * dy, small ? 2.6 : 3.2, C.green); g.globalAlpha = 1;
+		rich(g, "black hole", tx + 15, yb - 6 - 2.3 * dy, { size: fs, color: C.muted });
 	});
 }
 
-// ------------------------------------------------------------------ 3. from the first quasars to today
-function stageTree(fig, D) {
-	const R = D.tree, AG = R.ages, born = R.born;
-	const tBorn = AG[born], t6 = AG[R.snap_qso], tEnd = AG[AG.length - 1];
-	const M0 = 4, M1 = 11.7;
-	const NARROW = [0.2, 0.945], WIDE = [0, tEnd];
-	const mMain = (snap) => R.main[snap - born];
-	return new Stage(fig, 18, (g, W, H, p, small) => {
-		const b = { x: small ? 46 : 70, y: small ? 46 : 52, w: 0, h: 0 };
-		b.w = W - b.x - (small ? 12 : 26); b.h = H - b.y - (small ? 44 : 52);
-		// three acts: grow to z = 6.1 on the first-billion-years axes, open the axis, run to today
-		const zoom = ease(span(p, 0.27, 0.40));
-		const lo = lerp(NARROW[0], WIDE[0], zoom), hi = lerp(NARROW[1], WIDE[1], zoom);
-		const tNow = p < 0.24 ? lerp(tBorn, t6, p / 0.24) : p < 0.40 ? t6 : lerp(t6, tEnd, span(p, 0.40, 0.96));
-		const X = (t) => b.x + ((t - lo) / (hi - lo)) * b.w;
-		const Y = (v) => b.y + (1 - (v - M0) / (M1 - M0)) * b.h;
-		const xt = [], tt = [];
-		for (const t of [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]) xt.push({ p: X(t), l: String(t), a: 1 - span(zoom, 0, 0.5) });
-		for (const t of [0, 2, 4, 6, 8, 10, 12]) xt.push({ p: X(t), l: String(t), a: span(zoom, 0.5, 1) });
-		for (const z of [15, 12, 10, 9, 8, 7]) tt.push({ p: X(ageOfZ(z)), l: String(z), a: 1 - span(zoom, 0, 0.5) });
-		for (const z of [6, 3, 2, 1.5, 1, 0.5, 0]) tt.push({ p: X(ageOfZ(z)), l: String(z), a: span(zoom, 0.5, 1) });
-		const inside = (t) => t.p >= b.x - 1 && t.p <= b.x + b.w + 1 && t.a > 0.01;
-		const xm = [];
-		for (const t of [0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85]) xm.push({ p: X(t), a: 1 - span(zoom, 0, 0.5) });
-		for (const t of [1, 3, 5, 7, 9, 11, 13]) xm.push({ p: X(t), a: span(zoom, 0.5, 1) });
+// ------------------------------------------------------------------ 3. accretion and mergers
+function stageAssembly(fig, D) {
+	const R = D.assembly, AG = R.ages, ST = R.step.map((s) => AG[s]);
+	const tEnd = AG[AG.length - 1], T0 = 0.2;
+	let cur = 1;                                    // opens on 10^9 Msun, where both channels are visible
+	const trees = R.trees.map((tr) => {
+		const lanes = tr.nodes.map((q) => q.lane);
+		return { ...tr, lo: Math.min(...lanes), hi: Math.max(...lanes), first: tr.nodes[0].t0 };
+	});
+	const stage = new Stage(fig, 13, (g, W, H, p, small) => {
+		const T = trees[cur], N = T.nodes, mEnd = T.logm_end;
+		const x = small ? 46 : 66, w = W - x - (small ? 12 : 24), top = small ? 44 : 50, bottom = H - (small ? 42 : 50);
+		const gap = small ? 14 : 18, hB = (bottom - top - gap) * 0.33;
+		const a = { x, y: top, w, h: bottom - top - gap - hB }, b = { x, y: bottom - hB, w, h: hB };
+		const X = (t) => x + (t / tEnd) * w;
+		const tNow = lerp(Math.max(T0, T.first * 0.8), tEnd, Math.min(1, p / 0.93));
+		const ticks = [0, 2, 4, 6, 8, 10, 12];
+		drawFrame(g, a, { small, tt: [6, 3, 2, 1, 0.5, 0.2, 0].map((z) => ({ p: X(ageOfZ(z)), l: String(z) })), topLabel: "Redshift" });
 		drawFrame(g, b, {
-			small, xt: xt.filter(inside), tt: tt.filter(inside), xm: xm.filter(inside),
-			yt: [4, 6, 8, 10].map((e) => ({ p: Y(e), l: pow10(e) })),
-			xLabel: "Age of the Universe [Gyr]", topLabel: "Redshift",
-			yLabel: small ? "Mass [M_{☉}]" : "Black hole mass [M_{☉}]",
+			small, xt: ticks.map((t) => ({ p: X(t), l: String(t) })), xm: [1, 3, 5, 7, 9, 11, 13].map(X),
+			yt: [0, 0.5, 1].map((v) => ({ p: b.y + b.h * (1 - v / 1.12), l: v === 0.5 ? "½" : String(v) })),
+			xLabel: "Age of the Universe [Gyr]",
 		});
+		vrich(g, small ? "Mass" : "Mass / mass today", x - (small ? 34 : 42), b.y + b.h / 2, { size: small ? 10.5 : 12, color: C.muted });
+		vrich(g, "Merger tree", x - (small ? 34 : 42), a.y + a.h / 2, { size: small ? 10.5 : 12, color: C.muted });
 
-		g.save(); clipBox(g, b);
-		g.globalAlpha = 0.5;
-		for (let i = 0; i < D.quasars.t.length; i++) dot(g, X(D.quasars.t[i]), Y(D.quasars.m[i]), lerp(small ? 2.2 : 2.8, 1.6, zoom), C.qso);
-		g.globalAlpha = 1;
-
-		// the black holes that merge into it
-		const rings = [];
-		for (const q of R.partners) {
-			const tM = AG[q.merge];
-			if (AG[q.s0] > tNow) continue;
-			const nShow = q.m.length;
-			g.beginPath();
-			let last = null;
-			for (let i = 0; i < nShow; i++) {
-				const t = AG[q.s0 + i];
-				if (t > tNow) break;
-				g.lineTo(X(t), Y(q.m[i])); last = q.m[i];
-			}
-			if (last !== null) g.lineTo(X(Math.min(tNow, tM)), Y(last));     // waits at its last mass
-			g.strokeStyle = C.orange; g.lineWidth = q.major ? 1.9 : 1.1; g.globalAlpha = q.major ? 0.95 : 0.6;
-			g.lineJoin = "round"; g.stroke();
-			if (tNow >= tM && last !== null) {
-				g.globalAlpha = 0.35; g.lineWidth = 1;
-				g.beginPath(); g.moveTo(X(tM), Y(last)); g.lineTo(X(tM), Y(mMain(q.merge))); g.stroke();
-				const since = (tNow - tM) / (tEnd - t6);
-				if (q.major && since < 0.05) rings.push([X(tM), Y(mMain(q.merge)), since / 0.05]);
-			}
-			g.globalAlpha = 1;
-		}
-		// accretion alone, and the black hole itself
-		let iNow = born;
-		while (iNow < AG.length - 1 && AG[iNow + 1] <= tNow) iNow++;
-		const f = iNow < AG.length - 1 ? clamp((tNow - AG[iNow]) / (AG[iNow + 1] - AG[iNow])) : 0;
-		const tip = (arr) => (iNow < AG.length - 1 ? lerp(arr[iNow - born], arr[iNow + 1 - born], f) : arr[iNow - born]);
-		const trace = (arr) => {
-			g.beginPath();
-			for (let s = born; s <= iNow; s++) g.lineTo(X(AG[s]), Y(arr[s - born]));
-			g.lineTo(X(tNow), Y(tip(arr)));
+		// the tree: one ribbon per black hole, as wide as its mass (to the power 1/3)
+		const wMax = small ? 13 : 19, pad = (small ? 38 : 46);
+		const nL = Math.max(T.hi - T.lo, 1), laneH = Math.min((a.h - pad - 12) / nL, small ? 20 : 30);
+		const yMid = a.y + pad + (a.h - pad - 12 - laneH * nL) / 2 - T.lo * laneH;
+		const yAt = (k, t) => {
+			const q = N[k], y = yMid + q.lane * laneH;
+			if (q.p < 0) return y;
+			const d = Math.min(0.55, 0.5 * (q.t1 - q.t0)), f = ease((t - (q.t1 - d)) / Math.max(d, 1e-3));
+			return f > 0 ? lerp(y, yAt(q.p, t), f) : y;
 		};
-		if (zoom > 0) {
-			trace(R.insitu); g.setLineDash([5, 5]); g.strokeStyle = C.blue; g.lineWidth = 1.4; g.globalAlpha = 0.75 * zoom; g.stroke();
-			g.setLineDash([]); g.globalAlpha = 1;
+		const logM = (q, t) => {
+			const n = q.m.length, i1 = Math.min(q.i0 + n - 1, ST.length - 1);
+			if (t <= ST[q.i0] || n === 1) return q.m[0];
+			if (t >= ST[i1]) return q.m[n - 1];
+			let i = q.i0; while (i < i1 - 1 && ST[i + 1] <= t) i++;
+			return lerp(q.m[i - q.i0], q.m[i - q.i0 + 1], (t - ST[i]) / (ST[i + 1] - ST[i]));
+		};
+		const half = (m) => Math.max(small ? 0.45 : 0.55, 0.5 * wMax * Math.pow(10, (m - mEnd) / 3));
+		g.save(); clipBox(g, a);
+		for (let k = N.length - 1; k >= 0; k--) {
+			const q = N[k];
+			if (q.t0 > tNow) continue;
+			const t1 = Math.min(q.t1, tNow), n = Math.max(6, Math.round((t1 - q.t0) * 16)), up = [], dn = [];
+			for (let i = 0; i <= n; i++) {                            // the width is measured across the branch
+				const t = lerp(q.t0, t1, i / n), e = 0.02, h = half(logM(q, t)), y = yAt(k, t);
+				const dx = X(t + e) - X(t - e), dy = yAt(k, Math.min(t + e, q.t1)) - yAt(k, t - e), l = Math.hypot(dx, dy) || 1;
+				up.push([X(t) + (h * dy) / l, y - (h * dx) / l]); dn.push([X(t) - (h * dy) / l, y + (h * dx) / l]);
+			}
+			g.beginPath();
+			for (const [px, py] of up) g.lineTo(px, py);
+			for (const [px, py] of dn.reverse()) g.lineTo(px, py);
+			g.closePath();
+			g.fillStyle = k ? C.gold : C.green; g.globalAlpha = k ? 0.85 : 1; g.fill(); g.globalAlpha = 1;
 		}
-		trace(R.main); g.strokeStyle = C.blue; g.lineWidth = small ? 2.4 : 3; g.lineJoin = "round";
-		g.save(); glow(g, C.blue, 10); g.stroke(); g.restore();
-		for (const [x, y, a] of rings) {
-			g.beginPath(); g.arc(x, y, 6 + 22 * a, 0, 2 * Math.PI);
-			g.strokeStyle = C.orange; g.globalAlpha = 1 - a; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1;
+		for (const q of N) {                                        // a ring at each merger with the main black hole
+			if (q.p !== 0 || tNow < q.t1 || p >= 1) continue;
+			const f = (tNow - q.t1) / 0.7;
+			if (f >= 1) continue;
+			g.beginPath(); g.arc(X(q.t1), yAt(0, q.t1), 5 + 16 * f, 0, 2 * Math.PI);
+			g.strokeStyle = C.gold; g.lineWidth = 1.8; g.globalAlpha = 1 - f; g.stroke(); g.globalAlpha = 1;
 		}
 		g.restore();
-		g.save(); glow(g, C.blue, 12); dot(g, X(tNow), Y(tip(R.main)), 4.5, "#fff", C.blue); g.restore();
+		if (tNow < tEnd) dot(g, X(tNow), yAt(0, tNow), 3.5, "#fff", C.green);
 
-		// words, each in its act
-		const fs = small ? 11.5 : 13.5;
-		const a6 = span(p, 0.22, 0.26) * (1 - span(p, 0.36, 0.40));
-		if (a6 > 0) {
-			rich(g, "a model quasar at z = 6.1", X(t6) - 14, Y(mMain(R.snap_qso)) + 26, { size: fs, weight: 700, align: "right", color: C.blue, alpha: a6, minX: b.x + 8, halo: true });
-			rich(g, `shining at ${fmtLog(R.logL6)} erg/s`, X(t6) - 14, Y(mMain(R.snap_qso)) + 26 + fs * 1.35, { size: fs - 1, align: "right", color: C.blue, alpha: a6, minX: b.x + 8, halo: true });
-		}
-		const aP = span(tNow, tEnd * 0.5, tEnd * 0.62);   // once the tracks have reached the labels
-		if (aP > 0) {
-			rich(g, "black holes that merge into it", X(tEnd * 0.42), Y(6.3), { size: fs, weight: 600, color: C.orange, alpha: aP, halo: true });
-			rich(g, "by accretion alone", X(tEnd * 0.42), Y(R.insitu[R.insitu.length - 1]) + 16, { size: fs, color: C.blue, alpha: aP * 0.9, halo: true });
-		}
-		const aE = span(p, 0.96, 1);
+		// where the mass came from
+		const Y = (v) => b.y + b.h * (1 - v / 1.12);
+		let n = 0;
+		while (n < AG.length && AG[n] <= tNow) n++;
+		const f = n < AG.length && n > 0 ? (tNow - AG[n - 1]) / (AG[n] - AG[n - 1]) : 0;
+		const tip = (arr) => (n < AG.length && n > 0 ? lerp(arr[n - 1], arr[n], f) : arr[Math.max(n - 1, 0)]);
+		const area = (lo, hi, loTip, hiTip, color) => {
+			g.beginPath();
+			for (let i = 0; i < n; i++) g.lineTo(X(AG[i]), Y(hi(i)));
+			g.lineTo(X(tNow), Y(hiTip)); g.lineTo(X(tNow), Y(loTip));
+			for (let i = n - 1; i >= 0; i--) g.lineTo(X(AG[i]), Y(lo(i)));
+			g.closePath(); g.fillStyle = color; g.fill();
+		};
+		g.save(); clipBox(g, b);
+		const A = tip(T.acc), B = tip(T.mrg);
+		g.globalAlpha = 0.85;
+		area(() => 0, (i) => T.acc[i], 0, A, C.green);
+		area((i) => T.acc[i], (i) => T.acc[i] + T.mrg[i], A, A + B, C.gold);
+		g.restore();
+		const fs = small ? 11.5 : 13.5, aE = span(p, 0.9, 0.98), pc = Math.round(100 * T.share);
 		if (aE > 0) {
-			const mEndV = R.main[R.main.length - 1];
-			rich(g, `today: ${fmtLog(mEndV)} M_{☉}`, X(tEnd) - 12, Y(mEndV) - 22, { size: fs + 1, weight: 700, align: "right", color: C.ink, alpha: aE });
-			rich(g, `${Math.round(100 * R.fex)}% of it from mergers`, X(tEnd) - 12, Y(mEndV) - 22 - (fs + 1) * 1.35, { size: fs, align: "right", color: C.orange, weight: 600, alpha: aE });
+			rich(g, `${100 - pc}% by accretion`, X(tEnd) - 12, Y(T.acc[T.acc.length - 1] / 2), { size: fs, weight: 700, align: "right", color: "#fff", alpha: aE });
+			const i9 = AG.findIndex((t) => t > 0.72 * tEnd), yM = Y(T.acc[i9] + T.mrg[i9] / 2), inside = T.mrg[i9] * b.h / 1.12 > fs * 1.4;
+			if (inside) rich(g, `${pc}% by mergers`, X(tEnd) - 12, yM, { size: fs, weight: 700, align: "right", color: "#fff", alpha: aE });
+			else rich(g, `${pc < 1 ? "less than 1" : pc}% by mergers`, X(0.35), Y(0.76), { size: fs, weight: 700, color: C.gold, alpha: aE });
 		}
-		const rx = b.x + (small ? 10 : 18), ry = b.y + (small ? 18 : 26), big = bigOf(small);
-		rich(g, p >= 0.96 ? "today" : `z = ${fmtZ(zOfAge(tNow))}`, rx, ry, { size: big, weight: 700, color: C.ink });
-		rich(g, `${fmtAge(tNow)} after the Big Bang`, rx, ry + big * 0.95, { size: small ? 11 : 13, color: C.muted });
+		const rx = x + (small ? 10 : 16), ry = a.y + (small ? 16 : 22), big = bigOf(small);
+		rich(g, p >= 0.93 ? "today" : `z = ${fmtZ(zOfAge(tNow))}`, rx, ry, { size: big, weight: 700, color: C.ink, halo: true });
+		rich(g, `${fmtLog(logM(N[0], tNow))} M_{☉}`, x + w - (small ? 10 : 16), ry, { size: big, weight: 700, color: C.green, align: "right", halo: true });
 	});
+	const mark = stage.addChoices(trees.map((t) => `10${{ 8: "⁸", 9: "⁹", 10: "¹⁰" }[t.logm]} M☉`), (i) => { cur = i; stage.restart(); }, "Mass today");
+	mark(cur);
+	return stage;
 }
 
-// ------------------------------------------------------------------ 4. the Universe today
-function stageBhmf(fig, D) {
-	const B = D.bhmf, n = B.z.length, LM = B.logm;
-	// saved redshifts run from high to low, so time increases with the index
-	const lt = B.t.map(Math.log10);
-	const X0 = 6.6, X1 = 10.95, P0 = -7.8, P1 = -1.5;
-	const GHOST = [6, 4, 2];
-	const rowAt = (ltNow) => {
-		let i = 0;
-		while (i < n - 2 && lt[i + 1] <= ltNow) i++;
-		const f = clamp((ltNow - lt[i]) / (lt[i + 1] - lt[i]));
-		return LM.map((_, k) => {
-			const a = B.phi[i][k], c = B.phi[i + 1][k];
-			return a === null || c === null ? (f < 0.5 ? a : c) : lerp(a, c, f);
-		});
-	};
+// ------------------------------------------------------------------ 4. the light of the quasars and the mass it leaves
+function stageCensus(fig, D) {
+	const S = D.soltan, T1 = 13.8, L1 = 7.4, M1 = 9.2, nt = S.t.length, nm = S.tm.length;
 	return new Stage(fig, 9, (g, W, H, p, small) => {
-		const b = { x: small ? 50 : 70, y: small ? 22 : 26, w: 0, h: 0 };
-		b.w = W - b.x - (small ? 12 : 26); b.h = H - b.y - (small ? 44 : 52);
-		const X = (v) => b.x + ((v - X0) / (X1 - X0)) * b.w;
-		const Y = (v) => b.y + (1 - (v - P0) / (P1 - P0)) * b.h;
-		drawFrame(g, b, {
-			small,
-			xt: [7, 8, 9, 10].map((e) => ({ p: X(e), l: pow10(e) })),
-			xm: [6, 7, 8, 9, 10].flatMap((e) => [2, 3, 4, 5, 6, 7, 8, 9].map((k) => X(e + Math.log10(k)))),
-			yt: [-7, -5, -3].map((e) => ({ p: Y(e), l: pow10(e) })),
-			xLabel: "Black hole mass [M_{☉}]",
-			yLabel: small ? "Black holes per Mpc^{3}" : "Black holes per Mpc^{3} per dex",
+		const x = small ? 40 : 58, w = W - x - (small ? 14 : 22), top = small ? 40 : 50, gap = small ? 26 : 34;
+		const free = H - top - gap - (small ? 44 : 52);
+		const a = { x, w, y: top, h: free * 0.42 }, b = { x, w, y: top + free * 0.42 + gap, h: free * 0.58 };
+		const X = (t) => x + (t / T1) * w;
+		const YL = (v) => a.y + (1 - v / L1) * a.h, YM = (v) => b.y + (1 - v / M1) * b.h;
+		const fs = small ? 11.5 : 13.5, now = lerp(S.t[0], T1, span(p, 0, 0.82)), end = span(p, 0.82, 0.92);
+		const ages = [0, 2, 4, 6, 8, 10, 12];
+		drawFrame(g, a, {
+			small, xt: ages.map((t) => ({ p: X(t), l: "" })), yt: [0, 2, 4, 6].map((v) => ({ p: YL(v), l: String(v) })),
+			tt: (small ? [6, 3, 2, 1, 0.5, 0] : [6, 4, 3, 2, 1, 0.5, 0]).map((z) => ({ p: X(ageOfZ(z)), l: String(z) })), topLabel: "Redshift",
 		});
-		const ltNow = lerp(lt[0], lt[n - 1], Math.min(1, p / 0.9));
-		const tNow = Math.pow(10, ltNow);
-		g.save(); clipBox(g, b);
-		// the local census
-		const aL = 0.35 + 0.65 * span(p, 0.75, 0.9);
-		for (const o of B.local) {
-			const m = o.x.length;
-			if (o.band) {
-				g.beginPath();
-				for (let i = 0; i < m; i++) g.lineTo(X(o.x[i]), Y(o.hi[i]));
-				for (let i = m - 1; i >= 0; i--) g.lineTo(X(o.x[i]), Y(o.lo[i]));
-				g.closePath(); g.fillStyle = C.over(1); g.globalAlpha = 0.13 * aL; g.fill();
-			} else {
-				path(g, m, (i) => X(o.x[i]), (i) => Y(o.hi[i]));
-				g.strokeStyle = C.over(1); g.globalAlpha = 0.35 * aL; g.lineWidth = 1.3; g.stroke();
-			}
-		}
-		g.globalAlpha = 1;
-		const curve = (row) => path(g, LM.length, (k) => X(LM[k]), (k) => (row[k] === null ? null : Y(row[k])));
-		// traces left behind at round redshifts
-		for (const zg of GHOST) {
-			const tg = Math.log10(ageOfZ(zg));
-			if (tg > ltNow) continue;
-			const row = rowAt(tg);
-			curve(row); g.strokeStyle = C.blue; g.globalAlpha = 0.45; g.lineWidth = 1.4; g.stroke(); g.globalAlpha = 1;
-			const k = row.findIndex((v, kk) => v !== null && v < -5.6 && LM[kk] > 6.8);
-			if (k > 0) rich(g, `z = ${zg}`, X(LM[k]) - 8, Y(row[k]) + 4, { size: small ? 11 : 12.5, align: "right", color: C.blue, alpha: 0.8 });
-		}
-		const now = rowAt(ltNow);
-		curve(now); g.strokeStyle = C.blue; g.lineWidth = small ? 2.6 : 3.4; g.lineJoin = "round";
-		g.save(); glow(g, C.blue, 12); g.stroke(); g.restore();
-		g.restore();
+		drawFrame(g, b, {
+			small, xt: ages.map((t) => ({ p: X(t), l: String(t) })), yt: [0, 2, 4, 6, 8].map((v) => ({ p: YM(v), l: String(v) })),
+			xLabel: "Time after the Big Bang [Gyr]",
+		});
 
-		const rx = b.x + b.w - (small ? 10 : 18), ry = b.y + (small ? 18 : 26), big = bigOf(small);
-		rich(g, p >= 0.9 ? "today" : `z = ${fmtZ(zOfAge(tNow))}`, rx, ry, { size: big, weight: 700, color: C.ink, align: "right" });
-		rich(g, `${fmtAge(tNow)} after the Big Bang`, rx, ry + big * 0.95, { size: small ? 11 : 13, color: C.muted, align: "right" });
-		const fs = small ? 11.5 : 13.5;
-		rich(g, "BAQARO", X(8.55), Y(-2.15), { size: fs, weight: 700, color: C.blue });
-		rich(g, "local estimates", b.x + b.w - (small ? 8 : 12), Y(-3.55), { size: fs, color: C.over(0.7), alpha: aL, align: "right" });
+		const area = (n, xs, ys, Y, box, colour) => {              // what has been emitted, or assembled, so far
+			g.beginPath(); g.moveTo(X(xs[0]), Y(0));
+			for (let i = 0; i < n; i++) g.lineTo(X(xs[i]), Y(ys[i]));
+			g.lineTo(X(xs[n - 1]), Y(0)); g.closePath(); g.fillStyle = colour; g.fill();
+		};
+		g.save(); clipBox(g, a, X(now));
+		g.globalAlpha = 0.32; area(nt, S.t, S.light, YL, a, C.gold); g.globalAlpha = 1;
+		path(g, nt, (i) => X(S.t[i]), (i) => YL(S.light[i])); g.strokeStyle = C.gold; g.lineWidth = small ? 2.2 : 2.8; g.stroke();
+		g.restore();
+		g.save(); clipBox(g, b, X(now));
+		g.globalAlpha = 0.15; area(nm, S.tm, S.rho, YM, b, C.green); g.globalAlpha = 1;
+		path(g, nm, (i) => X(S.tm[i]), (i) => YM(S.rho[i])); g.strokeStyle = C.green; g.lineWidth = small ? 2.2 : 2.8; g.stroke();
+		path(g, nt, (i) => X(S.t[i]), (i) => YM(S.implied[i])); g.strokeStyle = C.gold; g.setLineDash([7, 5]); g.stroke(); g.setLineDash([]);
+		g.restore();
+		if (end < 1) {
+			g.strokeStyle = C.over(0.3 * (1 - end)); g.lineWidth = 1;
+			g.beginPath(); g.moveTo(X(now), a.y); g.lineTo(X(now), b.y + b.h); g.stroke();
+		}
+		dot(g, X(now), YL(interp(S.t, S.light, now)), small ? 3.6 : 4.6, C.gold, "#fff");
+		dot(g, X(now), YM(interp(S.t, S.implied, now)), small ? 3.6 : 4.6, C.gold, "#fff");
+		dot(g, X(now), YM(interp(S.tm, S.rho, now)), small ? 3.6 : 4.6, C.green, "#fff");
+
+		// each panel says what it shows, in its own empty corner
+		rich(g, small ? "Light emitted by quasars" : "Light emitted by all quasars", a.x + a.w - 10, a.y + (small ? 15 : 20), { size: fs + 1, weight: 700, align: "right", color: C.gold });
+		rich(g, "10^{41} erg s^{−1} Mpc^{−3}", a.x + a.w - 10, a.y + (small ? 31 : 39), { size: fs - 1, align: "right", color: C.muted });
+		rich(g, "Mass in black holes", b.x + 10, b.y + (small ? 15 : 20), { size: fs + 1, weight: 700, color: C.ink });
+		rich(g, "10^{5} M_{☉} Mpc^{−3}", b.x + 10, b.y + (small ? 31 : 39), { size: fs - 1, color: C.muted });
+		const kx = b.x + b.w - (small ? 148 : 206), ky = b.y + b.h - (small ? 34 : 44), dy = small ? 17 : 21;
+		g.lineWidth = small ? 2.2 : 2.8;
+		g.strokeStyle = C.green; g.beginPath(); g.moveTo(kx, ky); g.lineTo(kx + 24, ky); g.stroke();
+		rich(g, "in the model", kx + 32, ky, { size: fs, weight: 600, color: C.green });
+		g.strokeStyle = C.gold; g.setLineDash([7, 5]); g.beginPath(); g.moveTo(kx, ky + dy); g.lineTo(kx + 24, ky + dy); g.stroke(); g.setLineDash([]);
+		rich(g, small ? "from the light" : "expected from the light", kx + 32, ky + dy, { size: fs, weight: 600, color: C.gold });
+		// what is measured around us
+		if (end > 0) {
+			const bx = X(T1) - 5, y0 = YM(S.local[0]), y1 = YM(S.local[1]);
+			g.globalAlpha = end; g.strokeStyle = C.over(0.55); g.lineWidth = 2;
+			g.beginPath(); g.moveTo(bx - 5, y0); g.lineTo(bx + 5, y0); g.moveTo(bx, y0); g.lineTo(bx, y1); g.moveTo(bx - 5, y1); g.lineTo(bx + 5, y1); g.stroke();
+			g.globalAlpha = 1;
+			rich(g, "measured today", bx - 12, y1 + 2, { size: fs, weight: 600, align: "right", color: C.over(0.65), alpha: end });
+		}
 	});
 }
 
 // ------------------------------------------------------------------ 5. black holes and their hosts
 function stageHosts(fig, D) {
-	const R = D.hosts, n = R.z.length, MH = R.mh, MS = R.mstar, nb = MH.length;
-	const lt = R.t.map(Math.log10);
-	const H0 = 11.5, H1 = 15.3, S0 = 9.5, S1 = 12.45, Y0 = 5.4, Y1 = 10.7;
-	const rowAt = (key, ltNow) => {
-		let i = 0;
-		while (i < n - 2 && lt[i + 1] <= ltNow) i++;
-		const f = clamp((ltNow - lt[i]) / (lt[i + 1] - lt[i]));
-		return MH.map((_, k) => {
-			const a = R[key][i][k], c = R[key][i + 1][k];
-			return a === null || c === null ? (f < 0.5 ? a : c) : lerp(a, c, f);
-		});
-	};
-	const ltGhost = Math.log10(ageOfZ(6));
-	const ghost = rowAt("p50", ltGhost);
-	// two acts: the relation with halo mass from z = 7 to today, then the halo mass read as a stellar mass
-	return new Stage(fig, 12, (g, W, H, p, small) => {
-		const b = { x: small ? 50 : 70, y: small ? 22 : 26, w: 0, h: 0 };
-		b.w = W - b.x - (small ? 12 : 26); b.h = H - b.y - (small ? 44 : 52);
-		const zoom = ease(span(p, 0.62, 0.78)), aObs = span(p, 0.78, 0.9);
-		const XH = (v) => b.x + ((v - H0) / (H1 - H0)) * b.w;
-		const XS = (v) => b.x + ((v - S0) / (S1 - S0)) * b.w;
-		const X = (k) => lerp(XH(MH[k]), XS(MS[k]), zoom);
-		const Y = (v) => b.y + (1 - (v - Y0) / (Y1 - Y0)) * b.h;
-		const xt = [];
-		for (const e of [12, 13, 14, 15]) xt.push({ p: XH(e), l: pow10(e), a: 1 - span(zoom, 0, 0.5) });
-		for (const e of [10, 11, 12]) xt.push({ p: XS(e), l: pow10(e), a: span(zoom, 0.5, 1) });
+	const R = D.hosts, lt = R.t.map(Math.log10), nT = R.t.length, cols = R.t.map((t) => zColour(zOfAge(t)));
+	const LT0 = Math.log10(ageOfZ(9)), LT1 = lt[nT - 1];
+	const VIEW = [{ x0: 10.7, x1: 15.25, ticks: [11, 12, 13, 14, 15], secs: 13 }, { x0: 9.5, x1: 12.35, ticks: [10, 11, 12], secs: 4 }];
+	const Y0 = 5, Y1 = 10.6;
+	let view = 0;
+	const stage = new Stage(fig, VIEW[0].secs, (g, W, H, p, small) => {
+		const v = VIEW[view], halo = view === 0;
+		const b = { x: small ? 50 : 70, y: small ? 12 : 14, w: 0, h: 0 };
+		b.w = W - b.x - (small ? 12 : 22); b.h = H - b.y - (small ? 44 : 52);
+		const X = (m) => b.x + ((m - v.x0) / (v.x1 - v.x0)) * b.w, Y = (m) => b.y + (1 - (m - Y0) / (Y1 - Y0)) * b.h;
 		drawFrame(g, b, {
-			small, xt: xt.filter((t) => t.a > 0.01),
-			yt: [6, 7, 8, 9, 10].map((e) => ({ p: Y(e), l: small && e % 2 ? "" : pow10(e) })),
-			yLabel: small ? "Mass [M_{☉}]" : "Black hole mass [M_{☉}]",
+			small, xt: v.ticks.map((e) => ({ p: X(e), l: pow10(e) })),
+			yt: [5, 6, 7, 8, 9, 10].map((e) => ({ p: Y(e), l: pow10(e) })),
+			xLabel: halo ? "Halo mass [M_{☉}]" : small ? "Stellar mass today [M_{☉}]" : "Stellar mass of the galaxy today [M_{☉}]",
+			yLabel: "Black hole mass [M_{☉}]",
 		});
-		const ls = small ? 11.5 : 13, yl = b.y + b.h + (small ? 33 : 37);
-		rich(g, "Host halo mass [M_{☉}]", b.x + b.w / 2, yl, { size: ls, align: "center", color: C.muted, alpha: 1 - span(zoom, 0, 0.5) });
-		rich(g, small ? "Host stellar mass [M_{☉}]" : "Stellar mass of the host galaxy [M_{☉}]", b.x + b.w / 2, yl, { size: ls, align: "center", color: C.muted, alpha: span(zoom, 0.5, 1) });
-
-		const ltNow = lerp(lt[0], lt[n - 1], Math.min(1, p / 0.55));
-		const tNow = Math.pow(10, ltNow);
-		const lo = rowAt("p16", ltNow), md = rowAt("p50", ltNow), hi = rowAt("p84", ltNow);
-		g.save(); clipBox(g, b);
-		// galaxies with a measured black hole mass
-		if (aObs > 0) {
-			g.globalAlpha = 0.6 * aObs;
-			for (let i = 0; i < R.obs.x.length; i++) dot(g, XS(R.obs.x[i]), Y(R.obs.y[i]), small ? 2.6 : 3.2, C.agn);
+		const fs = small ? 11.5 : 13.5, big = bigOf(small), rx = b.x + (small ? 10 : 16), ry = b.y + (small ? 18 : 24);
+		const today = (xs, al) => {
+			g.globalAlpha = al; g.fillStyle = halo ? C.agn : C.green;
+			for (let i = 0; i < xs.length; i++) { g.beginPath(); g.arc(X(xs[i]), Y(R.dots.m[i]), small ? 1.4 : 1.9, 0, 2 * Math.PI); g.fill(); }
 			g.globalAlpha = 1;
+		};
+		g.save(); clipBox(g, b);
+		if (!halo) {
+			const aM = span(p, 0, 0.25), aO = span(p, 0.4, 0.75), n = R.mstar.length;
+			g.beginPath();
+			for (let k = 0; k < n; k++) g.lineTo(X(R.mstar[k]), Y(R.p84[k]));
+			for (let k = n - 1; k >= 0; k--) g.lineTo(X(R.mstar[k]), Y(R.p16[k]));
+			g.closePath(); g.fillStyle = C.green; g.globalAlpha = 0.2 * aM; g.fill();
+			path(g, n, (k) => X(R.mstar[k]), (k) => Y(R.p50[k])); g.strokeStyle = C.green; g.lineWidth = small ? 2.2 : 2.8; g.globalAlpha = aM; g.stroke();
+			for (let i = 0; i < R.obs.x.length; i++) { g.globalAlpha = 0.75 * aO; dot(g, X(R.obs.x[i]), Y(R.obs.y[i]), small ? 2.6 : 3.4, C.gold, "#fff"); }
+			g.restore(); g.globalAlpha = 1;
+			const dy = small ? 17 : 21;
+			g.globalAlpha = aM; g.strokeStyle = C.green; g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx + 22, ry); g.stroke(); g.globalAlpha = 1;
+			rich(g, "the model", rx + 31, ry, { size: fs, weight: 600, color: C.green, alpha: aM });
+			g.globalAlpha = aO; dot(g, rx + 11, ry + dy, small ? 3 : 3.8, C.gold, "#fff"); g.globalAlpha = 1;
+			rich(g, "observed galaxies", rx + 31, ry + dy, { size: fs, weight: 600, color: C.gold, alpha: aO });
+			return;
 		}
-		// the relation at z = 6, left behind
-		if (ltNow > ltGhost && zoom < 1) {
-			path(g, nb, X, (k) => (ghost[k] === null ? null : Y(ghost[k])));
-			g.strokeStyle = C.blue; g.globalAlpha = 0.5 * (1 - zoom); g.lineWidth = 1.4; g.stroke(); g.globalAlpha = 1;
-			let kl = -1;
-			for (let k = 0; k < nb; k++) if (ghost[k] !== null) kl = k;
-			if (kl > 0) rich(g, "z = 6", X(kl) + 4, Y(ghost[kl]) + 13, { size: small ? 11 : 12.5, color: C.blue, alpha: 0.85 * (1 - zoom) });
+		const ltNow = lerp(LT0, LT1, span(p, 0, 0.88)), tNow = Math.pow(10, ltNow), aT = span(p, 0.9, 1);
+		if (aT > 0) today(R.dots.h, 0.5 * aT);
+		// the whole path of every black hole, in the colour of its redshift
+		g.lineCap = "round"; g.lineWidth = small ? 1.8 : 2.4;
+		const heads = [];
+		for (const q of R.tracks) {
+			const n = q.m.length;
+			if (lt[q.i0] > ltNow) continue;
+			let hx = X(q.h[0]), hy = Y(q.m[0]);
+			for (let i = 0; i < n - 1 && lt[q.i0 + i] < ltNow; i++) {
+				const f = clamp((ltNow - lt[q.i0 + i]) / (lt[q.i0 + i + 1] - lt[q.i0 + i]));
+				const nx = X(lerp(q.h[i], q.h[i + 1], f)), ny = Y(lerp(q.m[i], q.m[i + 1], f));
+				g.strokeStyle = cols[q.i0 + i + 1];
+				g.beginPath(); g.moveTo(hx, hy); g.lineTo(nx, ny); g.stroke();
+				hx = nx; hy = ny;
+			}
+			heads.push([hx, hy]);
 		}
-		// 16 to 84 per cent of the black holes, and the median
-		g.beginPath();
-		for (let k = 0; k < nb; k++) if (hi[k] !== null && lo[k] !== null) g.lineTo(X(k), Y(hi[k]));
-		for (let k = nb - 1; k >= 0; k--) if (hi[k] !== null && lo[k] !== null) g.lineTo(X(k), Y(lo[k]));
-		g.closePath(); g.fillStyle = C.blue; g.globalAlpha = 0.22; g.fill(); g.globalAlpha = 1;
-		path(g, nb, X, (k) => (md[k] === null ? null : Y(md[k])));
-		g.strokeStyle = C.blue; g.lineWidth = small ? 2.6 : 3.4; g.lineJoin = "round";
-		g.save(); glow(g, C.blue, 12); g.stroke(); g.restore();
+		for (const [hx, hy] of heads) dot(g, hx, hy, small ? 3.6 : 4.8, zColour(zOfAge(tNow)), C.ink);
 		g.restore();
-
-		const rx = b.x + (small ? 10 : 18), ry = b.y + (small ? 18 : 26), big = bigOf(small);
-		rich(g, p >= 0.55 ? "today" : `z = ${fmtZ(zOfAge(tNow))}`, rx, ry, { size: big, weight: 700, color: C.ink });
+		rich(g, p >= 0.88 ? "today" : `z = ${fmtZ(zOfAge(tNow))}`, rx, ry, { size: big, weight: 700, color: C.ink });
 		rich(g, `${fmtAge(tNow)} after the Big Bang`, rx, ry + big * 0.95, { size: small ? 11 : 13, color: C.muted });
-		// key, in the empty corner
-		const fs = small ? 11.5 : 13, kx = b.x + b.w - (small ? 150 : 178), ky = b.y + b.h - (small ? 38 : 44);
-		g.fillStyle = C.blue; g.globalAlpha = 0.22; g.fillRect(kx, ky - 6, 22, 12); g.globalAlpha = 1;
-		g.strokeStyle = C.blue; g.lineWidth = 2.6; g.beginPath(); g.moveTo(kx, ky); g.lineTo(kx + 22, ky); g.stroke();
-		rich(g, "BAQARO", kx + 30, ky, { size: fs, weight: 700, color: C.blue });
-		if (aObs > 0) {
-			g.globalAlpha = 0.6 * aObs; dot(g, kx + 11, ky + (small ? 17 : 20), 3.2, C.agn); g.globalAlpha = 1;
-			rich(g, "observed galaxies", kx + 30, ky + (small ? 17 : 20), { size: fs, color: C.over(0.7), alpha: aObs });
+		// key: the redshift colours
+		const kw = small ? 120 : 180, kx = b.x + b.w - kw - (small ? 14 : 22), ky = b.y + b.h - (small ? 32 : 40), kh = small ? 8 : 10;
+		for (let i = 0; i < kw; i++) { g.fillStyle = zColour((7 * i) / (kw - 1)); g.fillRect(kx + i, ky, 1.5, kh); }
+		rich(g, "Redshift", kx + kw / 2, ky - (small ? 10 : 12), { size: fs, align: "center", color: C.muted });
+		for (const z of [0, 2, 4, 6]) rich(g, String(z), kx + (z / 7) * kw, ky + kh + (small ? 9 : 11), { size: fs - 1, align: "center", color: C.muted });
+		if (aT > 0) {
+			g.globalAlpha = 0.6 * aT; dot(g, kx - (small ? 9 : 0) + 5, ky - (small ? 30 : 36), small ? 2 : 2.6, C.agn); g.globalAlpha = 1;
+			rich(g, small ? "others today" : "other black holes today", kx - (small ? 9 : 0) + 15, ky - (small ? 30 : 36), { size: fs - (small ? 1 : 0.5), color: C.muted, alpha: aT });
 		}
 	});
+	stage.addChoices(["Halo mass", "Stellar mass"], (i) => { view = i; stage.duration = VIEW[i].secs; stage.restart(); }, "Against");
+	return stage;
 }
 
 // ------------------------------------------------------------------ start
-const BUILDERS = { life: stageLife, analogs: stageAnalogs, density: stageDensity, tree: stageTree, bhmf: stageBhmf, hosts: stageHosts };
+const BUILDERS = { life: stageLife, analogs: stageAnalogs, density: stageDensity, assembly: stageAssembly, census: stageCensus, hosts: stageHosts };
 
 export async function initStory() {
 	const figs = [...document.querySelectorAll("figure.stage[data-story]")];
