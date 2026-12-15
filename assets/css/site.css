@@ -998,7 +998,7 @@ header.stage-header {
 .result-text p:last-child { margin-bottom: 0; }
 .result .stage-screen { aspect-ratio: 4 / 3; }
 .result .stage[data-story=density] .stage-screen { aspect-ratio: 1 / 1.1; }                /* a map above a plot */
-.result .stage[data-story=census] .stage-screen { aspect-ratio: 1 / 1; }                   /* two panels */
+.result .stage[data-story=census] .stage-screen { aspect-ratio: 1 / 0.86; }                   /* two panels */
 .result .stage { padding: 0.5rem 0.5rem 0.8rem; }
 
 /* What comes next: one column per follow-up study. */
@@ -1034,7 +1034,7 @@ dialog.lightbox p {
 @media (max-width: 640px) {
   .stage-screen, .stage-header .stage-screen { aspect-ratio: 4 / 3.5; }
   .result .stage[data-story=density] .stage-screen { aspect-ratio: 4 / 4.9; }
-  .result .stage[data-story=census] .stage-screen { aspect-ratio: 4 / 4.4; }
+  .result .stage[data-story=census] .stage-screen { aspect-ratio: 4 / 4; }
   .result .stage { padding: 0.4rem 0.4rem 0.7rem; }
 }
 @media (prefers-reduced-motion: reduce) {

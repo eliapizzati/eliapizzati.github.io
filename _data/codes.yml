@@ -1,15 +1,14 @@
-# Public repositories of github.com/eliapizzati, for codes.html. TO ADD ONE: a new entry here, nothing else.
+# Public research codes of github.com/eliapizzati, for codes.html (the user wants only these). TO ADD ONE: a new entry here, nothing else.
 # Fields: repo (name on GitHub), name, desc (HTML allowed), language, license (optional),
-# page, paper, paper2, data (optional links). Single-quote every value. Keep it flat: tools/preview.py reads no nested lists.
+# page, data (optional links; the user wants no links to papers here). Single-quote every value. Keep it flat: tools/preview.py reads no nested lists.
 
 research:
   - repo: 'baqaro'
     name: 'BAQARO'
-    desc: 'Semi-empirical model for the growth of supermassive black holes and the quasars they power, on the merger trees of the FLAMINGO-10k simulation. It includes the model, the emulators, the fit to the observations and the scripts of the paper figures.'
+    desc: 'Semi-empirical model for the growth of supermassive black holes and the quasars they power, on the merger trees of the FLAMINGO-10k simulation. It includes the model, the emulators and the fit to the observations.'
     language: 'Python'
     license: 'MIT'
     page: 'baqaro.html'
-    paper: 'https://arxiv.org/abs/2609.12061'
     data: 'https://doi.org/10.5281/zenodo.25164939'
   - repo: 'clustering_emulator'
     name: 'clustering_emulator'
@@ -19,31 +18,8 @@ research:
     name: 'outflows_cii_halos'
     desc: 'Model of galactic outflows that predicts the extended [CII] emission around early galaxies, with the code used to fit it to ALMA data.'
     language: 'Python'
-    paper: 'https://doi.org/10.1093/mnras/staa1163'
-    paper2: 'https://doi.org/10.1093/mnras/stac3816'
   - repo: 'qhtools'
     name: 'qhtools'
     desc: 'Small collection of routines that I use in several projects, for correlation functions and plots.'
     language: 'Python'
     license: 'MIT'
-
-teaching:
-  - repo: 'quasar-lifetime-animations'
-    name: 'quasar-lifetime-animations'
-    desc: 'Animations for talks on how clustering and proximity zones constrain the lifetime of quasars. The videos are ready to use, in a dark and a white version.'
-    language: 'Python'
-    license: 'MIT'
-  - repo: 'dual-agn-ifu'
-    name: 'dual-agn-ifu'
-    desc: 'Interactive viewer of two active black holes that overlap in a simulated JWST observation. Click on a pixel to see its spectrum. It runs in the browser, with nothing to install.'
-    language: 'JavaScript'
-
-other:
-  - repo: 'master_thesis'
-    name: 'master_thesis'
-    desc: 'My Master&rsquo;s thesis (2021), <i>Galactic outflows and their role in high-z extended halos formation</i>, as a PDF and in LaTeX.'
-    language: 'TeX'
-  - repo: 'eliapizzati.github.io'
-    name: 'eliapizzati.github.io'
-    desc: 'The source of this website.'
-    language: 'HTML, JavaScript'

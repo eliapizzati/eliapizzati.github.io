@@ -248,7 +248,7 @@ class Stage {
 		});
 		let drag = null;
 		this.canvas.addEventListener("pointerdown", (e) => {
-			if (e.button !== 0) return;
+			if (e.button !== 0 || this.fixed) return;
 			drag = { x: e.clientX, p: this.p, moved: false };
 			try { this.canvas.setPointerCapture(e.pointerId); } catch (err) { /* not an active pointer */ }
 		});
@@ -318,6 +318,14 @@ class Stage {
 		b.addEventListener("click", onClick);
 		this.extra.append(b);
 		return b;
+	}
+
+	/** A view that is a picture and not an animation: drawn complete, with no play button or slider. */
+	setFixed(on) {
+		this.fixed = on;
+		this.btn.style.visibility = this.seekEl.style.visibility = on ? "hidden" : "";
+		this.canvas.style.cursor = on ? "default" : "";
+		if (on) { this.pause(); this.p = 1; this.render(); } else this.restart();
 	}
 
 	restart() { this.p = this.still ? 1 : 0; this.userPaused = false; this.render(); if (!this.still) this.play(); }
@@ -785,17 +793,17 @@ function stageAssembly(fig, D) {
 
 // ------------------------------------------------------------------ 4. the light of the quasars and the mass it leaves
 function stageCensus(fig, D) {
-	const S = D.soltan, T1 = 13.8, L1 = 7.4, M1 = 9.2, nt = S.t.length, nm = S.tm.length;
-	return new Stage(fig, 9, (g, W, H, p, small) => {
+	const S = D.soltan, T1 = 13.8, L1 = 9.2, M1 = 9.2, n = S.t.length;
+	return new Stage(fig, 5, (g, W, H, p, small) => {
 		const x = small ? 40 : 58, w = W - x - (small ? 14 : 22), top = small ? 40 : 50, gap = small ? 26 : 34;
 		const free = H - top - gap - (small ? 44 : 52);
 		const a = { x, w, y: top, h: free * 0.42 }, b = { x, w, y: top + free * 0.42 + gap, h: free * 0.58 };
 		const X = (t) => x + (t / T1) * w;
 		const YL = (v) => a.y + (1 - v / L1) * a.h, YM = (v) => b.y + (1 - v / M1) * b.h;
-		const fs = small ? 11.5 : 13.5, now = lerp(S.t[0], T1, span(p, 0, 0.82)), end = span(p, 0.82, 0.92);
+		const fs = small ? 11.5 : 13.5, now = lerp(S.t[0], T1, span(p, 0, 0.96)), end = span(p, 0.94, 1);
 		const ages = [0, 2, 4, 6, 8, 10, 12];
 		drawFrame(g, a, {
-			small, xt: ages.map((t) => ({ p: X(t), l: "" })), yt: [0, 2, 4, 6].map((v) => ({ p: YL(v), l: String(v) })),
+			small, xt: ages.map((t) => ({ p: X(t), l: "" })), yt: [0, 2, 4, 6, 8].map((v) => ({ p: YL(v), l: String(v) })),
 			tt: (small ? [6, 3, 2, 1, 0.5, 0] : [6, 4, 3, 2, 1, 0.5, 0]).map((z) => ({ p: X(ageOfZ(z)), l: String(z) })), topLabel: "Redshift",
 		});
 		drawFrame(g, b, {
@@ -803,47 +811,44 @@ function stageCensus(fig, D) {
 			xLabel: "Time after the Big Bang [Gyr]",
 		});
 
-		const area = (n, xs, ys, Y, box, colour) => {              // what has been emitted, or assembled, so far
-			g.beginPath(); g.moveTo(X(xs[0]), Y(0));
-			for (let i = 0; i < n; i++) g.lineTo(X(xs[i]), Y(ys[i]));
-			g.lineTo(X(xs[n - 1]), Y(0)); g.closePath(); g.fillStyle = colour; g.fill();
+		const area = (ys, Y, colour) => {              // what has been emitted, or assembled, so far
+			g.beginPath(); g.moveTo(X(S.t[0]), Y(0));
+			for (let i = 0; i < n; i++) g.lineTo(X(S.t[i]), Y(ys[i]));
+			g.lineTo(X(S.t[n - 1]), Y(0)); g.closePath(); g.fillStyle = colour; g.fill();
 		};
-		g.save(); clipBox(g, a, X(now));
-		g.globalAlpha = 0.32; area(nt, S.t, S.light, YL, a, C.gold); g.globalAlpha = 1;
-		path(g, nt, (i) => X(S.t[i]), (i) => YL(S.light[i])); g.strokeStyle = C.gold; g.lineWidth = small ? 2.2 : 2.8; g.stroke();
-		g.restore();
-		g.save(); clipBox(g, b, X(now));
-		g.globalAlpha = 0.15; area(nm, S.tm, S.rho, YM, b, C.green); g.globalAlpha = 1;
-		path(g, nm, (i) => X(S.tm[i]), (i) => YM(S.rho[i])); g.strokeStyle = C.green; g.lineWidth = small ? 2.2 : 2.8; g.stroke();
-		path(g, nt, (i) => X(S.t[i]), (i) => YM(S.implied[i])); g.strokeStyle = C.gold; g.setLineDash([7, 5]); g.stroke(); g.setLineDash([]);
-		g.restore();
+		// the observations, in grey in both panels
+		const grey = C.over(0.5), lw = small ? 1.3 : 1.6, cap = small ? 2.5 : 3.5, B = S.band, O = S.obs;
+		const bar = (px, y0, y1) => {
+			g.beginPath(); g.moveTo(px - cap, y0); g.lineTo(px + cap, y0); g.moveTo(px, y0); g.lineTo(px, y1); g.moveTo(px - cap, y1); g.lineTo(px + cap, y1); g.stroke();
+		};
+		g.beginPath();
+		for (let i = 0; i < B.t.length; i++) g.lineTo(X(B.t[i]), YL(B.hi[i]));
+		for (let i = B.t.length - 1; i >= 0; i--) g.lineTo(X(B.t[i]), YL(B.lo[i]));
+		g.closePath(); g.fillStyle = C.over(0.16); g.fill();
+		for (const [box, ys, Y, colour, al] of [[a, S.light, YL, C.gold, 0.2], [b, S.rho, YM, C.green, 0.18]]) {
+			g.save(); clipBox(g, box, X(now));
+			g.globalAlpha = al; area(ys, Y, colour); g.globalAlpha = 1;
+			path(g, n, (i) => X(S.t[i]), (i) => Y(ys[i])); g.strokeStyle = colour; g.lineWidth = small ? 2.2 : 2.8; g.stroke();
+			g.restore();
+		}
 		if (end < 1) {
 			g.strokeStyle = C.over(0.3 * (1 - end)); g.lineWidth = 1;
 			g.beginPath(); g.moveTo(X(now), a.y); g.lineTo(X(now), b.y + b.h); g.stroke();
 		}
+		g.strokeStyle = grey; g.lineWidth = lw;
+		for (let i = 0; i < O.t.length; i++) { bar(X(O.t[i]), YL(O.lo[i]), YL(O.hi[i])); dot(g, X(O.t[i]), YL(O.y[i]), small ? 2.4 : 3.2, grey); }
+		g.strokeStyle = grey; g.lineWidth = lw + 0.6; bar(X(T1) - (small ? 6 : 8), YM(S.local[0]), YM(S.local[1]));
 		dot(g, X(now), YL(interp(S.t, S.light, now)), small ? 3.6 : 4.6, C.gold, "#fff");
-		dot(g, X(now), YM(interp(S.t, S.implied, now)), small ? 3.6 : 4.6, C.gold, "#fff");
-		dot(g, X(now), YM(interp(S.tm, S.rho, now)), small ? 3.6 : 4.6, C.green, "#fff");
+		dot(g, X(now), YM(interp(S.t, S.rho, now)), small ? 3.6 : 4.6, C.green, "#fff");
 
 		// each panel says what it shows, in its own empty corner
-		rich(g, small ? "Light emitted by quasars" : "Light emitted by all quasars", a.x + a.w - 10, a.y + (small ? 15 : 20), { size: fs + 1, weight: 700, align: "right", color: C.gold });
+		rich(g, "Light emitted by quasars", a.x + a.w - 10, a.y + (small ? 15 : 20), { size: fs + 1, weight: 700, align: "right", color: C.gold });
 		rich(g, "10^{41} erg s^{−1} Mpc^{−3}", a.x + a.w - 10, a.y + (small ? 31 : 39), { size: fs - 1, align: "right", color: C.muted });
-		rich(g, "Mass in black holes", b.x + 10, b.y + (small ? 15 : 20), { size: fs + 1, weight: 700, color: C.ink });
+		rich(g, "Mass in black holes", b.x + 10, b.y + (small ? 15 : 20), { size: fs + 1, weight: 700, color: C.green });
 		rich(g, "10^{5} M_{☉} Mpc^{−3}", b.x + 10, b.y + (small ? 31 : 39), { size: fs - 1, color: C.muted });
-		const kx = b.x + b.w - (small ? 148 : 206), ky = b.y + b.h - (small ? 34 : 44), dy = small ? 17 : 21;
-		g.lineWidth = small ? 2.2 : 2.8;
-		g.strokeStyle = C.green; g.beginPath(); g.moveTo(kx, ky); g.lineTo(kx + 24, ky); g.stroke();
-		rich(g, "in the model", kx + 32, ky, { size: fs, weight: 600, color: C.green });
-		g.strokeStyle = C.gold; g.setLineDash([7, 5]); g.beginPath(); g.moveTo(kx, ky + dy); g.lineTo(kx + 24, ky + dy); g.stroke(); g.setLineDash([]);
-		rich(g, small ? "from the light" : "expected from the light", kx + 32, ky + dy, { size: fs, weight: 600, color: C.gold });
-		// what is measured around us
-		if (end > 0) {
-			const bx = X(T1) - 5, y0 = YM(S.local[0]), y1 = YM(S.local[1]);
-			g.globalAlpha = end; g.strokeStyle = C.over(0.55); g.lineWidth = 2;
-			g.beginPath(); g.moveTo(bx - 5, y0); g.lineTo(bx + 5, y0); g.moveTo(bx, y0); g.lineTo(bx, y1); g.moveTo(bx - 5, y1); g.lineTo(bx + 5, y1); g.stroke();
-			g.globalAlpha = 1;
-			rich(g, "measured today", bx - 12, y1 + 2, { size: fs, weight: 600, align: "right", color: C.over(0.65), alpha: end });
-		}
+		rich(g, "observed", a.x + a.w - 10, a.y + (small ? 49 : 61), { size: fs, weight: 600, align: "right", color: C.over(0.6) });
+		g.fillStyle = C.over(0.16); g.fillRect(a.x + a.w - (small ? 88 : 102), a.y + (small ? 43 : 55), small ? 18 : 22, small ? 11 : 12);
+		rich(g, "observed today", X(T1) - (small ? 14 : 18), YM(S.local[1]) + 2, { size: fs, weight: 600, align: "right", color: C.over(0.6) });
 	});
 }
 
@@ -851,10 +856,10 @@ function stageCensus(fig, D) {
 function stageHosts(fig, D) {
 	const R = D.hosts, lt = R.t.map(Math.log10), nT = R.t.length, cols = R.t.map((t) => zColour(zOfAge(t)));
 	const LT0 = Math.log10(ageOfZ(9)), LT1 = lt[nT - 1];
-	const VIEW = [{ x0: 10.7, x1: 15.25, ticks: [11, 12, 13, 14, 15], secs: 13 }, { x0: 9.5, x1: 12.35, ticks: [10, 11, 12], secs: 4 }];
+	const VIEW = [{ x0: 10.7, x1: 15.25, ticks: [11, 12, 13, 14, 15] }, { x0: 9.5, x1: 12.35, ticks: [10, 11, 12] }];
 	const Y0 = 5, Y1 = 10.6;
 	let view = 0;
-	const stage = new Stage(fig, VIEW[0].secs, (g, W, H, p, small) => {
+	const stage = new Stage(fig, 13, (g, W, H, p, small) => {
 		const v = VIEW[view], halo = view === 0;
 		const b = { x: small ? 50 : 70, y: small ? 12 : 14, w: 0, h: 0 };
 		b.w = W - b.x - (small ? 12 : 22); b.h = H - b.y - (small ? 44 : 52);
@@ -873,19 +878,19 @@ function stageHosts(fig, D) {
 		};
 		g.save(); clipBox(g, b);
 		if (!halo) {
-			const aM = span(p, 0, 0.25), aO = span(p, 0.4, 0.75), n = R.mstar.length;
+			const n = R.mstar.length;
 			g.beginPath();
 			for (let k = 0; k < n; k++) g.lineTo(X(R.mstar[k]), Y(R.p84[k]));
 			for (let k = n - 1; k >= 0; k--) g.lineTo(X(R.mstar[k]), Y(R.p16[k]));
-			g.closePath(); g.fillStyle = C.green; g.globalAlpha = 0.2 * aM; g.fill();
-			path(g, n, (k) => X(R.mstar[k]), (k) => Y(R.p50[k])); g.strokeStyle = C.green; g.lineWidth = small ? 2.2 : 2.8; g.globalAlpha = aM; g.stroke();
-			for (let i = 0; i < R.obs.x.length; i++) { g.globalAlpha = 0.75 * aO; dot(g, X(R.obs.x[i]), Y(R.obs.y[i]), small ? 2.6 : 3.4, C.gold, "#fff"); }
+			g.closePath(); g.fillStyle = C.green; g.globalAlpha = 0.2; g.fill();
+			path(g, n, (k) => X(R.mstar[k]), (k) => Y(R.p50[k])); g.strokeStyle = C.green; g.lineWidth = small ? 2.2 : 2.8; g.globalAlpha = 1; g.stroke();
+			for (let i = 0; i < R.obs.x.length; i++) { g.globalAlpha = 0.75; dot(g, X(R.obs.x[i]), Y(R.obs.y[i]), small ? 2.6 : 3.4, C.gold, "#fff"); }
 			g.restore(); g.globalAlpha = 1;
 			const dy = small ? 17 : 21;
-			g.globalAlpha = aM; g.strokeStyle = C.green; g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx + 22, ry); g.stroke(); g.globalAlpha = 1;
-			rich(g, "the model", rx + 31, ry, { size: fs, weight: 600, color: C.green, alpha: aM });
-			g.globalAlpha = aO; dot(g, rx + 11, ry + dy, small ? 3 : 3.8, C.gold, "#fff"); g.globalAlpha = 1;
-			rich(g, "observed galaxies", rx + 31, ry + dy, { size: fs, weight: 600, color: C.gold, alpha: aO });
+			g.strokeStyle = C.green; g.lineWidth = small ? 2.2 : 2.8; g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx + 22, ry); g.stroke();
+			rich(g, "the model", rx + 31, ry, { size: fs, weight: 600, color: C.green });
+			dot(g, rx + 11, ry + dy, small ? 3 : 3.8, C.gold, "#fff");
+			rich(g, "observed galaxies", rx + 31, ry + dy, { size: fs, weight: 600, color: C.gold });
 			return;
 		}
 		const ltNow = lerp(LT0, LT1, span(p, 0, 0.88)), tNow = Math.pow(10, ltNow), aT = span(p, 0.9, 1);
@@ -920,7 +925,7 @@ function stageHosts(fig, D) {
 			rich(g, small ? "others today" : "other black holes today", kx - (small ? 9 : 0) + 15, ky - (small ? 30 : 36), { size: fs - (small ? 1 : 0.5), color: C.muted, alpha: aT });
 		}
 	});
-	stage.addChoices(["Halo mass", "Stellar mass"], (i) => { view = i; stage.duration = VIEW[i].secs; stage.restart(); }, "Against");
+	stage.addChoices(["Halo mass", "Stellar mass"], (i) => { view = i; stage.setFixed(i === 1); }, "Against");
 	return stage;
 }
 

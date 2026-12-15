@@ -45,7 +45,7 @@ Working notes for Claude Code on this repo. Personal academic website for
   disliked the blank space of a text column beside it). Simulation snapshot (`images/home_snapshot.webp`),
   merger trees (inline SVG, coloured by CSS variables so they follow dark mode), life of one black hole
   (`images/home_lightcurve.svg`, and `home_lightcurve_small.svg` below 640 px, where the parts are
-  stacked). The arrows are one SVG over the row; the first starts at a massive halo, whose place in the
+  stacked). The one arrow (no second one between trees and lightcurve: the user did not want two shapes) is an SVG over the row; it starts at a massive halo, whose place in the
   picture is fixed by `snapshot()` in `tools/make_home_slide.py`, which makes the pictures. The curve is
   in `tools/home_lightcurve.json` (one black hole of the published model, the one of the slide and of
   `assets/story/story.json` `life.objects[0]`).
@@ -102,8 +102,9 @@ Working notes for Claude Code on this repo. Personal academic website for
 - SEO: canonical link, per-page titles, the Google verification tag, `jekyll-sitemap` in `_config.yml`,
   `robots.txt`, and `_includes/person_jsonld.html` (schema.org `WebSite` + `ProfilePage` + `Person`, on the
   home and About pages): update job title, employer and awards there when they change.
-- **Codes page** (`codes.html`, in the Resources menu): every PUBLIC repository of the user's GitHub, from
-  `_data/codes.yml`. When a repository becomes public, add it there; never list a private one.
+- **Codes page** (`codes.html`, in the Resources menu): the PUBLIC research codes of the user's GitHub, from
+  `_data/codes.yml` (talks, teaching, thesis and website repositories were removed at the user's request).
+  When a research code becomes public, add it there; never list a private one.
 - `thesis_webpage/` is a separate self-contained page (same design language); site.css mirrors it.
 - `documents/CV_Elia_Pizzati_website.pdf` — linked CV. `images/` — figures + photos (~3.5 MB
   after cleanup/compression).
@@ -236,15 +237,19 @@ can't run full Jekyll; GitHub Pages Ruby 3.x builds fine) and by checking the li
     in three luminosity bins of the whole box on the Shen+20 bands.
   - `census` (`#r-local`): the Soltan argument (third version; the counting of black holes by mass was
     "just confusing"). Two panels with the same LINEAR time axis and linear y axes, so that the lower one
-    is visibly the sum of the upper one. Above: emissivity of the observed quasars (Shen+20). Below: the
-    mass it implies, x (1 - eps) / (eps c^2) with eps = 0.1 (dashed, 5.35e5 Msun/Mpc^3 at z = 0), and the
-    mass density of the model in the released mass functions, above 10^6.5 Msun (6.9e5). Grey bar: the
-    local range of the paper's figure, 3.2e5 - 8.5e5. Do not write "not used in the fit" in the results:
-    the user removed it.
+    is visibly the sum of the upper one. COLOUR = the model, GREY = observations, in both panels (an
+    earlier draft drew the Shen+20 light in gold next to the model in green, which was confusing). Above:
+    light of all the quasars of the fiducial (full-catalogue run, private `scripts/build_web_light_cache.py`),
+    smoothed by 0.05 dex in time, as the closely spaced snapshots make kinks; grey as in the paper's
+    accretion-rate figure: range of Shen+20, Aird+15, Ananna+19 and Ueda+14 over z = 0.1 - 5, where all of
+    them exist, and the points of Yang+23. Below: mass density in black holes above 10^6.5 Msun (6.9e5
+    Msun/Mpc^3 at z = 0) and the local range of the paper's figure, 3.2e5 - 8.5e5. Do not write "not used in
+    the fit" in the results: the user removed it.
   - `hosts` (`#r-hosts`): the whole paths of 14 black holes in the plane of black hole and halo mass,
     coloured by redshift as in the paper, then ~500 black holes today in grey. Paths are random ones that
     end evenly spread in halo mass inside the 16-84 per cent range (cache of `build_web_story_cache`).
-    Second tab: median and 68 per cent against stellar mass at z = 0 (cached histograms of the
+    Second tab, a still picture (`Stage.setFixed`, the user's request): median and 68 per cent against
+    stellar mass at z = 0 (cached histograms of the
     full-catalogue fiducial, black holes above 10^5 Msun; UniverseMachine, a function of halo mass
     alone) with the Graham & Sahu (2023) galaxies. Rejected: a band and a swarm of dots moving
     together, and one axis morphing into the other. Only what paper I shows.

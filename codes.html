@@ -9,44 +9,18 @@ description: Public codes by Elia Pizzati on GitHub, including BAQARO, a model f
 <div class="prose">
 
 	<p class="lead">
-		My public codes, all on <a href="https://github.com/eliapizzati">GitHub</a>. If you use one of them and
-		something does not work, <a href="mailto:elia.pizzati@cfa.harvard.edu">write to me</a>.
+		Here are the codes I have developed for my research and made public. You can find them, and a few
+		other projects, on <a href="https://github.com/eliapizzati">my GitHub page</a>. If you have any
+		questions about them, feel free to <a href="mailto:elia.pizzati@cfa.harvard.edu">contact me</a>.
 	</p>
 
-	<h2 class="research-group">Research</h2>
 	<ul class="code-list">
 		{% for c in site.data.codes.research %}
 		<li>
 			<h3><a href="https://github.com/eliapizzati/{{ c.repo }}">{{ c.name }}</a></h3>
 			<div>
 				<p>{{ c.desc }}</p>
-				<p class="papers">{{ c.language }}{% if c.license %}, {{ c.license }} license{% endif %}{% if c.page %} &nbsp;&middot;&nbsp; <a href="{{ c.page }}">Project page</a>{% endif %}{% if c.paper %} &nbsp;&middot;&nbsp; <a href="{{ c.paper }}">Paper</a>{% endif %}{% if c.paper2 %} &nbsp;&middot;&nbsp; <a href="{{ c.paper2 }}">Second paper</a>{% endif %}{% if c.data %} &nbsp;&middot;&nbsp; <a href="{{ c.data }}">Data</a>{% endif %}</p>
-			</div>
-		</li>
-		{% endfor %}
-	</ul>
-
-	<h2 class="research-group">Talks and teaching</h2>
-	<ul class="code-list">
-		{% for c in site.data.codes.teaching %}
-		<li>
-			<h3><a href="https://github.com/eliapizzati/{{ c.repo }}">{{ c.name }}</a></h3>
-			<div>
-				<p>{{ c.desc }}</p>
-				<p class="papers">{{ c.language }}{% if c.license %}, {{ c.license }} license{% endif %}{% if c.page %} &nbsp;&middot;&nbsp; <a href="{{ c.page }}">Project page</a>{% endif %}{% if c.paper %} &nbsp;&middot;&nbsp; <a href="{{ c.paper }}">Paper</a>{% endif %}{% if c.paper2 %} &nbsp;&middot;&nbsp; <a href="{{ c.paper2 }}">Second paper</a>{% endif %}{% if c.data %} &nbsp;&middot;&nbsp; <a href="{{ c.data }}">Data</a>{% endif %}</p>
-			</div>
-		</li>
-		{% endfor %}
-	</ul>
-
-	<h2 class="research-group">Other</h2>
-	<ul class="code-list">
-		{% for c in site.data.codes.other %}
-		<li>
-			<h3><a href="https://github.com/eliapizzati/{{ c.repo }}">{{ c.name }}</a></h3>
-			<div>
-				<p>{{ c.desc }}</p>
-				<p class="papers">{{ c.language }}{% if c.license %}, {{ c.license }} license{% endif %}{% if c.page %} &nbsp;&middot;&nbsp; <a href="{{ c.page }}">Project page</a>{% endif %}{% if c.paper %} &nbsp;&middot;&nbsp; <a href="{{ c.paper }}">Paper</a>{% endif %}{% if c.paper2 %} &nbsp;&middot;&nbsp; <a href="{{ c.paper2 }}">Second paper</a>{% endif %}{% if c.data %} &nbsp;&middot;&nbsp; <a href="{{ c.data }}">Data</a>{% endif %}</p>
+				<p class="papers">{{ c.language }}{% if c.license %}, {{ c.license }} license{% endif %}{% if c.page %} &nbsp;&middot;&nbsp; <a href="{{ c.page }}">Project page</a>{% endif %}{% if c.data %} &nbsp;&middot;&nbsp; <a href="{{ c.data }}">Data</a>{% endif %}</p>
 			</div>
 		</li>
 		{% endfor %}
