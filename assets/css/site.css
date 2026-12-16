@@ -841,11 +841,11 @@ footer.site .copyright { max-width: 1040px; margin: 1.8rem auto 0; padding-top: 
   display: grid; place-items: center; color: #7d857d; font-size: 0.95rem;
 }
 
-/* The cover: logo and tagline beside one live figure, dark. It fills the window
-   below the menu, and the figure takes the height that is left. The only dark
-   figure of the page. */
+/* The cover: logo and tagline beside one live figure, on white like every other
+   figure of the page. It fills the window below the menu, and the figure takes
+   the height that is left. In dark mode the figure keeps a white plate. */
 header.stage-header {
-  color: #eef2e6; padding: 1.6rem clamp(1.5rem, 3.5vw, 4rem) 1.2rem; background: var(--band);
+  color: var(--text); padding: 1.6rem clamp(1.5rem, 3.5vw, 4rem) 1.2rem; background: #fff;
   min-height: calc(100svh - 3.7rem); display: flex; align-items: center;
 }
 .stage-header-in {
@@ -853,31 +853,30 @@ header.stage-header {
   display: grid; grid-template-columns: minmax(19rem, 0.42fr) minmax(0, 1.58fr); gap: clamp(2rem, 3.5vw, 4rem); align-items: center;
 }
 .stage-header h1.with-logo { line-height: 0; }
-.stage-header h1.with-logo img { display: block; width: min(310px, 60vw); height: auto; }
-.stage-header .tagline { margin-top: 1.2rem; font-size: 1.3rem; font-weight: 600; line-height: 1.35; color: #fff; }
-.stage-header .expansion { margin-top: 0.8rem; font-size: 0.97rem; line-height: 1.62; color: #b4beb0; }
-.stage-header .expansion b { color: #b6c83a; }
+.stage-header h1.with-logo img { display: block; width: min(310px, 60vw); height: auto; clip-path: inset(2px); filter: invert(0.9); }   /* the logo is white: ink here */
+.stage-header .tagline { margin-top: 1.2rem; font-size: 1.3rem; font-weight: 600; line-height: 1.35; }
+.stage-header .expansion { margin-top: 0.8rem; font-size: 0.97rem; line-height: 1.62; color: var(--muted); }
+.stage-header .expansion b { color: var(--primary); }
 .stage-header .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
 .stage-header .actions a {
-  padding: 0.5rem 0.8rem; border-radius: 0.3rem; font-weight: 600; font-size: 0.88rem; white-space: nowrap;
+  padding: 0.5rem 0.8rem; border: 1px solid var(--primary); border-radius: 0.3rem; font-weight: 600; font-size: 0.88rem; white-space: nowrap;
   transition: transform 0.15s ease, background 0.15s ease;
 }
 .stage-header .actions a:hover { text-decoration: none; transform: translateY(-1px); }
-.stage-header .actions a.go { background: #b6c83a; color: #1c1f1a; }
-.stage-header .actions a.ghost { border: 1px solid rgba(255, 255, 255, 0.32); color: #eef2e6; }
-.stage-header .actions a.ghost:hover { background: rgba(255, 255, 255, 0.08); }
-.stage-header .stage {
-  margin: 0;
-  --text: #eef2e6; --muted: #c9d1c3; --border: rgba(255, 255, 255, 0.18); --primary: #b6c83a;
-  background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0;
-}
+.stage-header .actions a.go { background: var(--primary); color: #fff; }
+.stage-header .actions a.ghost:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+.stage-header .stage { margin: 0; background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
 .stage-header .stage-screen { aspect-ratio: auto; height: clamp(22rem, calc(100svh - 14rem), 56rem); }
 .stage-header .stage-bar { border-top: 0; padding: 0.6rem 0 0.7rem; }
-.stage-header .stage-bar > button { width: 2.1rem; height: 2.1rem; background: rgba(255, 255, 255, 0.08); color: #eef2e6; }
-.stage-header .stage-bar > button:hover { background: rgba(255, 255, 255, 0.16); }
-.stage-header .stage-pill { font-weight: 600; font-size: 0.8rem; padding: 0.42rem 0.8rem; background: rgba(255, 255, 255, 0.07); }
-.stage-header .stage-pill:hover { background: rgba(255, 255, 255, 0.15); }
-.stage-header .stage figcaption { margin-top: 0.3rem; padding: 0; border-top: 0; color: #a7b0a2; }
+.stage-header .stage-bar > button { width: 2.1rem; height: 2.1rem; }
+.stage-header .stage-pill { font-weight: 600; font-size: 0.8rem; padding: 0.42rem 0.8rem; }
+.stage-header .stage figcaption { margin-top: 0.3rem; padding: 0; border-top: 0; }
+@media (prefers-color-scheme: dark) {
+  header.stage-header { background: var(--bg); }
+  .stage-header h1.with-logo img { filter: none; }
+  .stage-header .actions a.go { color: #1c1f1a; }
+  .stage-header .stage { background: var(--card-bg); border-radius: 0.3rem; padding: 0.6rem 0.9rem 0.8rem; }
+}
 @media (max-width: 920px) {
   header.stage-header { padding: 1.6rem 1rem 1.2rem; min-height: 0; }
   .stage-header .stage-screen { aspect-ratio: 16 / 10; height: auto; }

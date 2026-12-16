@@ -51,9 +51,9 @@ Working notes for Claude Code on this repo. Personal academic website for
   `assets/story/story.json` `life.objects[0]`).
 - **The BAQARO page uses the look of the rest of the site (2026-12-15, the user's request)**: black
   headings, flat white plates (1px border, 0.3rem corners, no shadows), no pills or uppercase labels,
-  paper / code / data as three columns. The cover is on `--band` and FILLS THE WINDOW below the menu
+  paper / code / data as three columns. The cover is white (dark until 2026-12-16) and FILLS THE WINDOW below the menu
   (full width, the figure takes the height that is left; a cover as wide as the text "feels cramped").
-  Figure colours are the site palette (`LIGHT` / `DARK` in baqaro-story.js, `TOL` in baqaro-plot.js):
+  Figure colours are the site palette (`LIGHT`, and `COVER` for the cover, in baqaro-story.js, `TOL` in baqaro-plot.js):
   black holes and accretion green, quasars and mergers gold, then slate and rust. REDSHIFT is the
   exception: `Z_CMAP` / `zColour` in baqaro-plot.js are the colours of the papers (the user asked for
   them back), in the explorer and in the `hosts` figure. Any older note below on colours, cards or chips is superseded.
@@ -172,7 +172,7 @@ can't run full Jekyll; GitHub Pages Ruby 3.x builds fine) and by checking the li
   each, behind every redshift, clipped as in the paper's local-BHMF panel); the z = 4–6
   active BHMFs are no longer exported, so `bhmf` is empty.
 
-### Page structure since 2026-12-14 (dark cover; results as animated figures on the page's white plates)
+### Page structure since 2026-12-14 (results as animated figures on the page's white plates)
 - **History, so it is not repeated.** Four rounds with the user on 2026-12-14: (1) a tour
   with ~20 paper and talk figures in mixed styles: "figure format is terrible ... too many
   figures, confused structure"; (2) four scenes with matplotlib stills and MP4 movies under
@@ -181,19 +181,26 @@ can't run full Jekyll; GitHub Pages Ruby 3.x builds fine) and by checking the li
   better, almost perfect ... I really like the cover", but "some things are a bit too
   much", "some figures are white, some black background, it's confusing", "the new
   additions and the old stuff don't talk to each other", flow to improve; (4) the present
-  version. **The rules that came out of it:** the cover is the ONLY dark figure; every
-  figure below it sits on the white plate of the model and explorer panels, in their ink,
+  version. **The rules that came out of it** (the cover was the only dark figure until 2026-12-16): every
+  figure sits on the white plate of the model and explorer panels, in their ink,
   grid and colours (`LIGHT` in `baqaro-story.js` mirrors `baqaro-plot.js`: ink `#1b1b1b`,
-  muted `#5b6157`, the Tol colours); no glow, no slogan headlines, no numbered kickers in
+  muted `#5b6157`, the Tol colours); no slogan headlines, no numbered kickers in
   the body; new sections use the vocabulary the page already has (`h2.research-group`,
   green `.prose h3`, plates like `.tut-panel`, chips like `.zchip`, tabs like
   `.explorer-tabs`); the order is the paper's.
 - **Cover**: `hero: baqaro` in the front matter makes `_layouts/default.html` include
-  `_includes/baqaro_hero.html` in place of the green `header.page-header`: full-width dark
-  ground, logo + tagline + two buttons ("How it works" to `#how`, then "Explore the
-  results" to `#results`) on the left, the live "life of one black hole"
-  figure on the right (stacked below 920 px). It plays on load and moves on to the next
-  black hole by itself. The user likes it: do not restyle it without being asked.
+  `_includes/baqaro_hero.html` in place of the green `header.page-header`: logo + tagline +
+  two buttons ("How it works" to `#how`, then "Explore the results" to `#results`) on the
+  left, the live "life of one black hole" figure on the right (stacked below 920 px). It
+  plays on load and moves on to the next black hole by itself. **White since 2026-12-16**
+  (the user's request; it was dark), with the colours of the lightcurve on the home page:
+  `COVER` in `baqaro-story.js` (green `#3c7d3a`, red `#c9392c`, seed `#dd8a2e`). The logo file
+  is white on transparent and is inverted in CSS. In dark mode the ground is the page's and
+  the figure keeps a white plate. The black holes are `LIFE` in the exporter, in
+  this order: one with 10^9 Msun at z = 7, #21 of the 100 earliest-born ones, one that switches
+  on and off at all times. The user wants real growth at high redshift, bursts and quiet phases,
+  no two alike, and none much above 10^10 Msun today; smooth tracks were "pretty dull". The caption is the user's choice: keep it. The luminosity never goes
+  much beyond 3 times Eddington even in a burst, because the radiative efficiency drops.
 - **Order**: cover, chapter bar, intro, cards (paper / code / data), **How the model
   works** (`#how`), **Observable predictions** (`#explorer`), **Fitting the model**
   (`#fit`), **Results** (`#results`: `#r-first`, `#r-population`, `#r-assembly`,
@@ -211,9 +218,8 @@ can't run full Jekyll; GitHub Pages Ruby 3.x builds fine) and by checking the li
   to move through time, plays once when 45 % in view, stops out of view, last frame under
   `prefers-reduced-motion`) and one builder per key (`stageLife`, `stageAnalogs`,
   `stageDensity`, `stageAssembly`, `stageCensus`, `stageHosts`). A stage inside `.stage-header` is drawn with
-  the `DARK` look, any other with `LIGHT`; builders must take every colour from `C` at
-  draw time (`C.over(a)` for a neutral line, `C.halo` behind text, `glow()` is a no-op in
-  `LIGHT`). To add a result: export its numbers, write one builder, add one `.result`.
+  the `COVER` look, any other with `LIGHT`; builders must take every colour from `C` at
+  draw time (`C.over(a)` for a neutral line, `C.halo` behind text). To add a result: export its numbers, write one builder, add one `.result`.
 - Axes: every x axis has minor ticks (`xm` in `drawFrame`); a twin axis (the cover's mass
   axis) gets its own coloured spine, tick marks and a label every dex. The user found the
   first, unmarked right axis "not clear at all".
@@ -263,7 +269,7 @@ can't run full Jekyll; GitHub Pages Ruby 3.x builds fine) and by checking the li
   `NUMPY_MADVISE_HUGEPAGE=0 MPLBACKEND=Agg BAQARO_HEADLESS=1 python
   scripts/export_web_story.py --analogs-cache <npz>`, with the npz
   `/data3/pizzati/projects/swift_qso/plots/swift_smbh_evolution_local/conferences/cache/growth_analogs_website_fiducial.npz`.
-  It reads the showcase lightcurves (`plotting_conferences.plotting_showcase_lightcurve`),
+  It draws the cover's lightcurves with `plotting_conferences.plotting_showcase_lightcurve` (`--only life`),
   the growth-analogue cache of `movie_mbh_growth_analogs` (the `--analogs-cache` npz; redo
   it with that movie script on the fiducial's `maxsnap_40 ... massthr11.2_fine`
   full-history file), the cache of `scripts/build_web_story_cache.py` (merger trees and
@@ -273,7 +279,7 @@ can't run full Jekyll; GitHub Pages Ruby 3.x builds fine) and by checking the li
 - `assets/js/baqaro-page.js` (`initPage`): the sticky chapter bar with its "you are here"
   marker, and click-to-enlarge for every `<img data-zoom>` (the corner plot).
 - Styles are the last block of `assets/css/site.css` ("BAQARO page: the cover ...").
-  `.stage` is the plate (white in both colour schemes, as `.tut-panel`); the dark
+  `.stage` is the plate (white in both colour schemes, as `.tut-panel`); the cover's
   variants are scoped under `.stage-header`. `.prose section[id]` is still the card style,
   so new anchors go on `div`, `h2` or `h3`, never on a bare `section`.
 - Not on this page, by decision: anything on little red dots, and any unpublished number
