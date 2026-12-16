@@ -522,8 +522,10 @@ function stageAnalogs(fig, D) {
 		g.restore();
 		g.save(); clipBox(g, be);
 		s.hl.forEach((j, k) => {
-			const e = s.tracks[j].e;
-			path(g, Math.min(nE, e.length), (i) => X(T[i]), (i) => (e[i] === null ? null : YE(e[i])));
+			// no accretion (null after the seed): the line drops out of the strip and comes back, both vertical
+			const e = s.tracks[j].e, seed = 2 * s.tracks[j].m.findIndex((v) => v !== null);
+			const off = be.y + be.h + 20;
+			path(g, Math.min(nE, e.length), (i) => X(T[i]), (i) => (i < seed ? null : e[i] === null ? off : YE(e[i])));
 			g.strokeStyle = HL[k]; g.lineWidth = 1.2; g.globalAlpha = 0.9; g.stroke();
 		});
 		g.restore();
@@ -539,7 +541,7 @@ function stageAnalogs(fig, D) {
 		// the observed quasar they all have to reach
 		const pulse = p >= 0.9 ? 1 + 0.5 * Math.sin(span(p, 0.9, 1) * Math.PI) : 1;
 		dot(g, X(s.t_obs), Y(s.logM), (small ? 5 : 6.5) * pulse, C.gold, "#fff");
-		const lx = X(s.t_obs) - 12, ly = Y(s.logM) - (small ? 20 : 24);
+		const lx = X(s.t_obs) - 12, ly = Math.max(Y(s.logM) - (small ? 20 : 24), b.y + (small ? 10 : 12));
 		rich(g, `${s.name}, z = ${s.z.toFixed(2)}`, lx, ly, { size: small ? 11.5 : 13.5, weight: 700, align: "right", color: C.ink, halo: true });
 
 		const rx = b.x + (small ? 10 : 18), ry = b.y + (small ? 18 : 26), big = bigOf(small);
