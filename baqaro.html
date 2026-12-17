@@ -55,13 +55,17 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 
 	<div class="next-cols">
 		<div>
-			<h4>The paper</h4>
+			<h4>The papers</h4>
 			<p>
 				<i>{{ site.data.baqaro.paper_title }}</i><br>
 				{{ site.data.baqaro.paper_authors }}. {{ site.data.baqaro.paper_journal }}.
 			</p>
+			<p>
+				<i>{{ site.data.baqaro.paper2_title }}</i><br>
+				{{ site.data.baqaro.paper2_authors }} {{ site.data.baqaro.paper2_journal }}.
+			</p>
 			{% if site.data.baqaro.paper_url and site.data.baqaro.paper_url != "" %}
-			<p class="state"><a href="{{ site.data.baqaro.paper_doi_url }}">Read in MNRAS</a><br /><a href="{{ site.data.baqaro.paper_url }}">View on arXiv</a></p>
+			<p class="state"><a href="{{ site.data.baqaro.paper_doi_url }}">BAQARO in MNRAS</a> (<a href="{{ site.data.baqaro.paper_url }}">arXiv</a>)<br /><a href="{{ site.data.baqaro.paper2_url }}">BAQARO II on arXiv</a></p>
 			{% else %}
 			<p class="state"><a href="publications.html">Submitted to MNRAS</a></p>
 			{% endif %}
@@ -71,7 +75,7 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 			<h4>The code</h4>
 			<p>
 				The full pipeline: forward model, Gaussian-process emulators, likelihoods
-				and MCMC, and the scripts that make every figure in the paper.
+				and MCMC, and the scripts that make every figure in the first paper.
 			</p>
 			<p class="state"><a href="{{ site.data.baqaro.code_url }}">Browse on GitHub</a></p>
 		</div>
@@ -251,7 +255,7 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 				short-term shape of the lightcurve is different, and this matters for quasar
 				<b>proximity zones</b>. The rescaling and the radiative-transfer simulations
 				that use these lightcurves are described in
-				{% if site.data.baqaro.paper2_url and site.data.baqaro.paper2_url != "" %}<a href="{{ site.data.baqaro.paper2_url }}">BAQARO II</a>{% else %}BAQARO II (Pizzati et al., in&nbsp;prep.){% endif %}.
+				<a href="{{ site.data.baqaro.paper2_url }}">BAQARO II</a>.
 			</div>
 			<div class="tut-panel" data-tutorial-panel data-panel="drw drwgrowth">
 				<canvas height="175"></canvas>
@@ -644,10 +648,10 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 		</figure>
 	</div>
 
-	<h3 id="r-next">What comes next</h3>
+	<h3 id="r-next">Follow-up studies</h3>
 	<p>
 		The black holes of BAQARO, with their lightcurves, hosts and mergers, are also the
-		starting point of three follow-up studies.
+		starting point of three follow-up studies. The first one is now on arXiv.
 	</p>
 	<div class="next-cols">
 		<div>
@@ -656,11 +660,11 @@ description: BAQARO, an empirical model for supermassive black hole growth and q
 				The light of a quasar ionizes the gas around it, and the size of this
 				<b>proximity zone</b> depends on how bright the quasar was in the past. In the
 				second BAQARO paper we follow the light of the model quasars at
-				<i>z</i>&nbsp;&approx;&nbsp;6 with radiative-transfer simulations, and compare the
-				predicted sizes with the observed ones using normalizing flows. This is a
-				test of how the quasars of the model vary with time.
+				<i>z</i>&nbsp;&approx;&nbsp;6 with radiative-transfer simulations. The predicted
+				sizes agree with the observed ones, including the smallest zones, which mark a
+				recent brightening of the quasar and not a short lifetime.
 			</p>
-			<p class="state">{% if site.data.baqaro.paper2_url and site.data.baqaro.paper2_url != "" %}<a href="{{ site.data.baqaro.paper2_url }}">Read on arXiv &rarr;</a>{% else %}Pizzati et al., in preparation{% endif %}</p>
+			<p class="state"><a href="{{ site.data.baqaro.paper2_url }}">Read on arXiv &rarr;</a></p>
 		</div>
 		<div>
 			<h4>Mergers and the black hole&ndash;host relation</h4>

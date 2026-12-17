@@ -11,9 +11,12 @@ paper_title: "BAQARO: Tracing Stochastic Black Hole Growth Histories and Quasar 
 paper_authors: "Elia Pizzati, Joseph F. Hennawi & Joop Schaye"
 paper_journal: "MNRAS (2026), doi:10.1093/mnras/stag2348"
 paper_doi_url: "https://doi.org/10.1093/mnras/stag2348"
-# BAQARO II (proximity zones). Fill in the arXiv address when it is out: the page then links
-# to it instead of saying "in preparation" (two places in baqaro.html).
-paper2_url: ""
+# BAQARO II (proximity zones), submitted to MNRAS in December 2026. When it is accepted, update
+# paper2_journal here and the venue and doi in publications.yml.
+paper2_url: "https://arxiv.org/abs/2612.25312"
+paper2_title: "BAQARO II: Reproducing Quasar Proximity Zones at <i>z</i>&nbsp;&approx;&nbsp;6 with Stochastic Lightcurves"
+paper2_authors: "Elia Pizzati, Joseph F. Hennawi, Joop Schaye et al."
+paper2_journal: "Submitted to MNRAS"
 paper_ads: ""            # ADS bibcode link
 
 # The six free parameters, in the PAPER's notation and with its Table 1 values.

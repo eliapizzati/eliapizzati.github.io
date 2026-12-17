@@ -8,6 +8,14 @@
 # Optional `summary` (one or two plain sentences) is shown under the paper on publications.html.
 
 first_author:
+  - title: 'BAQARO II: Reproducing Quasar Proximity Zones at \(z\approx6\) with Stochastic Lightcurves'
+    year: 2026
+    authors: '<b>Elia Pizzati</b>, Joseph F Hennawi, Joop Schaye, Timo Kist, Anna-Christina Eilers, et al. (11 authors)'
+    venue: '<i>submitted</i>.'
+    arxiv: '2612.25312'
+    code: 'https://github.com/eliapizzati/baqaro'
+    page: 'baqaro.html'
+    summary: 'Quasars that flicker as their black holes accrete reproduce the sizes of the observed proximity zones at \(z\approx6\), including the smallest ones, which mark a recent brightening and not a short lifetime.'
   - title: 'BAQARO: Tracing Stochastic Black Hole Growth Histories and Quasar Lightcurves in a Cosmological Context'
     year: 2026
     authors: '<b>Elia Pizzati</b>, Joseph F Hennawi, Joop Schaye'
@@ -96,6 +104,22 @@ second_third:
     arxiv: '2403.07986'
 
 contributing:
+  - title: 'A dust-reddened quasar in a [C II]-luminous host at \(z=6.55\)'
+    year: 2026
+    authors: 'D Yang, J F Hennawi, R Bouwens, T Kist, E Ba&ntilde;ados, et al. (incl. <b>E Pizzati</b>; 21 authors)'
+    venue: '<i>submitted</i>.'
+    arxiv: '2610.13758'
+  - title: '<i>N&amacr;p&omacr;waw&amacr;&#699;enakaulua</i>: a close quasar pair at cosmic dawn in the Aether survey'
+    year: 2026
+    authors: 'S Onorato, E P Farina, R Decarli, K Protu&scaron;ov&aacute;, <b>E Pizzati</b>, et al. (35 authors)'
+    venue: 'The Astrophysical Journal Letters, vol. 1011, L59, 2026.'
+    doi: '10.3847/2041-8213/aeb11f'
+    arxiv: '2609.31835'
+  - title: 'Quasar Impostors: Two Extremely UV-Bright (\(M_{\rm UV}\approx-23.5\)) Reionisation-Epoch Galaxies Powered by Very Massive Stars'
+    year: 2026
+    authors: 'D Yang, J F Hennawi, S E I Bosman, F B Davies, R Bouwens, et al. (incl. <b>E Pizzati</b>; 23 authors)'
+    venue: '<i>submitted</i>.'
+    arxiv: '2608.18212'
   - title: 'The Lumina Project: The Demographics of Active Galactic Nuclei from Quasars to Little Red Dots at \(z\geq3\)'
     year: 2026
     authors: 'X Shen, O Zier, A Smith, R Liu, R Kannan, et al. (incl. <b>E Pizzati</b>; 19 authors)'

@@ -130,7 +130,7 @@ Working notes for Claude Code on this repo. Personal academic website for
 - Contact: institute `elia.pizzati@cfa.harvard.edu`, personal `elia.pizzati@gmail.com`.
 - Canonical links: ORCID `0000-0002-9712-0038`, Google Scholar user `Pl10rQoAAAAJ`,
   ADS author "Pizzati, Elia", GitHub `eliapizzati`, LinkedIn `elia-pizzati-9a3731271`.
-- Headline paper count is **22** (all listed, incl. submitted); 8 first-author. It appears in
+- Headline paper count is **26** (all listed, incl. submitted); 9 first-author. It appears in
   `publications.html` only (lead and the three jump chips): update them together when it changes. The PDF CV (`documents/`, July 2026) is older: it says 19 / 7 and
   has no BAQARO paper.
 
@@ -204,7 +204,7 @@ can't run full Jekyll; GitHub Pages Ruby 3.x builds fine) and by checking the li
 - **Order**: cover, chapter bar, intro, cards (paper / code / data), **How the model
   works** (`#how`), **Observable predictions** (`#explorer`), **Fitting the model**
   (`#fit`), **Results** (`#results`: `#r-first`, `#r-population`, `#r-assembly`,
-  `#r-local`, `#r-hosts`, then "What comes next" (`#r-next`), text only),
+  `#r-local`, `#r-hosts`, then "Follow-up studies" (`#r-next`), text only),
   **Data products** (`#release`), Citation. The chapter bar (`nav.chapter-nav`, a sticky
   row of tabs in the explorer's style, opaque) must list the same ids.
 - **A result** (`div.result`, since 2026-12-14): the animated figure on one side and the
@@ -283,7 +283,7 @@ can't run full Jekyll; GitHub Pages Ruby 3.x builds fine) and by checking the li
   variants are scoped under `.stage-header`. `.prose section[id]` is still the card style,
   so new anchors go on `div`, `h2` or `h3`, never on a bare `section`.
 - Not on this page, by decision: anything on little red dots, and any unpublished number
-  ("What comes next" names the three studies in words only).
+  ("Follow-up studies" names the two unpublished ones in words only).
 - `corner`: the paper figure, as before (`merger_accretion_fraction` is
   no longer used by any page). `images/baqaro/model_overview.webp`
   (the paper's Fig. 1) is no longer used on this page or the home page.
@@ -329,7 +329,7 @@ can't run full Jekyll; GitHub Pages Ruby 3.x builds fine) and by checking the li
   false without the rescaling, so don't go into the details here but also don't say wrong
   things"). The walk's damping time is not tau: it is tau / R(sigma) (`TAU_DRW_SCALE`,
   0.711 at the best fit), and only with it does the walk build the same masses. The page
-  says so in one sentence and points to "Pizzati et al. (in prep.)" for the rest. Never
+  says so in one sentence and points to BAQARO II for the rest. Never
   write that a walk "with the same coherence time" grows the same black holes.
 - **Observable predictions (`#explorer`) and Fitting the model (`#fit`), redone
   2026-12-14** over several rounds with the user. Predictions: a short paragraph, then
@@ -387,10 +387,10 @@ can't run full Jekyll; GitHub Pages Ruby 3.x builds fine) and by checking the li
 - **Jumps inside the page** (`jumpTo` in `baqaro-page.js`, 2026-12-15) repeat themselves while
   the page grows, because the plots are built as they come near the screen and pushed the
   titles down by up to a screen. Every link must stop with the title just under the bars.
-- **BAQARO II** (proximity zones) is named on the page since 2026-12-15 at the user's request.
-  Set `paper2_url` in `_data/baqaro.yml` when it is on arXiv: the "What comes next" column
-  and the damped-random-walk note then link to it. No results of it
-  are quoted before that. "What comes next" is `.next-cols`, one column per study.
+- **BAQARO II** (proximity zones) is on arXiv since 2026-12-15 (2612.25312): first in the publication
+  list, in "The papers" and "Follow-up studies" (`#r-next`, "What comes next" until 2026-12-17) of the
+  BAQARO page, in the damped-random-walk note and on the research page. Its data are the `paper2_*`
+  fields of `_data/baqaro.yml`. The other two studies are still in preparation: no results of them.
 - **Wording pass, 2026-12-15** (the user on "The emulators make the fit possible, and they
   are what the sliders below use": "very AI, use wordings that are rigorous but not AI
   like"; then "scan the entire page for similar stuff"). Write plain statements of what is
