@@ -38,6 +38,9 @@ CITIES = {
     "Padova": ("Padova", 11.88, 45.41, "e", "end", -11, 4),
     "Pisa": ("Pisa", 10.40, 43.72, "e", "end", -11, 5),
     "Napoli": ("Napoli", 14.25, 40.85, "e", "start", 9, 4),
+    "Roma": ("Roma", 12.50, 41.90, "e", "start", 9, 4),
+    "Santa Cruz": ("Santa Cruz", -122.03, 36.97, "w", "end", -8, 6),
+    "Honolulu": ("Honolulu", -157.86, 21.31, "w", "end", -8, 4),
 }
 
 

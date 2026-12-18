@@ -9,14 +9,14 @@ description: Publication list of Elia Pizzati — first-author, second/third-aut
 
 <div class="prose">
 
-	<p class="lead">26 papers, of which 9 as a first author. An up-to-date version of the list can be found on
+	<p class="lead">{{ site.data.publication_counts.total }} papers, of which {{ site.data.publication_counts.first_author }} as a first author. An up-to-date version of the list can be found on
 		<a href="https://ui.adsabs.harvard.edu/search/p_=0&q=%20author%3A%22Pizzati%2C%20Elia%22&sort=date%20desc%2C%20bibcode%20desc">ADS</a>
 		and <a href="https://scholar.google.com/citations?hl=en&user=Pl10rQoAAAAJ">Google Scholar</a>.</p>
 
 	<p class="pub-jump">
-		<a href="#first-author">First author (9)</a>
-		<a href="#second-third">Second / third author (5)</a>
-		<a href="#contributing">Contributing author (12)</a>
+		<a href="#first-author">First author ({{ site.data.publication_counts.first_author }})</a>
+		<a href="#second-third">Second / third author ({{ site.data.publication_counts.second_third }})</a>
+		<a href="#contributing">Contributing author ({{ site.data.publication_counts.contributing }})</a>
 	</p>
 
 	<h2 id="first-author">First-author Publications</h2>

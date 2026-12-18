@@ -62,7 +62,7 @@ first_author:
   - title: 'Toward inference of overlapping gravitational-wave signals'
     year: 2022
     authors: '<b>Elia Pizzati</b>, Surabhi Sachdev, Anuradha Gupta, and Bangalore Sathyaprakash'
-    venue: 'Physical Review D, vol. 105, no. 10, 2022.'
+    venue: 'Physical Review D, vol. 105, 104016, 2022.'
     doi: '10.1103/PhysRevD.105.104016'
     arxiv: '2102.07692'
   - title: 'Outflows and extended [CII] haloes in high-redshift galaxies'
@@ -76,7 +76,7 @@ second_third:
   - title: 'The Impact of Cosmic Variance and Satellites on JWST Clustering Measurements at Redshift around 6'
     year: 2026
     authors: 'J Huang, <b>E Pizzati</b>, J F Hennawi, J Schaye, M Schaller, B Snyder, Y Kang'
-    venue: 'Monthly Notices of the Royal Astronomical Society, 2026.'
+    venue: 'Monthly Notices of the Royal Astronomical Society, vol. 553, stag1987, 2026.'
     doi: '10.1093/mnras/stag1987'
     arxiv: '2605.11077'
   - title: 'Clustering of \(z\sim6.6\) Quasars and [O III] Emitters Constrains Host Halo Masses and Duty Cycles in 25 ASPIRE Fields'
@@ -87,13 +87,13 @@ second_third:
   - title: 'The luminosity function and clustering of bright quasars in the FLAMINGO cosmological simulations'
     year: 2026
     authors: 'B Ding<sup>&dagger;</sup>, <b>E Pizzati</b>, J Schaye, J F Hennawi, W McDonald, M Schaller'
-    venue: 'Monthly Notices of the Royal Astronomical Society, vol. 547, no. 2, 2026.'
+    venue: 'Monthly Notices of the Royal Astronomical Society, vol. 547, stag308, 2026.'
     doi: '10.1093/mnras/stag308'
     arxiv: '2510.24283'
   - title: 'Homogeneous measurements of proximity zone sizes for 59 quasars in the Epoch of Reionization'
     year: 2026
     authors: 'S Onorato, J F Hennawi, <b>E Pizzati</b>, B P Venemans, A-C Eilers'
-    venue: 'Monthly Notices of the Royal Astronomical Society, vol. 547, no. 3, 2026.'
+    venue: 'Monthly Notices of the Royal Astronomical Society, vol. 547, stag388, 2026.'
     doi: '10.1093/mnras/stag388'
     arxiv: '2505.09676'
   - title: 'EIGER VI. The Correlation Function, Host Halo Mass and Duty Cycle of Luminous Quasars at \(z\gtrsim6\)'
@@ -118,12 +118,13 @@ contributing:
   - title: 'Quasar Impostors: Two Extremely UV-Bright (\(M_{\rm UV}\approx-23.5\)) Reionisation-Epoch Galaxies Powered by Very Massive Stars'
     year: 2026
     authors: 'D Yang, J F Hennawi, S E I Bosman, F B Davies, R Bouwens, et al. (incl. <b>E Pizzati</b>; 23 authors)'
-    venue: '<i>submitted</i>.'
+    venue: 'Monthly Notices of the Royal Astronomical Society, in press.'
+    doi: '10.1093/mnras/stag2232'
     arxiv: '2608.18212'
   - title: 'The Lumina Project: The Demographics of Active Galactic Nuclei from Quasars to Little Red Dots at \(z\geq3\)'
     year: 2026
     authors: 'X Shen, O Zier, A Smith, R Liu, R Kannan, et al. (incl. <b>E Pizzati</b>; 19 authors)'
-    venue: 'Monthly Notices of the Royal Astronomical Society, 2026.'
+    venue: 'Monthly Notices of the Royal Astronomical Society, vol. 553, stag2082, 2026.'
     doi: '10.1093/mnras/stag2082'
     arxiv: '2605.24112'
   - title: 'MEOW: The increase in the obscured AGN fraction in mid-infrared from \(0\leq z\leq6\) with JWST MIRI'
@@ -135,7 +136,7 @@ contributing:
   - title: 'ASPIRE: The Environments and Dark Matter Halos of Luminous Quasars in the Epoch of Reionization'
     year: 2026
     authors: 'F Wang, J B Champagne, J Huang, J Yang, J F Hennawi, X Fan, et al. (incl. <b>E Pizzati</b>; 45 authors)'
-    venue: 'The Astrophysical Journal, in press.'
+    venue: 'The Astrophysical Journal, vol. 1006, 39, 2026.'
     doi: '10.3847/1538-4357/ae7bfa'
     arxiv: '2602.04979'
   - title: 'A first look at quasar&ndash;galaxy clustering at \(z\simeq7.3\)'
@@ -165,7 +166,7 @@ contributing:
   - title: 'The ALMA REBELS Survey: Average [C II] 158 \(\mu m\) Sizes of Star-forming Galaxies from \(z\approx7\) to \(z\approx4\)'
     year: 2022
     authors: 'Y Fudamoto, R Smit, R A A Bowler, P A Oesch, et al. (incl. <b>E Pizzati</b>; 40 authors)'
-    venue: 'The Astrophysical Journal, vol. 934, no. 2, 2022.'
+    venue: 'The Astrophysical Journal, vol. 934, 144, 2022.'
     doi: '10.3847/1538-4357/ac7a47'
     arxiv: '2206.01886'
   - title: 'A survey of high-z galaxies: SERRA simulations'

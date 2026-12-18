@@ -1,8 +1,9 @@
 # Talks, newest first. Source of talks.html.
-# Copied from the PDF CV (version of July 2026): keep the two in sync.
+# The `talks` list is GENERATED from the CV (~/projects/my_cv, sections/talks.tex) by
+# `make website` there: add talks in the CV. Extra fields below (slides, ...) and `public`
+# are kept when it runs.
 #
-# TO ADD A TALK: one line in `talks` (kind: seminar or conference) or in `public`. `year` must be one of `years`
-# (add a new year there once). Then run `python3 tools/make_talk_map.py` to update the map.
+# TO ADD A PUBLIC TALK: one line in `public`. Then run `python3 tools/make_talk_map.py` to update the map.
 #
 # TO ADD SLIDES: put the PDF in documents/talks/ (export it at a small size, a few MB) and add
 #   slides: 'documents/talks/2026_montreal.pdf'
@@ -11,6 +12,7 @@
 # Single-quote every value; HTML is allowed.
 
 years:
+  - '2027'
   - '2026'
   - '2025'
   - '2024'
@@ -18,30 +20,37 @@ years:
   - '2022'
 
 talks:
-  - { year: '2026', kind: 'conference', date: 'Jul 2026', event: 'Settling the Dust: Obscured AGN in Galaxy Evolution', place: 'Lorentz Center, Leiden, The Netherlands' }
+  - { year: '2027', kind: 'conference', date: 'Aug 2027', event: 'IAU General Assembly', place: 'Roma, Italy', invited: 'yes' }
+  - { year: '2027', kind: 'seminar', date: 'Mar 2027', event: 'Department Colloquium', place: 'UC Santa Cruz, Santa Cruz CA, USA' }
+  - { year: '2027', kind: 'seminar', date: 'Mar 2027', event: 'Cosmology Seminar', place: 'UC Berkeley, Berkeley CA, USA' }
+  - { year: '2027', kind: 'seminar', date: 'Feb 2027', event: 'Department Colloquium', place: 'University of Hawaii, Honolulu HI, USA' }
+  - { year: '2027', kind: 'seminar', date: 'Feb 2027', event: 'Umbrela Dialogue', place: 'Center for Astrophysics | Harvard &amp; Smithsonian, Cambridge MA, USA' }
+  - { year: '2026', kind: 'conference', date: 'Oct 2026', event: 'NHFP Hubble Symposium', place: 'Center for Astrophysics | Harvard &amp; Smithsonian, Cambridge MA, USA', invited: 'yes' }
+  - { year: '2026', kind: 'seminar', date: 'Oct 2026', event: 'Gemini North Talk', place: 'Gemini Observatory, NOIRLab, Hilo HI, USA' }
+  - { year: '2026', kind: 'conference', date: 'Aug 2026', event: 'EREBUS Collaboration Meeting', place: 'Ann Arbor MI, USA', invited: 'yes' }
+  - { year: '2026', kind: 'conference', date: 'Jul 2026', event: 'Settling the Dust: Obscured AGN in Galaxy Evolution', place: 'Lorentz Center, Leiden, The Netherlands', invited: 'yes' }
   - { year: '2026', kind: 'conference', date: 'Jun 2026', event: 'Supermassive Black Holes and Blue Notes', place: 'Universit&eacute; de Montr&eacute;al, Montreal, Canada' }
-  - { year: '2026', kind: 'seminar', date: 'Jun 2026', event: 'Gemini North Talk', place: 'NOIRLab, Hilo HI, USA' }
   - { year: '2026', kind: 'conference', date: 'May 2026', event: 'PASTA Symposium', place: 'Center for Astrophysics | Harvard &amp; Smithsonian, Cambridge MA, USA' }
-  - { year: '2026', kind: 'seminar', date: 'May 2026', event: 'HEAD seminar', place: 'Center for Astrophysics | Harvard &amp; Smithsonian, Cambridge MA, USA' }
+  - { year: '2026', kind: 'seminar', date: 'May 2026', event: 'HEAD Seminar', place: 'Center for Astrophysics | Harvard &amp; Smithsonian, Cambridge MA, USA' }
   - { year: '2026', kind: 'conference', date: 'Apr 2026', event: 'Charting Cosmic Dawn', place: 'DAWN, Copenhagen, Denmark' }
   - { year: '2026', kind: 'seminar', date: 'Apr 2026', event: 'ITC Luncheon', place: 'Center for Astrophysics | Harvard &amp; Smithsonian, Cambridge MA, USA' }
-  - { year: '2026', kind: 'conference', date: 'Mar 2026', event: 'Climbing Cosmic Peaks', place: 'Sexten Center for Astrophysics, Sexten, Italy' }
+  - { year: '2026', kind: 'conference', date: 'Mar 2026', event: 'Climbing Cosmic Peaks', place: 'Sexten Center for Astrophysics, Sexten, Italy', invited: 'yes' }
   - { year: '2026', kind: 'seminar', date: 'Mar 2026', event: 'Galaxies Seminar', place: 'University of Michigan, Ann Arbor MI, USA' }
-  - { year: '2025', kind: 'seminar', date: 'Oct 2025', event: 'Ph.D. Colloquium', place: 'Leiden University, Leiden, The Netherlands' }
+  - { year: '2025', kind: 'seminar', date: 'Oct 2025', event: 'PhD Colloquium', place: 'Leiden University, Leiden, The Netherlands' }
   - { year: '2024', kind: 'conference', date: 'Nov 2024', event: 'Probing the Genesis of Supermassive Black Holes', place: 'Kavli IPMU, Tokyo, Japan' }
   - { year: '2024', kind: 'seminar', date: 'Sep 2024', event: 'Cosmology Seminar', place: 'UC Berkeley, Berkeley CA, USA' }
   - { year: '2024', kind: 'conference', date: 'Aug 2024', event: 'Cosmic Dawn Revealed by JWST', place: 'KITP, Santa Barbara CA, USA' }
-  - { year: '2024', kind: 'conference', date: 'Jul 2024', event: 'The Origin and Evolution of Supermassive Black Holes', place: 'Sexten, Italy' }
-  - { year: '2024', kind: 'conference', date: 'Jun 2024', event: 'Unveiling Black Hole Growth across Cosmic Time', place: 'EAS, Padova, Italy' }
-  - { year: '2024', kind: 'conference', date: 'Jun 2024', event: 'From Galaxies to Quasars and back', place: 'EAS, Padova, Italy' }
+  - { year: '2024', kind: 'conference', date: 'Jul 2024', event: 'The Origin and Evolution of Supermassive Black Holes', place: 'Sexten Center for Astrophysics, Sexten, Italy' }
+  - { year: '2024', kind: 'conference', date: 'Jun 2024', event: 'Unveiling Black Hole Growth across Cosmic Time', place: 'EAS Annual Meeting, Padova, Italy' }
+  - { year: '2024', kind: 'conference', date: 'Jun 2024', event: 'From Galaxies to Quasars and back', place: 'EAS Annual Meeting, Padova, Italy' }
   - { year: '2024', kind: 'conference', date: 'May 2024', event: 'First Stars VII', place: 'Simons Foundation, New York, USA' }
   - { year: '2024', kind: 'seminar', date: 'May 2024', event: 'Galaxy Formation Meeting', place: 'Center for Computational Astrophysics, New York, USA' }
   - { year: '2024', kind: 'seminar', date: 'May 2024', event: 'Cosmology Talk', place: 'Princeton University, Princeton NJ, USA' }
   - { year: '2024', kind: 'seminar', date: 'May 2024', event: 'Monday Afternoon Talks', place: 'MIT, Cambridge MA, USA' }
   - { year: '2024', kind: 'conference', date: 'Apr 2024', event: 'Massive Black Holes in the First Billion Years', place: 'Kinsale, Ireland' }
-  - { year: '2023', kind: 'seminar', date: 'Dec 2023', event: 'Cosmo-Talk', place: 'Scuola Normale Superiore, Pisa, Italy' }
+  - { year: '2023', kind: 'seminar', date: 'Dec 2023', event: 'Cosmo-Talk', place: 'Scuola Normale Superiore (SNS), Pisa, Italy' }
   - { year: '2023', kind: 'conference', date: 'Nov 2023', event: 'NOVA Fall School', place: 'ASTRON, Dwingeloo, The Netherlands' }
-  - { year: '2023', kind: 'conference', date: 'Jul 2023', event: 'Reionization in the summer', place: 'MPIA, Heidelberg, Germany' }
+  - { year: '2023', kind: 'conference', date: 'Jul 2023', event: 'Reionization in the Summer', place: 'MPIA, Heidelberg, Germany' }
   - { year: '2023', kind: 'conference', date: 'Jun 2023', event: 'First Light Conference', place: 'MIT, Cambridge MA, USA' }
   - { year: '2022', kind: 'conference', date: 'Nov 2022', event: 'Life-cycle of AGN', place: 'ESA, Madrid, Spain' }
 
